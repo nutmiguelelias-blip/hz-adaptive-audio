@@ -1,0 +1,25 @@
+# Nada de audio en este repositorio: ni de prueba ni de ejemplo.
+*.wav
+*.flac
+*.mp3
+*.hz
+*.m4a
+*.wv
+*.tta
+
+# Archivos que Python crea solo.
+__pycache__/
+*.pyc
+
+# Lo que se crea al compilar o usar el códec.
+*.exe
+*.o
+c/hechizo
+*.parcial
+
+# Salidas y carpetas locales del restaurador.
+*.informe.json
+restaurador/modelos/
+restaurador/resultados/
+restaurador/entradas/
+restaurador/audio-experimento/

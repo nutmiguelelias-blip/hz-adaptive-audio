@@ -1,0 +1,3 @@
+# Guardar todos los archivos byte por byte, sin cambiar finales de línea.
+# Así la huella SHA-256 del códec es la misma en Windows, Linux y macOS.
+* -text

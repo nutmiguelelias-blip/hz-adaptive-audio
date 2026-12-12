@@ -1,0 +1,3 @@
+/* Mete hechizo.manifest dentro del .exe (ver ese archivo para el por que).
+   1 = el programa principal, 24 = tipo "manifiesto". */
+1 24 "hechizo.manifest"

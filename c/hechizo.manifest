@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Etiqueta para Windows (se mete dentro de hechizo.exe con hechizo.rc):
+     1) activeCodePage UTF-8: los nombres de archivo llegan al programa tal cual,
+        en cualquier alfabeto ("音楽.wav", "Ωmega.wav"), aunque Windows tenga la
+        configuracion de idioma de siempre. Sin esto, Windows cambia las letras
+        que no conoce por otras parecidas y se podria abrir OTRO archivo.
+     2) longPathAware: acepta rutas de mas de 260 letras (si Windows lo permite).
+     Windows 10 version 1903 o mas nuevo; los mas viejos la ignoran. -->
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+  <assemblyIdentity type="win32" name="hechizo" version="1.0.0.0"/>
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <activeCodePage xmlns="http://schemas.microsoft.com/SMI/2019/WindowsSettings">UTF-8</activeCodePage>
+      <longPathAware xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">true</longPathAware>
+    </windowsSettings>
+  </application>
+</assembly>
