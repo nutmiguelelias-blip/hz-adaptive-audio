@@ -258,6 +258,11 @@ sin comprimir, y también regresan idénticos.
   corrido ahí. En esos sistemas la copia aparte se borra con Ctrl+C o una orden de terminar,
   pero no si el programa muere de golpe (`kill -9`). Si la salida es un enlace simbólico, se
   guarda en el archivo al que apunta, y nunca escribe sobre un disco entero (`/dev/sda`).
+- El experimento de [`mp3-master/`](mp3-master/) tiene sus propios límites, contados en su
+  README. Los principales: no mejora el sonido (un solo oyente, yo: ninguna versión me gustó más
+  que el original); el máster de adentro se pierde si una plataforma recomprime el archivo; y solo
+  lo probé en Windows. Su primera ronda de pruebas no pasó; el fallo que encontró está
+  arreglado y contado en [RESULTADOS.md](mp3-master/RESULTADOS.md).
 
 ## Ideas en las que se apoya
 
@@ -299,6 +304,28 @@ En la carpeta [`restaurador/`](restaurador/) hay una segunda herramienta: toma u
 vieja o dañada y la limpia (chasquidos, soplido, agudos). Es independiente del códec y tiene su
 propio [README](restaurador/README.md). Usa piezas opcionales de otros autores que **no** vienen
 aquí; sus créditos y licencias están en [TERCEROS.md](restaurador/TERCEROS.md).
+
+## También incluye: MP3 con el máster dentro (experimento)
+
+En la carpeta [`mp3-master/`](mp3-master/) hay un experimento hecho con este códec.
+
+Se puede hacer un MP3 normal de 320 kbps que guarda dentro el máster exacto: los programas que
+probé lo tocan como cualquier MP3 y, con esta herramienta, devuelve el WAV original bit por bit.
+En 500 idas y vueltas al azar no falló ninguna.
+
+La primera ronda de pruebas **no pasó**: encontró un fallo con archivos dañados. Lo arreglé y
+repetí todo con casos nuevos; la segunda ronda pasó.
+
+Tres cosas que conviene saber antes de abrirla:
+
+- **No mejora el sonido.** El reto era lograr un MP3 que sonara mejor y no se logró. Está
+  contado en [ESCUCHA.md](mp3-master/ESCUCHA.md).
+- **No ahorra espacio:** ese MP3 pesa más que un FLAC del mismo máster.
+- **La idea no es nueva** (mp3HD, MPEG-4 SLS); lo propio es esta implementación. La música con
+  la que lo medí es generada con IA (ElevenLabs) y no viene en el repositorio.
+
+Las dos rondas están contadas en [RESULTADOS.md](mp3-master/RESULTADOS.md). La carpeta tiene su
+propio [README](mp3-master/README.md).
 
 ## Apoyar el proyecto
 
