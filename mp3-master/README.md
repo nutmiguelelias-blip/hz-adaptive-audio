@@ -145,7 +145,7 @@ No es un decodificador de referencia: su salida no es idéntica a la de ffmpeg. 
 
 `calibrar_huffman.py` es el programa con el que se obtuvieron las tablas de Huffman: observa desde fuera la salida del decodificador de ffmpeg (caja negra), sin copiar su código.
 
-El código de esta carpeta se escribió con ayuda de modelos de IA, igual que el resto del repositorio (ver «Créditos» en el README de la raíz). Por eso pedí una revisión de origen a un modelo de IA de otra empresa, distinta de las que participaron en escribirlo y coordinarlo.
+El código de esta carpeta se escribió con ayuda de modelos de IA, igual que el resto del repositorio (ver «Créditos» en el README de la raíz). Por eso pedí una revisión de origen del decodificador a un modelo de IA de otra empresa, distinta de las que participaron en escribirlo y coordinarlo. El banco de pruebas es otra cosa: en escribirlo sí participó un modelo de esa misma empresa.
 
 Buscó señales de código copiado de minimp3, libmad, mpg123, el decodificador de FFmpeg, Helix y PDMP3. No encontró código copiado. Según esa revisión, el programa sigue las fórmulas y las figuras de la norma de forma directa, no la forma de esos decodificadores. Señaló un solo parecido débil, de vocabulario: la palabra `region1Start` en un comentario. Según la revisión, ese nombre viene del programa de referencia de la norma y también lo usa mpg123. Tampoco encontró restos de licencias ni de nombres de otros autores.
 
