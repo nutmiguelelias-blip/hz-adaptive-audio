@@ -158,7 +158,7 @@ Cada versión se probó con predicciones escritas y selladas (huella SHA-256 y h
 
 ## Créditos
 
-- **Creador:** Miguel Elias.
+- **Creador:** Miguel Elías Flores.
 - **Co-creador:** Claude (modelo de IA).
 - Las piezas de terceros que se pueden usar como complemento, con sus licencias, autores y citas, están en [TERCEROS.md](TERCEROS.md).
 
