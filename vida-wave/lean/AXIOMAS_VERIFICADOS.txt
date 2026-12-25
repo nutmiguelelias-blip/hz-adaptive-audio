@@ -1,0 +1,192 @@
+================================================================================
+VIDA-Wave v1.0.0 — Lean 4 Formal Verification & Axiom Audit Transcript
+================================================================================
+UTC_TIMESTAMP: 2026-12-25T17:21:43Z
+LEAN_TOOLCHAIN: leanprover/lean4:v4.37.1
+LEAN_VERSION: Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+LAKE_VERSION: Lake version 5.0.0-src+6be762c (Lean version 4.37.1)
+CLEAN_BUILD_CMD: env -i HOME="$HOME" PATH=/usr/local/bin:/usr/bin:/bin bash -c 'lake clean && lake build'
+CLEAN_BUILD_EXIT: 0
+CLEAN_BUILD_WALL_SEC: 5.719
+LEANCHECKER_CMD: env -i HOME="$HOME" PATH=/usr/local/bin:/usr/bin:/bin lake env leanchecker CaracterizacionF LiftingExacto ZigZag VidaWave
+LEANCHECKER_EXIT: 0
+LEANCHECKER_WALL_SEC: 5.875
+AXIOM_AUDIT_CMD: env -i HOME="$HOME" PATH=/usr/local/bin:/usr/bin:/bin lake env lean AxiomAudit.lean
+AXIOM_AUDIT_EXIT: 0
+AXIOM_AUDIT_WALL_SEC: 2.283
+GREP_FORBIDDEN_MATCHES: 0
+BV_DECIDE_USED: 0
+
+--- SECTION 1: LINE COUNTS (wc -l) ---
+  960 CaracterizacionF.lean
+  727 LiftingExacto.lean
+  318 ZigZag.lean
+    3 VidaWave.lean
+  207 AxiomAudit.lean
+ 2215 total
+
+--- SECTION 2: CLEAN BUILD OUTPUT (lake clean && lake build) ---
+✔ [3/11] Built ZigZag (2.5s)
+✔ [5/11] Built LiftingExacto (3.1s)
+✔ [7/11] Built CaracterizacionF (5.2s)
+✔ [9/11] Built VidaWave (257ms)
+Build completed successfully (11 jobs).
+
+--- SECTION 3: STATIC FORBIDDEN-CONSTRUCT GREP AUDIT ---
+Command: grep -En '\bsorry\b|\badmit\b|\bsorryAx\b|\bnative_decide\b|\bbv_decide\b|\bunsafe\b|@\[implemented_by\b|^[[:space:]]*(private[[:space:]]+|protected[[:space:]]+)?axiom[[:space:]]' CaracterizacionF.lean LiftingExacto.lean ZigZag.lean VidaWave.lean
+Matches: 0 (PASS)
+
+--- SECTION 4: INDEPENDENT KERNEL CHECK (leanchecker) ---
+Command: lake env leanchecker CaracterizacionF LiftingExacto ZigZag VidaWave
+Exit: 0 (PASS; wall_sec=5.875; output=<empty>)
+
+--- SECTION 5: VERBATIM #print axioms & EXHAUSTIVE MetaM AUDIT (AxiomAudit.lean) ---
+'VidaWave.CaracterizacionF.F_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.compl_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.compl_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.compl_eq_xor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.F_mirror_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.zipperRec_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.zipperRec_bit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.zipperInv_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.zipperInvBranchless_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.zipperInvBitVec_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.zipperInv_right_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.F_injective_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.zipperInv_left_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.F_bijective_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.v2_odd_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.v2_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.v2_not_dvd_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.F_even_collision_k1' depends on axioms: [propext, Classical.choice]
+'VidaWave.CaracterizacionF.F_not_injective_of_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.F_odd_ne_mirror_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.F_not_injective_of_odd_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.F_universal_bijective_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.F_mirror_iff_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.F_5_0_3_collision' depends on axioms: [propext, Classical.choice]
+'VidaWave.CaracterizacionF.F_5_0_3_zero_val' depends on axioms: [propext, Classical.choice]
+'VidaWave.CaracterizacionF.F_5_0_16_collision_zero' depends on axioms: [propext, Classical.choice]
+'VidaWave.CaracterizacionF.F_5_0_16_collision_max' depends on axioms: [propext, Classical.choice]
+'VidaWave.CaracterizacionF.F_5_0_16_zero_ne_max' depends on axioms: [propext, Classical.choice]
+'VidaWave.CaracterizacionF.F_2_0_1_collision' depends on axioms: [propext, Classical.choice]
+'VidaWave.CaracterizacionF.F_2_0_15_collision' depends on axioms: [propext, Classical.choice]
+'VidaWave.CaracterizacionF.F_4_0_16_collision' depends on axioms: [propext, Classical.choice]
+'VidaWave.CaracterizacionF.F_2_0_16_mirror_fails' depends on axioms: [propext, Classical.choice]
+'VidaWave.CaracterizacionF.F_1_1_2_collision' depends on axioms: [propext, Classical.choice]
+'VidaWave.CaracterizacionF.F_5_0_not_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.F_2_0_not_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.F_1_1_not_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.F_3_1_16_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.F_3_1_16_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.F_73_36_16_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.F_73_36_16_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.F_73_36_32_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.F_73_36_32_mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.F_73_36_16_zipperBitVec_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.F_73_36_16_zipperBitVec_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.F_73_36_32_zipperBitVec_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.CaracterizacionF.F_73_36_32_zipperBitVec_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.ediv_eq_fdiv_of_pos' depends on axioms: [propext]
+'VidaWave.Lifting.div_two_eq_fdiv' depends on axioms: [propext]
+'VidaWave.Lifting.c11_asr_witnesses' does not depend on any axioms
+'VidaWave.Lifting.tdiv_ne_asr_witnesses' does not depend on any axioms
+'VidaWave.Lifting.q15TruncZeroC11_eq_fdiv' depends on axioms: [propext]
+'VidaWave.Lifting.floor_bias_eq_tdiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.q15TruncZeroC11_eq_tdiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.q15TruncZeroC11Fdiv_eq_tdiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.q15TruncZeroC11_boundary_witnesses' does not depend on any axioms
+'VidaWave.Lifting.liftFwd_eq_fdiv' depends on axioms: [propext]
+'VidaWave.Lifting.liftInv_eq_fdiv' depends on axioms: [propext]
+'VidaWave.Lifting.liftFwd_mid_eq_avg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.lift_inv_fwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.lift_fwd_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.lift_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.lift_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.lift_bounds_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.lift_bounds_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.lift_bounds_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.lift_extreme_witnesses' does not depend on any axioms
+'VidaWave.Lifting.multichannel_lift_inv_fwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.multichannel_lift_fwd_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.multichannel_lift_length' depends on axioms: [propext]
+'VidaWave.Lifting.multichannel_lift_inv_length' depends on axioms: [propext]
+'VidaWave.Lifting.multichannel_lift_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.multichannel_lift_odd_passthrough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.multichannel_lift_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.q15Pred_eq_c11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.shiftHist_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.lpc_decode_encode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.lpc_encode_decode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.lpc_encode_length' depends on axioms: [propext, Classical.choice]
+'VidaWave.Lifting.lpc_decode_length' depends on axioms: [propext, Classical.choice]
+'VidaWave.Lifting.lpc_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.lyapunovV_le_iff' depends on axioms: [propext, Quot.sound]
+'VidaWave.Lifting.lyapunovV_lt_of_forall_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.lyapunovV_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.lyapunovV_take_le' depends on axioms: [propext, Quot.sound]
+'VidaWave.Lifting.dotQ15_natAbs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.dotQ15_no_int64_overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.tdiv_natAbs_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.q15Pred_natAbs_lt_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.q15Pred_natAbs_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.q15Pred_zero_of_lyapunov_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.q15Pred_natAbs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.lyapunov_step_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.zeroStep_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.zeroStepN_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.zeroStepN_add' depends on axioms: [propext, Classical.choice]
+'VidaWave.Lifting.lyapunov_stepN_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.zeroStepN_prefix_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.lyapunov_strict_drop_after_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.lyapunov_zero_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.lpc_zero_input_lyapunov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.lpc_no_nonzero_limit_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.lpcDecode_replicate_zero_getElem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.lpcDecode_zero_after_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.P3_diff4_l1' does not depend on any axioms
+'VidaWave.Lifting.P4_leaky1_l1_lt' does not depend on any axioms
+'VidaWave.Lifting.P4_leaky1_pad4_l1_lt' does not depend on any axioms
+'VidaWave.Lifting.P5_l1_ar4_l1_lt' does not depend on any axioms
+'VidaWave.Lifting.dotQ15_P4_pad4_eq' depends on axioms: [propext, Classical.choice]
+'VidaWave.Lifting.P4_leaky1_zero_input_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.P4_leaky1_pad4_zero_input_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.P4_leaky1_no_nonzero_limit_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.P5_l1_ar4_zero_input_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.P5_l1_ar4_no_nonzero_limit_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.Lifting.roundNearest_P4_leaky1_nonzero_fixed_point' depends on axioms: [propext, Classical.choice]
+'VidaWave.ZigZag.zigzagEnc_eq_sshiftRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzagEnc_getLsbD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzagDec_getLsbD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag_dec_enc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag_enc_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzagDec_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag_toNat_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag_lt_of_natAbs_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag_toNat_le_two_mul_natAbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag_toNat_mod_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag32_eq_sshiftRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag32_dec_enc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag32_enc_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag32_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag32_zero_enc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag32_negOne_enc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag32_one_enc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag32_intMax_enc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag32_intMin_enc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag32_intMin_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag64_eq_sshiftRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag64_dec_enc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag64_enc_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag64_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag64_zero_enc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag64_negOne_enc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag64_one_enc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag64_intMax_enc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag64_intMin_enc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VidaWave.ZigZag.zigzag64_intMin_roundtrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+AXIOM_AUDIT_PASS: 445 theorems and 94 defs across [CaracterizacionF, LiftingExacto, ZigZag, VidaWave] verified; all axioms subset of [propext, Classical.choice, Quot.sound]; 0 custom axioms; 0 unsafe/opaque decls.
+================================================================================
