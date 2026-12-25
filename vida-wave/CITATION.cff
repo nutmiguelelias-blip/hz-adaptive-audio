@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Si usas este paquete, cítalo así. / If you use this package, please cite it as below."
+type: software
+title: "VIDA-Wave — Lossless Waveform Codec with a Mirror-Symmetry Self-Test: Freestanding C11 Kernel, Lean 4 Proof of the a = 2c + 1 Criterion & Sealed Preregistration"
+version: "1.0.0"
+date-released: "2026-12-25"
+authors:
+  - given-names: "Miguel Elías"
+    family-names: "Flores"
+    affiliation: "Instituto ODM"
+    orcid: "https://orcid.org/0009-0006-6405-8422"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+doi: "10.5281/zenodo.25641513"
+repository-code: "https://github.com/nutmiguelelias-blip/hz-adaptive-audio"
+abstract: "Volumen 20 de la V.I.D.A. Open Science Series. Códec sin pérdida con autodiagnóstico, prueba en Lean 4 del criterio a = 2c + 1 y prerregistro sellado. Continúa el Volumen 01 (doi 10.5281/zenodo.25606148). Código bajo Apache-2.0; texto, datos y figuras bajo CC-BY-4.0. Revisión por pares humanos pendiente."
+keywords:
+  - VIDA-Open-Science-Series
+  - lossless compression
+  - Lean 4
+  - freestanding C11
+  - built-in self-test
+  - open science

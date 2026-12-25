@@ -1,0 +1,16 @@
+parte,elemento,metodo,estados,limit_cycles,pasos_max_convergencia,longitud_ciclo,state_collapses,muestras,mean_lsb,r1,var_ratio,puntos_finales,pasos_colapso,punto_fijo
+P6a,P4_leaky1,trunc_zero,133,0,320,NA,NA,NA,NA,NA,NA,NA,NA,NA
+P6a_control_C1,P4_leaky1,round_nearest,64,64,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+P6a,P5_l1_ar4,trunc_zero,93537,0,320,NA,NA,NA,NA,NA,NA,NA,NA,NA
+P6a_control_C1,P5_l1_ar4,round_nearest,32,32,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+P6a,P6_res95,trunc_zero,16647,0,256,NA,NA,NA,NA,NA,NA,NA,NA,NA
+P6a_control_C1,P6_res95,round_nearest,1088,1088,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+P6a,P7_res998,trunc_zero,16647,0,4480,NA,NA,NA,NA,NA,NA,NA,NA,NA
+P6a_control_C1,P7_res998,round_nearest,1088,1088,NA,NA,NA,NA,NA,NA,NA,NA,NA,NA
+P6b_ciclo_k16,klimov_shamir_C=0x79B5,iteracion_completa,65536,NA,NA,65536,0,NA,NA,NA,NA,NA,NA,NA
+P6b_ciclo_k16,klimov_shamir_C=0x0005,iteracion_completa,65536,NA,NA,65536,0,NA,NA,NA,NA,NA,NA,NA
+P6b_ciclo_k16,klimov_shamir_C=0x0007,iteracion_completa,65536,NA,NA,65536,0,NA,NA,NA,NA,NA,NA,NA
+P6b_tpdf,tpdf_1lsb,klimov_shamir+F32,NA,NA,NA,NA,0,65536,0.003357,0.002803,0.993813,NA,NA,NA
+P6b_tpdf,tpdf_1lsb,klimov_shamir+F32,NA,NA,NA,NA,0,262144,0.002361,0.002630,0.999539,NA,NA,NA
+P6b_control_C2,"g_{3,1}",mapa_ingenuo_a_impar,65536,NA,NA,NA,NA,NA,NA,NA,NA,1,8,21845
+P6b_control_C2,"g_{73,36}",mapa_ingenuo_a_impar,65536,NA,NA,NA,NA,NA,NA,NA,NA,1,12,63740

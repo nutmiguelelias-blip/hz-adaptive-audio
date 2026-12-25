@@ -1,0 +1,5 @@
+senal,canales,bits,bits_inyectados,rechazados_corrupt,rechazados_bist,aceptados_con_error_silencioso,aceptados_sin_cambio
+sine_1k,2,16,2624,2386,0,238,0
+chirp_audio,2,16,2608,2510,0,98,0
+seismic_PS,2,16,4400,3090,0,1310,0
+detector_transient,2,16,3344,1221,0,2123,0

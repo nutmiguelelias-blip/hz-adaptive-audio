@@ -1,0 +1,11 @@
+clave,valor
+fecha_utc,2026-12-25T20:41:05Z
+sistema_operativo,Ubuntu 24.04.5 LTS
+arquitectura,x86_64
+cpu,Intel(R) Xeon(R) Processor @ 2.30GHz
+cpu_familia/modelo/stepping,6/167/1
+vcpus,2
+maquina_virtual,si
+compilador_primario,gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+python,3.13.18
+cpu_registrada_en_prerregistro,Intel Xeon Haswell-EP @ 2.30 GHz (4 vCPU KVM)

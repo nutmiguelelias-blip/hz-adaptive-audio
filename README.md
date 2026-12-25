@@ -395,3 +395,12 @@ Notice` line from `NOTICE.md`, which credits **Miguel Elias**. Citing the projec
 
 Por la regla de **no uso comercial**, no es «código abierto» según la definición de la OSI:
 el código se puede ver, usar y compartir, pero no para ganar dinero.
+
+## VIDA-Wave
+
+[`vida-wave/`](vida-wave/) es un paquete aparte: comprime sonido y señales de sensores sin
+perder un solo bit y revisa si la máquina se equivoca al recuperarlos. Incluye un núcleo C11
+freestanding, una prueba formal en Lean 4 y un prerregistro sellado. Es el Volumen 20 de la
+V.I.D.A. Open Science Series (DOI [10.5281/zenodo.25641513](https://doi.org/10.5281/zenodo.25641513)).
+Tiene sus propias licencias: Apache-2.0 para el código y CC-BY-4.0 para textos y datos. La
+revisión por pares humanos está pendiente.

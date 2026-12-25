@@ -15,6 +15,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+#ifdef _WIN32
+#include <malloc.h> /* _aligned_malloc: el CRT de Windows no trae aligned_alloc */
+#endif
 
 #include "vida_wave.h"
 
@@ -178,7 +181,11 @@ static inline int e2e_run_suite(int tier, const e2e_case_t *cases, size_t count)
  * UBSan-Safe Aligned Context Allocator & Tight ASan Heap Helpers
  * ========================================================================= */
 static inline struct vida_wave_ctx *e2e_ctx_alloc(void) {
+#ifdef _WIN32
+    void *p = _aligned_malloc(sizeof(struct vida_wave_ctx), 64u);
+#else
     void *p = aligned_alloc(64u, sizeof(struct vida_wave_ctx));
+#endif
     if (p == NULL) {
         return NULL;
     }
@@ -187,7 +194,11 @@ static inline struct vida_wave_ctx *e2e_ctx_alloc(void) {
 }
 
 static inline void e2e_ctx_free(struct vida_wave_ctx *ctx) {
+#ifdef _WIN32
+    _aligned_free(ctx);
+#else
     free(ctx);
+#endif
 }
 
 static inline uint16_t *e2e_u16_alloc_tight(size_t n) {

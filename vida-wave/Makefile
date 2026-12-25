@@ -111,7 +111,7 @@ END { \
 	print "OK   SIMD/FPU [" fname "]: 0 forbidden instructions across " insns " insns" \
 }
 
-.PHONY: all kernel-obj audit-kernel test-unit test bench clean
+.PHONY: all kernel-obj audit-kernel test-unit test-exp test bench ejemplo clean
 
 all: kernel-obj audit-kernel test-unit
 
@@ -144,6 +144,16 @@ $(UNIT_BIN): tests/test_kernel_unit.c $(KERNEL_BASE_OBJ) $(KERNEL_AVX2_OBJ) $(TO
 $(UNIT_SAN_BIN): tests/test_kernel_unit.c $(SAN_BASE_OBJ) $(SAN_AVX2_OBJ) $(TOOLCHAIN_STAMP)
 	@mkdir -p $(@D)
 	$(CC) $(UNIT_SAN_CFLAGS) tests/test_kernel_unit.c $(SAN_BASE_OBJ) $(SAN_AVX2_OBJ) -o $@
+
+EJEMPLO_BIN       := build/unit/hola_vida
+
+$(EJEMPLO_BIN): ejemplos/hola_vida.c $(KERNEL_BASE_OBJ) $(KERNEL_AVX2_OBJ) $(TOOLCHAIN_STAMP)
+	@mkdir -p $(@D)
+	@$(CC) $(UNIT_CFLAGS) ejemplos/hola_vida.c $(KERNEL_BASE_OBJ) $(KERNEL_AVX2_OBJ) -o $@
+
+# Comprime, recupera y hace sonar la alarma en una pantalla.
+ejemplo: $(EJEMPLO_BIN)
+	@./$(EJEMPLO_BIN)
 
 audit-kernel: kernel-obj
 	@echo "=== VIDA-Wave Kernel 3-Gate Binary Audit (CC=$(CC), VIDA_ENABLE_AVX2=$(VIDA_ENABLE_AVX2), STACK_LIMIT=$(STACK_LIMIT)) ==="
@@ -247,21 +257,39 @@ test-unit: $(UNIT_BIN) $(UNIT_SAN_BIN)
 	@echo "=== Running ASan+UBSan Unit Tests ($(UNIT_SAN_BIN)) ==="
 	./$(UNIT_SAN_BIN)
 
-test: test-unit
-	@if [ -f tests/test_vidawave_suite.c ]; then \
-		mkdir -p build/san; \
-		$(CC) $(UNIT_SAN_CFLAGS) tests/test_vidawave_suite.c $(SAN_BASE_OBJ) $(SAN_AVX2_OBJ) -lm -o build/san/test_vidawave_suite && \
-		./build/san/test_vidawave_suite; \
-	fi
+# --- Fase 4: batería experimental (Tests 1-4 y 6) bajo ASan+UBSan ---
+EXP_INC      := -D_POSIX_C_SOURCE=200809L -Itests -Itests/e2e
+SUITE_BIN    := build/san/test_vidawave_suite
+MUTANT_SRC   := build/mutante/vida_wave_mutada.c
+MUTANT_BIN   := build/san/test_bist_mutante
+BENCH_BIN    := build/bin/bench_vidawave
+EXP_HDRS     := tests/vida_exp_common.h tests/e2e/e2e_common.h include/vida_wave.h
 
-bench:
-	@if [ ! -f bench/bench_vidawave.c ]; then \
-		echo "ERROR: bench/bench_vidawave.c not yet present (scheduled for Milestone M4)." >&2; \
-		exit 1; \
-	fi
-	@mkdir -p build/bin
-	$(CC) -O2 -std=c11 $(STRICT_WARN) -Iinclude bench/bench_vidawave.c $(KERNEL_BASE_OBJ) $(KERNEL_AVX2_OBJ) -lm -o build/bin/bench_vidawave
-	./build/bin/bench_vidawave
+# Copia del núcleo con ganchos de falla en su aritmética real (Test 4).
+$(MUTANT_SRC): src/vida_wave.c scripts/mutar_nucleo.py
+	python3 scripts/mutar_nucleo.py $< $@
+
+$(SUITE_BIN): tests/test_vidawave_suite.c $(EXP_HDRS) $(SAN_BASE_OBJ) $(SAN_AVX2_OBJ)
+	@mkdir -p $(@D)
+	$(CC) $(UNIT_SAN_CFLAGS) $(EXP_INC) $< $(SAN_BASE_OBJ) $(SAN_AVX2_OBJ) -lm -o $@
+
+$(MUTANT_BIN): tests/test_bist_mutante.c $(EXP_HDRS) $(MUTANT_SRC) $(SAN_AVX2_OBJ)
+	@mkdir -p $(@D)
+	$(CC) $(UNIT_SAN_CFLAGS) $(EXP_INC) $< $(MUTANT_SRC) $(SAN_AVX2_OBJ) -lm -o $@
+
+test-exp: $(SUITE_BIN) $(MUTANT_BIN)
+	./$(SUITE_BIN)
+	./$(MUTANT_BIN)
+
+test: test-unit test-exp
+
+# --- Fase 4: Test 5. Depende de kernel-obj: `make clean && make bench` basta ---
+$(BENCH_BIN): bench/bench_vidawave.c $(EXP_HDRS) $(KERNEL_BASE_OBJ) $(KERNEL_AVX2_OBJ)
+	@mkdir -p $(@D)
+	$(CC) -O2 -std=c11 $(STRICT_WARN) $(EXP_INC) -Iinclude $< $(KERNEL_BASE_OBJ) $(KERNEL_AVX2_OBJ) -lm -o $@
+
+bench: kernel-obj $(BENCH_BIN)
+	./$(BENCH_BIN)
 
 clean:
 	rm -rf build

@@ -307,10 +307,20 @@ static int t2_f07_02_lpc_invalid_args(void) {
     }
     E2E_CHECK_EQ_ERR(vida_lpc_encode_channel(NULL, res, 8u, 0u, hist), VIDA_ERR_INVAL);
     E2E_CHECK_EQ_ERR(vida_lpc_encode_channel(in, NULL, 8u, 0u, hist), VIDA_ERR_INVAL);
-    E2E_CHECK_EQ_ERR(vida_lpc_encode_channel(in, res, 8u, 0u, NULL), VIDA_ERR_INVAL);
+    /* Contrato del núcleo (también fijado en test_kernel_unit.c): hist == NULL es
+     * válido y equivale a una historia de ceros que no se devuelve. */
+    int64_t sx[8] = { 5, -3, 900, -32768, 32767, 0, 1, -1 };
+    int64_t r_nul[8] = { 0 }, r_cero[8] = { 0 }, vuelta[8] = { 0 };
+    for (uint8_t p = 0u; p < 8u; ++p) {
+        int64_t h0[4] = { 0 };
+        E2E_CHECK_EQ_ERR(vida_lpc_encode_channel(sx, r_nul, 8u, p, NULL), VIDA_OK);
+        E2E_CHECK_EQ_ERR(vida_lpc_encode_channel(sx, r_cero, 8u, p, h0), VIDA_OK);
+        E2E_CHECK(memcmp(r_nul, r_cero, sizeof(r_nul)) == 0);
+        E2E_CHECK_EQ_ERR(vida_lpc_decode_channel(r_nul, vuelta, 8u, p, NULL), VIDA_OK);
+        E2E_CHECK(memcmp(vuelta, sx, sizeof(sx)) == 0);
+    }
     E2E_CHECK_EQ_ERR(vida_lpc_decode_channel(NULL, out, 8u, 0u, hist), VIDA_ERR_INVAL);
     E2E_CHECK_EQ_ERR(vida_lpc_decode_channel(res, NULL, 8u, 0u, hist), VIDA_ERR_INVAL);
-    E2E_CHECK_EQ_ERR(vida_lpc_decode_channel(res, out, 8u, 0u, NULL), VIDA_ERR_INVAL);
 
     /* Non-crash on invalid preset / NULL outputs */
     vida_lpc_get_preset(255u, NULL, NULL);
@@ -572,14 +582,19 @@ static int t2_f08_06_rice_lengths_and_inval(void) {
     E2E_CHECK_EQ_ERR(vida_rice_encode_block(NULL, 64u, 16u, words, 2048u, &wr), VIDA_ERR_INVAL);
     E2E_CHECK_EQ_ERR(vida_rice_encode_block(res, 64u, 16u, NULL, 2048u, &wr), VIDA_ERR_INVAL);
     E2E_CHECK_EQ_ERR(vida_rice_encode_block(res, 64u, 16u, words, 2048u, NULL), VIDA_ERR_INVAL);
-    E2E_CHECK_EQ_ERR(vida_rice_encode_block(res, 0u, 16u, words, 2048u, &wr), VIDA_ERR_INVAL);
+    /* Contrato del núcleo: un bloque vacío es válido y ocupa 0 palabras. */
+    wr = 99u;
+    E2E_CHECK_EQ_ERR(vida_rice_encode_block(res, 0u, 16u, words, 2048u, &wr), VIDA_OK);
+    E2E_CHECK_EQ_U64(wr, 0u);
     E2E_CHECK_EQ_ERR(vida_rice_encode_block(res, 64u, 8u, words, 2048u, &wr), VIDA_ERR_INVAL);
     E2E_CHECK_EQ_ERR(vida_rice_encode_block(res, 64u, 20u, words, 2048u, &wr), VIDA_ERR_INVAL);
     E2E_CHECK_EQ_ERR(vida_rice_encode_block(res, 64u, 64u, words, 2048u, &wr), VIDA_ERR_INVAL);
 
     E2E_CHECK_EQ_ERR(vida_rice_decode_block(NULL, 16u, 64u, 16u, dec, &cons), VIDA_ERR_INVAL);
     E2E_CHECK_EQ_ERR(vida_rice_decode_block(words, 16u, 64u, 16u, NULL, &cons), VIDA_ERR_INVAL);
-    E2E_CHECK_EQ_ERR(vida_rice_decode_block(words, 16u, 0u, 16u, dec, &cons), VIDA_ERR_INVAL);
+    cons = 99u;
+    E2E_CHECK_EQ_ERR(vida_rice_decode_block(words, 16u, 0u, 16u, dec, &cons), VIDA_OK);
+    E2E_CHECK_EQ_U64(cons, 0u);
     E2E_CHECK_EQ_ERR(vida_rice_decode_block(words, 16u, 64u, 12u, dec, &cons), VIDA_ERR_INVAL);
     return 0;
 }

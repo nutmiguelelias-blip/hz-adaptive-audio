@@ -1,0 +1,3 @@
+modo,bits_probados,decode_corrupt_sin_localizar,decode_bist_localizado,decode_ok_con_error,decode_ok_sin_cambio,canario_directo_detecta_16_carriles,canario_directo_bit_exacto
+linea_fija_0,16,13,3,0,0,16,16
+linea_fija_1,16,16,0,0,0,16,16

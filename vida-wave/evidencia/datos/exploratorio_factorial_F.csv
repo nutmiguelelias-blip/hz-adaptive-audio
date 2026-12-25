@@ -1,0 +1,13 @@
+senal,canales,bps_sin_predictor_sin_F,bps_sin_predictor_con_F,bps_con_predictor_sin_F,bps_con_predictor_con_F,efecto_F_con_predictor,ida_y_vuelta_ok
+sine_1k,1,16.4375,16.5417,6.1235,16.4790,10.3555,1
+sine_1k,2,16.4375,16.5521,6.1653,16.4999,10.3346,1
+chirp_audio,1,16.3594,16.5977,9.0703,16.4805,7.4102,1
+chirp_audio,2,16.3672,16.5879,9.0605,16.4746,7.4141,1
+seismic_PS,1,10.0308,16.5688,7.4221,16.5032,9.0811,1
+seismic_PS,2,9.9584,16.5664,7.3929,16.5028,9.1099,1
+detector_transient,1,8.6719,16.4062,7.1104,16.2517,9.1414,1
+detector_transient,2,8.5977,16.4929,7.0892,16.3312,9.2419,1
+audio_pcm_sintetico,1,13.4346,16.5603,6.2795,16.0835,9.8040,1
+audio_pcm_sintetico,2,13.4313,16.5580,6.2784,16.0823,9.8038,1
+white_noise_16b,1,16.5696,16.5696,16.5168,16.4946,-0.0222,1
+white_noise_16b,2,16.5732,16.5726,16.5092,16.4941,-0.0150,1
