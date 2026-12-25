@@ -290,5 +290,7 @@ int main(int argc, char **argv) {
         fclose(h);
     }
     printf("BENCH|salidas_no_identicas=%d\n", malas);
-    return (malas == 0 && g1 == VIDA_ERR_SIMD_UNSAFE && g2 == VIDA_ERR_SIMD_UNSAFE) ? 0 : 1;
+    /* Sin permiso, la ruta AVX2 se niega; si no está compilada, dice que no existe. */
+    vida_wave_err_t guarda = (rutas == 3) ? VIDA_ERR_SIMD_UNSAFE : VIDA_ERR_UNSUPPORTED;
+    return (malas == 0 && g1 == guarda && g2 == guarda) ? 0 : 1;
 }

@@ -4,8 +4,8 @@ P1,2,"max_abs_error == 0, mismatched == 0 y bit_exact == 1 en el 100 %",576/576,
 P1,3,Oposición extrema ejerce Side de 17/25/33 bits,"{'16': '17', '24': '25', '32': '33'}",CUMPLE
 P1,4,Binarios UBSan/ASan terminan en 0 sin alertas,3 binarios; ubsan=0; asan=0,CUMPLE
 P1,5,Controles VIDA_ERR_NOSPC y VIDA_ERR_INVAL al 100 %,2306/2306,CUMPLE
-P2,1,"F_{3,1}, k=16: 0 colisiones, espejo e inversa 65536/65536, 0 síndrome, 0 discrepancias",colisiones=0; espejo=65536; inversa=65536; síndrome=0; discrepancias=0,CUMPLE
-P2,2,"F_{73,36}, k=16: 0 colisiones, espejo e inversa 65536/65536, 0 síndrome, 0 discrepancias",colisiones=0; espejo=65536; inversa=65536; síndrome=0; discrepancias=0,CUMPLE
+P2,1,"F_{3,1}, k=16: 0 colisiones, espejo e inversa 65536/65536, 0 síndrome, 0 discrepancias",colisiones=0; espejo=65536; inversa=65536; síndrome=0; discrepancias=0; rutas=escalar+swar+avx2,CUMPLE
+P2,2,"F_{73,36}, k=16: 0 colisiones, espejo e inversa 65536/65536, 0 síndrome, 0 discrepancias",colisiones=0; espejo=65536; inversa=65536; síndrome=0; discrepancias=0; rutas=escalar+swar+avx2,CUMPLE
 P2,3,"F_{5,0}, k=3: collisions=4, testigo_ok=1","collisions=4, testigo_ok=1",CUMPLE
 P2,4,"F_{5,0}, k=16: collisions=16724, distinct_images=48812, mirror_fail=65536, testigo_ok=1","collisions=16724, distinct_images=48812, mirror_fail=65536, testigo_ok=1",CUMPLE
 P2,5,"F_{2,0}, k=1: collisions=1, testigo_ok=1","collisions=1, testigo_ok=1",CUMPLE

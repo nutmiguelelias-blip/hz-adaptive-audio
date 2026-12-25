@@ -347,7 +347,7 @@ El modelo reducido del generador, con $k = 16$, recorre un ciclo único de 65536
 
 ### Portabilidad
 
-El núcleo compiló sin advertencias y la batería y el benchmark terminaron sin fallos con GCC y Clang en Linux, y con MinGW-w64 GCC para Windows ejecutado bajo Wine. No se probó en un Windows real ni con sanitizadores en esa plataforma. Datos: `evidencia/datos/compatibilidad_compiladores.csv`.
+El núcleo compiló sin advertencias y la batería y el benchmark terminaron sin fallos con GCC y Clang en Linux, y con MinGW-w64 GCC para Windows ejecutado bajo Wine. No se probó en un Windows real ni con sanitizadores en esa plataforma. En un procesador emulado sin AVX2, la batería terminó sin fallos por las rutas escalar y SWAR (`evidencia/informes/PRUEBA-SIN-AVX2.txt`). Datos: `evidencia/datos/compatibilidad_compiladores.csv`.
 
 ## Errores encontrados y corregidos durante el desarrollo
 
@@ -362,6 +362,7 @@ Esta lista cubre las Fases 4 y 5. El repositorio no conserva un registro de los 
 7. **Una revisión interna hecha por otro modelo de IA encontró fallos en nuestro borrador.** El texto atribuía a $F$ toda la pérdida del control B, el resumen decía que el códec comprueba «su propia aritmética», el evaluador aceptaba P6 sin las filas del dither y no exigía todos los subcriterios sellados, y un benchmark fallido no detenía el proceso. Todo se corrigió antes de publicar. Los veredictos no cambiaron.
 8. **El borrador decía que no conocíamos una caracterización previa de $F$.** Era falso. La definición, la mitad suficiente, la simetría y la inversa están en el Volumen 01 del mismo autor, y la auditoría bibliográfica no había revisado sus propios depósitos. Tampoco decía que con $c = 0$ sale el código de Gray, ni que el síndrome sigue un método conocido. Se corrigió antes de publicar.
 9. **El borrador daba más peso del debido al Teorema 3 y al canario.** Una búsqueda amplia de antecedentes mostró que el primero es un hecho elemental de los filtros con truncamiento y que el segundo tiene parientes conocidos. Se rebajaron las afirmaciones y se citaron la lógica alternante, RESO y ED4I.
+10. **El script de reproducción se cerraba en procesadores sin AVX2.** Suponía que existían esas instrucciones solo porque el compilador sabía generarlas. Lo señaló una revisión automática del repositorio y lo confirmamos con un procesador emulado. Ahora el script pregunta al procesador antes de usarlas y, si faltan, lo dice en los veredictos. Dos pruebas de extremo a extremo hacían la misma suposición y también se corrigieron.
 
 Tres límites **no se corrigieron** porque exigen cambiar el diseño: la carga útil no tiene suma de verificación, una cabecera dañada impide localizar la falla y el síndrome es ciego a averías persistentes en $ax + c$.
 

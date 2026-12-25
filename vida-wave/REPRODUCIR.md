@@ -26,6 +26,7 @@ python3 scripts/generar_figuras.py && python3 scripts/construir_manuscrito.py --
 - El comando 2 tarda entre uno y cuatro minutos y **reescribe** `evidencia/datos/`. Los conteos, los errores y las tasas en bps deben salir iguales con el mismo compilador. Los tiempos cambian en cada equipo.
 - Por eso, después del comando 2, `MANIFEST.sha256` ya no coincide. Para volver a los datos publicados usa `git checkout -- .`. Para sellar tus propias mediciones usa `python3 scripts/sellar_paquete.py`.
 - El manuscrito se regenera con tus números. No hay que copiar cifras a mano.
+- Si tu procesador no tiene AVX2 (procesadores antiguos y algunas máquinas virtuales), el script lo detecta y mide solo las rutas escalar y SWAR. P2 y P5 salen FALLA, porque el prerregistro exige medir también AVX2; lo demás es comparable. Con `make`, usa `make VIDA_ENABLE_AVX2=0 test`.
 - Sin sanitizadores (por ejemplo, con MinGW GCC) P1 sale FALLA, porque el prerregistro los exige. llvm-mingw sí los trae, pero no lo hemos probado; en Windows solo se verificó MinGW GCC bajo Wine.
 
 ## Por partes

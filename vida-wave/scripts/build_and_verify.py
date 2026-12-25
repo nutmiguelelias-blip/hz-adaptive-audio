@@ -7,6 +7,7 @@ No necesita make. Uso típico:
     python3 scripts/build_and_verify.py            # todo
     python3 scripts/build_and_verify.py --cc clang # otro compilador
     python3 scripts/build_and_verify.py --sin-lean # sin la parte formal
+    python3 scripts/build_and_verify.py --sin-avx2 # solo las rutas escalar y SWAR
 
 SPDX-License-Identifier: Apache-2.0
 """
@@ -77,6 +78,7 @@ class Cadena:
         self.clang = "__clang__" in macros
         self.windows = "_WIN32" in macros
         self.x86 = "__x86_64__" in macros
+        self.avx2 = self.x86  # main() lo corrige según el procesador que ejecuta las pruebas
         self.version = corre([cc, "--version"]).stdout.splitlines()[0].strip()
         self.destino = corre([cc, "-dumpmachine"]).stdout.strip()
         pre = "x86_64-w64-mingw32-" if self.windows and shutil.which("x86_64-w64-mingw32-nm") else ""
@@ -99,7 +101,8 @@ class Cadena:
         """Compila los dos objetos; devuelve rutas y número de advertencias."""
         objs, avisos = [], 0
         for src, extra in (("vida_wave.c", SIN_FPU if self.x86 else []),
-                           ("vida_wave_avx2.c", ["-mavx2", "-DVIDA_ENABLE_AVX2=1"] if self.x86 else [])):
+                           ("vida_wave_avx2.c", ["-mavx2", "-DVIDA_ENABLE_AVX2=1"] if self.avx2
+                            else SIN_FPU if self.x86 else [])):
             o = self.dir / f"{modo}_{Path(src).stem}.o"
             op = SAN if modo == "san" else ["-O2", *self.pila()]
             orden = [self.cc, *op, *self.base(), *extra, "-c", f"src/{src}", "-o", str(o)]
@@ -132,6 +135,16 @@ class Cadena:
         e = self.dir / f"vacio{self.exe}"
         corre([self.cc, str(t), "-o", str(e)])
         return self.ejecuta(e, ok=False).returncode == 0
+
+    def procesador_con_avx2(self) -> bool:
+        """Que el compilador sepa generar AVX2 no basta: se le pregunta al procesador con un programa."""
+        if not self.x86:
+            return False
+        t = self.dir / "sonda_avx2.c"
+        t.write_text('int main(void){__builtin_cpu_init();return __builtin_cpu_supports("avx2")?0:3;}\n', encoding="utf-8")
+        e = self.dir / f"sonda_avx2{self.exe}"
+        return (corre([self.cc, str(t), "-o", str(e)], ok=False).returncode == 0
+                and self.ejecuta(e, ok=False).returncode == 0)
 
     def sanitiza(self) -> bool:
         """¿Compila Y ejecuta con ASan+UBSan? (mingw-gcc no trae ASan; llvm-mingw sí)."""
@@ -258,6 +271,7 @@ def compatibilidad(principal: Cadena) -> None:
         if shutil.which(cc) is None:
             continue
         c = Cadena(cc, None if os.name == "nt" else lz)
+        c.avx2 = c.x86 and principal.avx2  # mismo procesador
         nativo = os.name == "nt" or not c.windows
         try:
             objs, av = c.nucleo("o2")
@@ -343,11 +357,15 @@ def main() -> int:
         (c for c in ("gcc", "clang", "x86_64-w64-mingw32-clang") if shutil.which(c)), "gcc"))
     ap.add_argument("--sin-lean", action="store_true", help="omite Lean (conserva lean_verificacion.csv previo)")
     ap.add_argument("--sin-compat", action="store_true", help="omite los demás compiladores")
+    ap.add_argument("--sin-avx2", action="store_true", help="omite la ruta AVX2 aunque el procesador la tenga")
     a = ap.parse_args()
     DATOS.mkdir(parents=True, exist_ok=True)
     try:
         sello()
         cad = Cadena(a.cc)
+        cad.avx2 = not a.sin_avx2 and cad.procesador_con_avx2()
+        if not cad.avx2:
+            print("      Sin AVX2: se miden solo las rutas escalar y SWAR.")
         entorno(cad)
         experimentos(cad)
         ejemplo_papel_y_lapiz.main()
@@ -361,6 +379,8 @@ def main() -> int:
     print("[7/7] Evaluación literal del prerregistro")
     rc = EV.main()
     res = C.extract_prereg_verdicts_csv(DATOS / "evaluacion_prerregistro.csv")
+    if not cad.avx2:
+        print("Este procesador no midió AVX2. El prerregistro exige esa ruta en P2 y P5: por eso salen FALLA aquí.")
     return rc or (0 if all(v == "CUMPLE" for v in res.values()) else 1)
 
 

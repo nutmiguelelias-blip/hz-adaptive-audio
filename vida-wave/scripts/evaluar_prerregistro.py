@@ -94,7 +94,7 @@ def p2() -> Crit:
                                                            "escalar+swar+avx2")
         out.append((f"{m}, k=16: 0 colisiones, espejo e inversa 65536/65536, 0 síndrome, 0 discrepancias",
                     f"colisiones={f['collisions']}; espejo={f['mirror_ok']}; inversa={f['inv_exact']}; "
-                    f"síndrome={f['alu_syndrome']}; discrepancias={f['backend_discrepancies']}", ok))
+                    f"síndrome={f['alu_syndrome']}; discrepancias={f['backend_discrepancies']}; rutas={f['rutas']}", ok))
     esp = [("F_{5,0}", "3", {"collisions": "4", "testigo_ok": "1"}),
            ("F_{5,0}", "16", {"collisions": "16724", "distinct_images": "48812", "mirror_fail": "65536",
                               "testigo_ok": "1"}),
@@ -162,10 +162,12 @@ def p5() -> Crit:
     k = leer("auditoria_kernel.csv")
     h = {f["metrica"]: f["valor"] for f in leer("test5_huella_memoria.csv")}
     sw = uno(t, carga="vida_f16_inv", backend="gpr_swar")
-    av = uno(t, carga="vida_f16_inv", backend="avx2")
-    a, b, c = float(sw["razon_vs_escalar"]), float(av["razon_vs_escalar"]), float(av["razon_vs_swar"])
+    hay = any(f["carga"] == "vida_f16_inv" and f["backend"] == "avx2" for f in t)  # falta si el procesador no la tiene
+    av = uno(t, carga="vida_f16_inv", backend="avx2") if hay else {}
+    a, b, c = float(sw["razon_vs_escalar"]), *(float(av.get(x, "nan")) for x in ("razon_vs_escalar", "razon_vs_swar"))
     prot = all(uno(t, carga="vida_f16_inv", backend=r)["n_unidades"] == "4096"
-               for r in ("escalar", "gpr_swar", "avx2"))
+               for r in ("escalar", "gpr_swar", *(("avx2",) if hay else ())))
+    sin = "sin medir: el procesador no tiene AVX2"
     prot_t = bool(t) and all(int(f["calentamiento"]) >= 64 and int(f["repeticiones"]) >= 51 for f in t)
     en = [float(f["rtf"]) for f in t if f["carga"] == "codec_encode"]
     de = [float(f["rtf"]) for f in t if f["carga"] == "codec_decode"]
@@ -175,8 +177,8 @@ def p5() -> Crit:
         ("Salidas idénticas bit a bit entre rutas antes de medir", f"{h['salidas_no_identicas']} distintas",
          h["salidas_no_identicas"] == "0"),
         ("SWAR/Escalar >= 1.5x en vida_f16_inv (N=4096, mediana)", f"{a:.3f}x", prot and a >= 1.5),
-        ("AVX2/Escalar >= 4.0x", f"{b:.3f}x", prot and b >= 4.0),
-        ("AVX2/SWAR >= 1.5x", f"{c:.3f}x", prot and c >= 1.5),
+        ("AVX2/Escalar >= 4.0x", f"{b:.3f}x" if hay else sin, prot and b >= 4.0),
+        ("AVX2/SWAR >= 1.5x", f"{c:.3f}x" if hay else sin, prot and c >= 1.5),
         ("RTF_encode >= 10x (peor corpus)", f"{min(en):.1f}x", min(en) >= 10.0),
         ("RTF_decode >= 10x (peor corpus)", f"{min(de):.1f}x", min(de) >= 10.0),
         ("0 instrucciones FPU/SIMD/x87 en vida_wave.o", base["fpu_simd_x87_insns"], base["fpu_simd_x87_insns"] == "0"),

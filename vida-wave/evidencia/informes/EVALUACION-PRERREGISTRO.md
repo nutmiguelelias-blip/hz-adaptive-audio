@@ -32,8 +32,8 @@ Datos: `test2_exhaustividad_biyeccion.csv`
 
 | Criterio sellado | Observado | Resultado |
 | :-- | :-- | :-- |
-| F_{3,1}, k=16: 0 colisiones, espejo e inversa 65536/65536, 0 síndrome, 0 discrepancias | colisiones=0; espejo=65536; inversa=65536; síndrome=0; discrepancias=0 | CUMPLE |
-| F_{73,36}, k=16: 0 colisiones, espejo e inversa 65536/65536, 0 síndrome, 0 discrepancias | colisiones=0; espejo=65536; inversa=65536; síndrome=0; discrepancias=0 | CUMPLE |
+| F_{3,1}, k=16: 0 colisiones, espejo e inversa 65536/65536, 0 síndrome, 0 discrepancias | colisiones=0; espejo=65536; inversa=65536; síndrome=0; discrepancias=0; rutas=escalar+swar+avx2 | CUMPLE |
+| F_{73,36}, k=16: 0 colisiones, espejo e inversa 65536/65536, 0 síndrome, 0 discrepancias | colisiones=0; espejo=65536; inversa=65536; síndrome=0; discrepancias=0; rutas=escalar+swar+avx2 | CUMPLE |
 | F_{5,0}, k=3: collisions=4, testigo_ok=1 | collisions=4, testigo_ok=1 | CUMPLE |
 | F_{5,0}, k=16: collisions=16724, distinct_images=48812, mirror_fail=65536, testigo_ok=1 | collisions=16724, distinct_images=48812, mirror_fail=65536, testigo_ok=1 | CUMPLE |
 | F_{2,0}, k=1: collisions=1, testigo_ok=1 | collisions=1, testigo_ok=1 | CUMPLE |

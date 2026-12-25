@@ -1232,10 +1232,12 @@ static int t1_f11_04_avx2_simd_unsafe(void) {
     const uint32_t bad_flags[3] = {
         VIDA_FLAG_NONE, VIDA_FLAG_HYBRID_DITHER, VIDA_FLAG_BYPASS_BIJ
     };
+    /* The scalar stub built for hosts without AVX2 always answers UNSUPPORTED. */
+    const vida_wave_err_t guard = vida_avx2_compiled() ? VIDA_ERR_SIMD_UNSAFE : VIDA_ERR_UNSUPPORTED;
     uint32_t syn = 0u;
     for (size_t i = 0u; i < 3u; ++i) {
-        E2E_CHECK_EQ_ERR(vida_f16_fwd_batch_avx2(in, out, 32u, 36u, bad_flags[i]), VIDA_ERR_SIMD_UNSAFE);
-        E2E_CHECK_EQ_ERR(vida_f16_inv_batch_avx2(in, out, 32u, 36u, bad_flags[i], &syn), VIDA_ERR_SIMD_UNSAFE);
+        E2E_CHECK_EQ_ERR(vida_f16_fwd_batch_avx2(in, out, 32u, 36u, bad_flags[i]), guard);
+        E2E_CHECK_EQ_ERR(vida_f16_inv_batch_avx2(in, out, 32u, 36u, bad_flags[i], &syn), guard);
         for (size_t j = 0u; j < 32u; ++j) {
             E2E_CHECK_EQ_U64(out[j], 0xBEEFu);
         }

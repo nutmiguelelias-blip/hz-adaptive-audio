@@ -1042,9 +1042,10 @@ static int t2_f11_04_avx2_null_and_guard_prec(void) {
     uint16_t in[16] = { 0 }, out[16] = { 0 };
     uint32_t syn = 0x3C3Cu;
 
-    /* n=0 without SIMD_SAVED must still return VIDA_ERR_SIMD_UNSAFE */
-    E2E_CHECK_EQ_ERR(vida_f16_fwd_batch_avx2(in, out, 0u, 36u, VIDA_FLAG_NONE), VIDA_ERR_SIMD_UNSAFE);
-    E2E_CHECK_EQ_ERR(vida_f16_inv_batch_avx2(in, out, 0u, 36u, VIDA_FLAG_NONE, &syn), VIDA_ERR_SIMD_UNSAFE);
+    /* n=0 without SIMD_SAVED must still return VIDA_ERR_SIMD_UNSAFE (UNSUPPORTED in the scalar stub) */
+    const vida_wave_err_t guard = vida_avx2_compiled() ? VIDA_ERR_SIMD_UNSAFE : VIDA_ERR_UNSUPPORTED;
+    E2E_CHECK_EQ_ERR(vida_f16_fwd_batch_avx2(in, out, 0u, 36u, VIDA_FLAG_NONE), guard);
+    E2E_CHECK_EQ_ERR(vida_f16_inv_batch_avx2(in, out, 0u, 36u, VIDA_FLAG_NONE, &syn), guard);
 
     /* NULL pointers with SIMD_SAVED */
     vida_wave_err_t en1 = vida_f16_fwd_batch_avx2(NULL, out, 16u, 36u, VIDA_FLAG_SIMD_SAVED);

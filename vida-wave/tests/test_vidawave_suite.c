@@ -412,7 +412,7 @@ static void t2_positivo(FILE *f, uint16_t c) {
             65536u - inv_ok, (unsigned)syn, disc_fwd + disc_inv,
             avx ? "escalar+swar+avx2" : "escalar+swar");
     espera(dist == 65536u && espejo == 65536u && inv_ok == 65536u && syn == 0u &&
-           disc_fwd == 0u && disc_inv == 0u && avx && ev == VIDA_OK, "P2: control positivo");
+           disc_fwd == 0u && disc_inv == 0u && (!avx || ev == VIDA_OK), "P2: control positivo");
 }
 
 static unsigned t2_general(FILE *f, uint32_t a, uint32_t c, unsigned k, bool prereg,
