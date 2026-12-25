@@ -1,0 +1,7 @@
+unidad,modo,alcance,bits,bits_con_salida_erronea,sindrome_escalar,sindrome_swar,canario,tramas_rechazadas,tramas_con_error_silencioso,tramas_correctas
+a*x+c,bit_flip,solo_inversa,16,16,0,0,16,16,0,0
+a*x+c,stuck_at_1,solo_inversa,16,16,0,0,16,16,0,0
+a*x+c,stuck_at_0,solo_inversa,16,15,0,0,15,15,0,1
+a*x+c,bit_flip,inversa_y_directa,16,16,0,0,0,16,0,0
+a*x+c,stuck_at_1,inversa_y_directa,16,16,0,0,16,16,0,0
+a*x+c,stuck_at_0,inversa_y_directa,16,15,0,0,16,16,0,0

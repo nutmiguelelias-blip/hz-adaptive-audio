@@ -1,0 +1,50 @@
+prediccion,criterio_num,criterio,observado,resultado
+P1,1,"Cobertura completa (8 clases, 16/24/32 bits, 1..16 canales)",576 configuraciones; faltantes=0,CUMPLE
+P1,2,"max_abs_error == 0, mismatched == 0 y bit_exact == 1 en el 100 %",576/576,CUMPLE
+P1,3,Oposición extrema ejerce Side de 17/25/33 bits,"{'16': '17', '24': '25', '32': '33'}",CUMPLE
+P1,4,Binarios UBSan/ASan terminan en 0 sin alertas,3 binarios; ubsan=0; asan=0,CUMPLE
+P1,5,Controles VIDA_ERR_NOSPC y VIDA_ERR_INVAL al 100 %,2306/2306,CUMPLE
+P2,1,"F_{3,1}, k=16: 0 colisiones, espejo e inversa 65536/65536, 0 síndrome, 0 discrepancias",colisiones=0; espejo=65536; inversa=65536; síndrome=0; discrepancias=0; rutas=escalar+swar+avx2,CUMPLE
+P2,2,"F_{73,36}, k=16: 0 colisiones, espejo e inversa 65536/65536, 0 síndrome, 0 discrepancias",colisiones=0; espejo=65536; inversa=65536; síndrome=0; discrepancias=0; rutas=escalar+swar+avx2,CUMPLE
+P2,3,"F_{5,0}, k=3: collisions=4, testigo_ok=1","collisions=4, testigo_ok=1",CUMPLE
+P2,4,"F_{5,0}, k=16: collisions=16724, distinct_images=48812, mirror_fail=65536, testigo_ok=1","collisions=16724, distinct_images=48812, mirror_fail=65536, testigo_ok=1",CUMPLE
+P2,5,"F_{2,0}, k=1: collisions=1, testigo_ok=1","collisions=1, testigo_ok=1",CUMPLE
+P2,6,"F_{2,0}, k=15: collisions=16384, distinct_images=16384","collisions=16384, distinct_images=16384",CUMPLE
+P2,7,"F_{2,0}, k=16: collisions=0, mirror_fail=65536, zipper_fail=32768, testigo_ok=1","collisions=0, mirror_fail=65536, zipper_fail=32768, testigo_ok=1",CUMPLE
+P2,8,"F_{4,0}, k=16: collisions=32768, mirror_fail=65536","collisions=32768, mirror_fail=65536",CUMPLE
+P3,1,"sine_1k: delta >= +2.0 bps, bps_pre >= 15.5, palabras_post == palabras_sin_F, error 0",peor delta=10.0857; peor bps_pre=16.5417; variantes=4,CUMPLE
+P3,2,"chirp_audio: delta >= +2.0 bps, bps_pre >= 15.5, palabras_post == palabras_sin_F, error 0",peor delta=7.4241; peor bps_pre=16.5725; variantes=4,CUMPLE
+P3,3,"seismic_PS: delta >= +2.0 bps, bps_pre >= 15.5, palabras_post == palabras_sin_F, error 0",peor delta=9.0876; peor bps_pre=16.5625; variantes=4,CUMPLE
+P3,4,"detector_transient: delta >= +2.0 bps, bps_pre >= 15.5, palabras_post == palabras_sin_F, error 0",peor delta=9.2693; peor bps_pre=16.4062; variantes=4,CUMPLE
+P4,1,"Control sano: 0 falsos positivos (ok, máscara y síndrome) con al menos 1 evaluación",0 en 65792,CUMPLE
+P4,2,ALU: 16 bits inyectados por modo sobre lotes de al menos 256 palabras,16 x 65536; 16 x 65536; 16 x 65536; 16 x 65536,CUMPLE
+P4,3,"dma_bit_flip: detección, carril y bit 256/256",256/256/256 de 256,CUMPLE
+P4,4,"dma_stuck_at_0: detección, carril y bit 256/256",256/256/256 de 256,CUMPLE
+P4,5,"dma_stuck_at_1: detección, carril y bit 256/256",256/256/256 de 256,CUMPLE
+P4,6,alu_x_bit_flip: 16/16 por síndrome,16/16,CUMPLE
+P4,7,alu_x_stuck_at_1: 16/16 por síndrome,16/16,CUMPLE
+P4,8,alu_x_stuck_at_0: 15/15 en bits 1..15 y 15/16 en total,15/15; 15/16,CUMPLE
+P4,9,"alu_fx_bit_flip: 15/15 por síndrome (bits 0..14), 15/16 en total y 16/16 con el canario",15/15; 15/16; 16/16,CUMPLE
+P4,10,Ley diferencial pre-F: 16/16 bits,16/16,CUMPLE
+P5,1,Protocolo: >= 64 de calentamiento y >= 51 repeticiones en todas las cargas,49 filas,CUMPLE
+P5,2,Salidas idénticas bit a bit entre rutas antes de medir,0 distintas,CUMPLE
+P5,3,"SWAR/Escalar >= 1.5x en vida_f16_inv (N=4096, mediana)",2.927x,CUMPLE
+P5,4,AVX2/Escalar >= 4.0x,18.498x,CUMPLE
+P5,5,AVX2/SWAR >= 1.5x,6.320x,CUMPLE
+P5,6,RTF_encode >= 10x (peor corpus),187.3x,CUMPLE
+P5,7,RTF_decode >= 10x (peor corpus),458.5x,CUMPLE
+P5,8,0 instrucciones FPU/SIMD/x87 en vida_wave.o,0,CUMPLE
+P5,9,0 símbolos indefinidos en ambos objetos,0 y 0,CUMPLE
+P5,10,"alignof == 64, sizeof % 64 == 0, sizeof <= 65536",64; 0; 37504,CUMPLE
+P5,11,Pila <= 512 B y estrictamente static en todas las funciones,máx 400 y 48 B; no static=0+0,CUMPLE
+P5,12,Compilación estricta con 0 advertencias,0 y 0,CUMPLE
+P5,13,AVX2 sin VIDA_FLAG_SIMD_SAVED retorna VIDA_ERR_SIMD_UNSAFE,-6 y -6,CUMPLE
+P6,1,P4_leaky1: 0/133 ciclos con trunc_zero y C1 > 0,0/133; C1=64/64,CUMPLE
+P6,2,P6_res95: 0/16647 ciclos con trunc_zero y C1 > 0,0/16647; C1=1088/1088,CUMPLE
+P6,3,P7_res998: 0/16647 ciclos con trunc_zero y C1 > 0,0/16647; C1=1088/1088,CUMPLE
+P6,4,P5_l1_ar4: 0/93537 ciclos con trunc_zero y C1 > 0,0/93537; C1=32/32,CUMPLE
+P6,5,Klimov-Shamir k=16: ciclo 65536 y 0 colapsos,"65536, 65536, 65536",CUMPLE
+P6,6,"TPDF N=65536: 0 colapsos, |media|<0.05, |r1|<0.02, var en [0.95, 1.05]",0; 0.003357; 0.002803; 0.993813,CUMPLE
+P6,7,"TPDF N=262144: 0 colapsos, |media|<0.05, |r1|<0.02, var en [0.95, 1.05]",0; 0.002361; 0.00263; 0.999539,CUMPLE
+P6,8,"C2 g_{3,1}: colapsa a 1 punto fijo (21845) en 8 pasos",1; 8; 21845,CUMPLE
+P6,9,"C2 g_{73,36}: colapsa a 1 punto fijo (63740) en 12 pasos",1; 12; 63740,CUMPLE

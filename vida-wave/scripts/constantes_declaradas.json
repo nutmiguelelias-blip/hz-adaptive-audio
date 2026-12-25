@@ -1,0 +1,145 @@
+{
+  "0": {
+    "motivo": "Notación matemática, índices de bit y parámetros de los mapas"
+  },
+  "01": {
+    "motivo": "Número de volumen de la serie V.I.D.A.",
+    "fuente": "paper/bibliografia.bib"
+  },
+  "1": {
+    "motivo": "Notación matemática, numeración y número mínimo de canales; constante c=1"
+  },
+  "2": {
+    "motivo": "Notación matemática y parámetros de los mapas"
+  },
+  "3": {
+    "motivo": "Notación, numeración y ancho k=3 prerregistrado",
+    "fuente": "evidencia/informes/PREDICCIONES-SELLADAS.md"
+  },
+  "4": {
+    "motivo": "Versión mayor de Lean, numeración de fases y tests, vCPU registradas en el sello",
+    "fuente": "evidencia/informes/PREDICCIONES-SELLADAS.md"
+  },
+  "5": {
+    "motivo": "Numeración, parámetro a=5 y sobrecosto mono: 80 palabras x 16 bits / 256 muestras"
+  },
+  "6": {
+    "motivo": "Numeración de tests"
+  },
+  "15": {
+    "motivo": "Exponente de Q15, bits del síndrome y ancho k=15 prerregistrado",
+    "fuente": "evidencia/informes/PREDICCIONES-SELLADAS.md"
+  },
+  "16": {
+    "motivo": "Bits de muestra y de palabra, canales máximos, carriles y palabras de cabecera",
+    "fuente": "include/vida_wave.h"
+  },
+  "17": {
+    "motivo": "Bits de la diferencia para entrada de 16 bits",
+    "fuente": "evidencia/informes/PREDICCIONES-SELLADAS.md"
+  },
+  "24": {
+    "motivo": "Bits de muestra",
+    "fuente": "include/vida_wave.h"
+  },
+  "25": {
+    "motivo": "Bits de la diferencia para entrada de 24 bits; día de la fecha",
+    "fuente": "evidencia/informes/PREDICCIONES-SELLADAS.md"
+  },
+  "32": {
+    "motivo": "Bits de muestra; ancho pendiente; 16 bits x 2 modos de línea fija",
+    "fuente": "include/vida_wave.h"
+  },
+  "33": {
+    "motivo": "Bits de la diferencia para entrada de 32 bits",
+    "fuente": "evidencia/informes/PREDICCIONES-SELLADAS.md"
+  },
+  "36": {
+    "motivo": "Constante c base",
+    "fuente": "include/vida_wave.h"
+  },
+  "48": {
+    "motivo": "Frecuencia de muestreo en kHz",
+    "fuente": "evidencia/informes/PREDICCIONES-SELLADAS.md"
+  },
+  "64": {
+    "motivo": "Subbloque Rice, palabras de canario, alineación, calentamiento",
+    "fuente": "include/vida_wave.h"
+  },
+  "73": {
+    "motivo": "Multiplicador a = 2*36 + 1",
+    "fuente": "evidencia/informes/PREDICCIONES-SELLADAS.md"
+  },
+  "256": {
+    "motivo": "Muestras por trama; nombre SHA-256",
+    "fuente": "include/vida_wave.h"
+  },
+  "512": {
+    "motivo": "Límite de pila en bytes",
+    "fuente": "include/vida_wave.h"
+  },
+  "4096": {
+    "motivo": "Palabras del lote del Test 5",
+    "fuente": "bench/bench_vidawave.c"
+  },
+  "20000": {
+    "motivo": "Tope de pasos del Test 6",
+    "fuente": "tests/test_vidawave_suite.c"
+  },
+  "65792": {
+    "motivo": "Evaluaciones sanas del Test 4: 65536 canarios + 256 tramas",
+    "fuente": "evidencia/datos/test4_bist_fallas.csv"
+  },
+  "2.5": {
+    "motivo": "Sobrecosto estéreo: 80 palabras x 16 bits / 512 muestras"
+  },
+  "2026": {
+    "motivo": "Año"
+  },
+  "1.0.0": {
+    "motivo": "Versión del paquete",
+    "fuente": "lean/lakefile.toml"
+  },
+  "2.0": {
+    "motivo": "Versión de la licencia Apache",
+    "fuente": "LICENSE-CODE"
+  },
+  "4.0": {
+    "motivo": "Versión de la licencia CC-BY",
+    "fuente": "LICENSE-DOCS"
+  },
+  "4.37.1": {
+    "motivo": "Versión de Lean",
+    "fuente": "lean/AXIOMAS_VERIFICADOS.txt"
+  },
+  "13.3.0": {
+    "motivo": "Versión de GCC",
+    "fuente": "evidencia/datos/auditoria_kernel.csv"
+  },
+  "5.6": {
+    "motivo": "Versión del modelo de IA que asistió en las Fases 4 y 5"
+  },
+  "121.0": {
+    "motivo": "Número de la norma CCSDS",
+    "fuente": "paper/bibliografia.bib"
+  },
+  "65536": {
+    "motivo": "Todos los estados de k=16",
+    "fuente": "evidencia/informes/PREDICCIONES-SELLADAS.md"
+  },
+  "7": {
+    "motivo": "Ejemplo de la receta «por 7 más 3», y numeración"
+  },
+  "8": {
+    "motivo": "Valor de la cifra binaria más alta con 4 bits y reloj de 8 horas",
+    "fuente": "evidencia/datos/ejemplo_4_bits.csv"
+  },
+  "20": {
+    "motivo": "Número de volumen de la serie V.I.D.A. asignado a este trabajo",
+    "fuente": ".zenodo.json"
+  },
+  "10.5281": {
+    "motivo": "Prefijo del DOI de Zenodo",
+    "fuente": "paper/bibliografia.bib"
+  }
+}

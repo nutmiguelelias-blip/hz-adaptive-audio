@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<!-- Generado por scripts/construir_paper.py desde paper/paper_vol20.fuente.html. No editar a mano. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>VIDA-Wave (Volumen 20, v1.0.0)</title>
+<meta name="author" content="Miguel Elías Flores">
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact }
+body { margin: 0; text-rendering: geometricPrecision; background: #dfe5ea; color: #22303c; font: 9.3pt/1.45 Inter, "Segoe UI", Helvetica, Arial, sans-serif }
+.hoja { position: relative; width: 210mm; height: 297mm; margin: 0 auto; padding: 19mm 14mm 13mm; background: #fff; overflow: hidden; break-after: page }
+.hoja:last-child { break-after: auto }
+.barra { position: absolute; inset: 0 0 auto 0; height: 13mm; padding: 0 14mm; background: #14213d; border-bottom: 1.1mm solid #0e7c7b; color: #fff; display: flex; align-items: center; justify-content: space-between; font-size: 7.6pt; font-weight: 600; letter-spacing: .02em }
+.barra a, .texto .barra a, .datos th .cita { color: #fff; text-decoration: none }
+.barra a { font-weight: 500 }
+.pie { position: absolute; inset: auto 14mm 6mm 14mm; padding-top: 1.6mm; border-top: .3mm solid #c9d3db; display: flex; justify-content: space-between; font-size: 7pt; color: #5f6b76 }
+h1 { margin: 0; font-size: 27pt; line-height: 1.05; font-weight: 800; letter-spacing: -.02em; color: #14213d }
+.lema { margin: 1.4mm 0 0; font-size: 13.5pt; line-height: 1.25; font-weight: 600; color: #0e7c7b }
+.autor { margin: 1.6mm 0 0; font-size: 8.6pt }
+.autor a, .texto a { color: #1f4e73 }
+.texto .cita { text-decoration: none }
+.sellos { display: flex; flex-wrap: wrap; gap: 1.6mm; margin: 2.4mm 0 0 }
+.sellos span { padding: .7mm 2.4mm; border-radius: 3mm; background: #e8f3f3; color: #0b5f5e; font-size: 7.4pt; font-weight: 600 }
+.sellos .falta { background: #fbe9e7; color: #b3261e }
+h2 { margin: 5mm 0 1.6mm; font-size: 12.5pt; line-height: 1.2; font-weight: 750; color: #14213d }
+h2:first-of-type { margin-top: 0 }
+h3 { margin: 0 0 1mm; font-size: 9.8pt; line-height: 1.25; font-weight: 700; color: #14213d }
+p { margin: 0 0 1.8mm }
+.cifras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 3.4mm 0 0 }
+.cifra { padding: 2.6mm 3mm 2.8mm; border-radius: 1.6mm; background: #f1f5f8; border-top: 1mm solid #2b6c9e }
+.cifra b { display: block; font-size: 17pt; line-height: 1.15; font-weight: 800; color: #14213d; letter-spacing: -.02em }
+.cifra span { display: block; margin-top: .6mm; font-size: 7.9pt; line-height: 1.35 }
+.cifra.limite { background: #fbe9e7; border-top-color: #b3261e }
+.cifra.limite b { color: #b3261e }
+.pasos { display: grid; grid-template-columns: .8fr 1.2fr; gap: 2.8mm 5mm; margin-top: 1mm }
+.paso { padding: 2.6mm 3.4mm; border: .3mm solid #d5dde4; border-radius: 1.6mm }
+.paso.ancho { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 98mm; gap: 5mm; align-items: center }
+.paso p:last-child { margin-bottom: 0 }
+svg { display: block; width: 100%; height: auto; font-family: Inter, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 9px; fill: #22303c }
+.paso svg { margin: 1.4mm 0 }
+.num { display: inline-block; width: 5mm; height: 5mm; margin-right: 1.4mm; border-radius: 50%; background: #0e7c7b; color: #fff; font-size: 8pt; line-height: 5mm; text-align: center }
+.tira { width: 100%; margin: 1.6mm 0 1.4mm; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums }
+.tira td, .tira th { padding: .8mm 0; border: .3mm solid #d5dde4; font-size: 7.6pt; text-align: center }
+.tira th { width: 13mm; background: #f1f5f8; font-size: 7.2pt; font-weight: 700 }
+.tira .marca { background: #fbeadd; color: #9a4a12; font-weight: 800 }
+.aviso { margin: 2.8mm 0 0; padding: 2.4mm 3.6mm; border-left: 1.2mm solid #b3261e; background: #fbe9e7 }
+.aviso h3 { color: #b3261e }
+.aviso p:last-child, .ingles p:last-child { margin-bottom: 0 }
+.ingles { margin: 2.8mm 0 0; padding: 2.4mm 3.6mm; border-left: 1.2mm solid #2b6c9e; background: #f1f5f8 }
+.teo { margin: 1.8mm 0; padding: 2.4mm 3.4mm; border-left: 1.2mm solid #0e7c7b; background: #e8f3f3 }
+.teo code { white-space: nowrap }
+code, pre { font-family: "JetBrains Mono", "DejaVu Sans Mono", Consolas, monospace; font-size: .86em }
+pre { margin: 0 0 1.8mm; padding: 2.2mm 3mm; border-radius: 1.4mm; background: #14213d; color: #fff; font-size: 7.2pt; line-height: 1.5; white-space: pre-wrap }
+ul { margin: 0 0 1.8mm; padding-left: 4.4mm }
+li { margin-bottom: .9mm }
+table.datos { width: 100%; margin: 1.4mm 0 1.4mm; border-collapse: collapse; font-size: 8pt; line-height: 1.35; font-variant-numeric: tabular-nums }
+.datos th { padding: 1.2mm 2mm; background: #14213d; color: #fff; font-weight: 600; text-align: left }
+.datos td { padding: .95mm 2mm; border-bottom: .25mm solid #d5dde4; vertical-align: top }
+.datos .d { text-align: right }
+.datos .nuevo td { background: #e8f3f3; font-weight: 650 }
+.nota { font-size: 7.9pt; line-height: 1.4; color: #48555f }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm }
+.flujo { display: flex; align-items: stretch; gap: 1.2mm; margin: 1.4mm 0 1.8mm }
+.flujo div { flex: 1; padding: 1.8mm 1.4mm; border-radius: 1.4mm; background: #e6eef5; text-align: center; font-size: 7.6pt; line-height: 1.3 }
+.flujo div b { display: block; font-size: 8.2pt; color: #14213d }
+.flujo div.fin { background: #fbeadd }
+.flujo i { align-self: center; font-style: normal; color: #5f6b76 }
+.refs { columns: 2; column-gap: 6mm; font-size: 6.5pt; line-height: 1.32 }
+.refs-nota { margin: 1mm 0 0; font-size: 6.5pt; color: #5f6b76 }
+.refs ol { margin: 0; padding-left: 5mm }
+.refs li { margin-bottom: .6mm; break-inside: avoid }
+.refs a { color: #1f4e73; text-decoration: none; overflow-wrap: anywhere }
+.refs em { color: #5f6b76; font-style: normal }
+</style>
+</head>
+<body>
+
+<section class="hoja">
+<div class="barra"><span>V.I.D.A. OPEN SCIENCE SERIES · VOL. 20</span><a href="https://doi.org/10.5281/zenodo.25641513">Preprint v1.0.0 · DOI 10.5281/zenodo.25641513</a></div>
+
+<h1>VIDA-Wave</h1>
+<p class="lema">Guardar un sonido sin perder nada, con una alarma en el último paso</p>
+<p class="autor"><b>Miguel Elías Flores</b> · Dirección de IA, Instituto ODM · <a href="https://orcid.org/0009-0006-6405-8422">ORCID 0009-0006-6405-8422</a> · 25 de diciembre de 2026</p>
+<div class="sellos"><span>Teoremas en Lean 4</span><span>Predicciones selladas</span><span>Cada cifra sale de un archivo de datos</span><span class="falta">Revisión por pares humanos: pendiente</span></div>
+
+<div class="cifras">
+<div class="cifra"><b>576 de 576</b><span>pruebas de ida y vuelta en las que volvió la misma señal</span></div>
+<div class="cifra"><b>256 de 256</b><span>averías del canario descubiertas y localizadas, en cada uno de tres tipos</span></div>
+<div class="cifra"><b>187 veces</b><span>más rápido que el propio sonido, con la señal más lenta</span></div>
+<div class="cifra limite"><b>63 %</b><span>de los daños en los datos comprimidos pasan sin aviso, en la peor señal</span></div>
+</div>
+
+<h2 style="margin-top:3.8mm">La idea</h2>
+<div class="pasos">
+<div class="paso">
+<h3><span class="num">1</span>Adivinar y guardar el fallo</h3>
+<p>Un sonido es una lista de números, y cada uno se parece al anterior. Adivinamos que el siguiente será igual y guardamos solo cuánto fallamos.</p>
+<svg viewBox="0 0 292 86" role="img" aria-label="Ocho muestras y sus fallos"><polyline points="16,58 53,37 90,23 127,16 164,16 201,23 238,37 275,58" fill="none" stroke="#B8CBDA" stroke-width="1.6"/><circle cx="16" cy="58" r="3.8" fill="#2B6C9E"/><circle cx="53" cy="37" r="3.8" fill="#2B6C9E"/><text x="34.5" y="80.0" text-anchor="middle" fill="#9A4A12" font-weight="700">+3</text><circle cx="90" cy="23" r="3.8" fill="#2B6C9E"/><text x="71.5" y="80.0" text-anchor="middle" fill="#9A4A12" font-weight="700">+2</text><circle cx="127" cy="16" r="3.8" fill="#2B6C9E"/><text x="108.5" y="80.0" text-anchor="middle" fill="#9A4A12" font-weight="700">+1</text><circle cx="164" cy="16" r="3.8" fill="#2B6C9E"/><text x="145.5" y="80.0" text-anchor="middle" fill="#9A4A12" font-weight="700">0</text><circle cx="201" cy="23" r="3.8" fill="#2B6C9E"/><text x="182.5" y="80.0" text-anchor="middle" fill="#9A4A12" font-weight="700">-1</text><circle cx="238" cy="37" r="3.8" fill="#2B6C9E"/><text x="219.5" y="80.0" text-anchor="middle" fill="#9A4A12" font-weight="700">-2</text><circle cx="275" cy="58" r="3.8" fill="#2B6C9E"/><text x="256.5" y="80.0" text-anchor="middle" fill="#9A4A12" font-weight="700">-3</text></svg>
+<p>Estos ocho números ocupaban 128 bits. Con los fallos caben en 39, y al sumarlos vuelve la misma lista.</p>
+</div>
+<div class="paso">
+<h3><span class="num">2</span>Mezclar con una receta que se deshace</h3>
+<p>En un reloj de 16 horas, multiplica tu número por 3 y suma 1; si pasas de 15, resta 16 hasta quedar dentro. Saca aparte su mitad sin decimales. Escribe los dos con cuatro cifras, 0 o 1, que valen 8, 4, 2 y 1, y compáralas: 1 si son distintas, 0 si son iguales. Con el 5: 0000 y 0010 dan 0010, un 2.</p>
+<table class="tira">
+<tr><th>Entra</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td class="marca">5</td><td>6</td><td>7</td></tr>
+<tr><th>Sale</th><td>1</td><td>4</td><td>6</td><td>11</td><td>15</td><td class="marca">2</td><td>0</td><td>5</td></tr>
+</table>
+<table class="tira">
+<tr><th>Entra</th><td>15</td><td>14</td><td>13</td><td>12</td><td>11</td><td class="marca">10</td><td>9</td><td>8</td></tr>
+<tr><th>Sale</th><td>9</td><td>12</td><td>14</td><td>3</td><td>7</td><td class="marca">10</td><td>8</td><td>13</td></tr>
+</table>
+<p>Ningún resultado se repite: se puede volver atrás.</p>
+</div>
+<div class="paso ancho">
+<div>
+<h3><span class="num">3</span>La alarma del espejo</h3>
+<p>El espejo de un número es lo que le falta para llegar a 15. El del 5 es el 10.</p>
+<p>Después de la receta, un número y su espejo quedan siempre <b>uno enfrente del otro</b>. Si una máquina hace la cuenta y no quedan enfrentados, la máquina falló. No hace falta saber qué número era.</p>
+<p>Lo que demostramos es cuándo pasa esto en todos los relojes de 2, 4, 8, 16… horas: solo al multiplicar por 2c + 1 y sumar c.</p>
+</div>
+<svg viewBox="0 0 360 180" role="img" aria-label="Un reloj de dieciséis horas antes y después de la receta"><text x="88.0" y="10.0" text-anchor="middle" font-weight="700" fill="#14213D">Antes</text><circle cx="88" cy="98" r="62" fill="none" stroke="#C9D3DB" stroke-width="1.2"/><line x1="100.1" y1="37.2" x2="75.9" y2="37.2" stroke="#2B6C9E" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/><line x1="122.4" y1="46.4" x2="53.6" y2="46.4" stroke="#2B6C9E" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/><line x1="139.6" y1="63.6" x2="36.4" y2="63.6" stroke="#2B6C9E" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/><line x1="148.8" y1="85.9" x2="27.2" y2="85.9" stroke="#2B6C9E" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/><line x1="148.8" y1="110.1" x2="27.2" y2="110.1" stroke="#2B6C9E" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/><line x1="122.4" y1="149.6" x2="53.6" y2="149.6" stroke="#2B6C9E" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/><line x1="100.1" y1="158.8" x2="75.9" y2="158.8" stroke="#2B6C9E" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/><line x1="139.6" y1="132.4" x2="36.4" y2="132.4" stroke="#D9742B" stroke-width="3" stroke-linecap="round" opacity="1"/><circle cx="100.1" cy="37.2" r="2.4" fill="#2B6C9E"/><text x="102.4" y="28.7" text-anchor="middle" font-weight="400" fill="#22303C">0</text><circle cx="122.4" cy="46.4" r="2.4" fill="#2B6C9E"/><text x="129.1" y="39.8" text-anchor="middle" font-weight="400" fill="#22303C">1</text><circle cx="139.6" cy="63.6" r="2.4" fill="#2B6C9E"/><text x="149.5" y="60.2" text-anchor="middle" font-weight="400" fill="#22303C">2</text><circle cx="148.8" cy="85.9" r="2.4" fill="#2B6C9E"/><text x="160.6" y="86.9" text-anchor="middle" font-weight="400" fill="#22303C">3</text><circle cx="148.8" cy="110.1" r="2.4" fill="#2B6C9E"/><text x="160.6" y="115.7" text-anchor="middle" font-weight="400" fill="#22303C">4</text><circle cx="139.6" cy="132.4" r="4" fill="#D9742B"/><text x="149.5" y="142.4" text-anchor="middle" font-weight="800" fill="#9A4A12">5</text><circle cx="122.4" cy="149.6" r="2.4" fill="#2B6C9E"/><text x="129.1" y="162.8" text-anchor="middle" font-weight="400" fill="#22303C">6</text><circle cx="100.1" cy="158.8" r="2.4" fill="#2B6C9E"/><text x="102.4" y="173.9" text-anchor="middle" font-weight="400" fill="#22303C">7</text><circle cx="75.9" cy="158.8" r="2.4" fill="#2B6C9E"/><text x="73.6" y="173.9" text-anchor="middle" font-weight="400" fill="#22303C">8</text><circle cx="53.6" cy="149.6" r="2.4" fill="#2B6C9E"/><text x="46.9" y="162.8" text-anchor="middle" font-weight="400" fill="#22303C">9</text><circle cx="36.4" cy="132.4" r="4" fill="#D9742B"/><text x="26.5" y="142.4" text-anchor="middle" font-weight="800" fill="#9A4A12">10</text><circle cx="27.2" cy="110.1" r="2.4" fill="#2B6C9E"/><text x="15.4" y="115.7" text-anchor="middle" font-weight="400" fill="#22303C">11</text><circle cx="27.2" cy="85.9" r="2.4" fill="#2B6C9E"/><text x="15.4" y="86.9" text-anchor="middle" font-weight="400" fill="#22303C">12</text><circle cx="36.4" cy="63.6" r="2.4" fill="#2B6C9E"/><text x="26.5" y="60.2" text-anchor="middle" font-weight="400" fill="#22303C">13</text><circle cx="53.6" cy="46.4" r="2.4" fill="#2B6C9E"/><text x="46.9" y="39.8" text-anchor="middle" font-weight="400" fill="#22303C">14</text><circle cx="75.9" cy="37.2" r="2.4" fill="#2B6C9E"/><text x="73.6" y="28.7" text-anchor="middle" font-weight="400" fill="#22303C">15</text><text x="272.0" y="10.0" text-anchor="middle" font-weight="700" fill="#14213D">Después de la receta</text><circle cx="272" cy="98" r="62" fill="none" stroke="#C9D3DB" stroke-width="1.2"/><line x1="306.4" y1="46.4" x2="237.6" y2="149.6" stroke="#2B6C9E" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/><line x1="332.8" y1="110.1" x2="211.2" y2="85.9" stroke="#2B6C9E" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/><line x1="306.4" y1="149.6" x2="237.6" y2="46.4" stroke="#2B6C9E" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/><line x1="211.2" y1="110.1" x2="332.8" y2="85.9" stroke="#2B6C9E" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/><line x1="259.9" y1="37.2" x2="284.1" y2="158.8" stroke="#2B6C9E" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/><line x1="284.1" y1="37.2" x2="259.9" y2="158.8" stroke="#2B6C9E" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/><line x1="323.6" y1="132.4" x2="220.4" y2="63.6" stroke="#2B6C9E" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/><line x1="323.6" y1="63.6" x2="220.4" y2="132.4" stroke="#D9742B" stroke-width="3" stroke-linecap="round" opacity="1"/><circle cx="284.1" cy="37.2" r="2.4" fill="#2B6C9E"/><text x="286.4" y="28.7" text-anchor="middle" font-weight="400" fill="#22303C">0</text><circle cx="306.4" cy="46.4" r="2.4" fill="#2B6C9E"/><text x="313.1" y="39.8" text-anchor="middle" font-weight="400" fill="#22303C">1</text><circle cx="323.6" cy="63.6" r="4" fill="#D9742B"/><text x="333.5" y="60.2" text-anchor="middle" font-weight="800" fill="#9A4A12">2</text><circle cx="332.8" cy="85.9" r="2.4" fill="#2B6C9E"/><text x="344.6" y="86.9" text-anchor="middle" font-weight="400" fill="#22303C">3</text><circle cx="332.8" cy="110.1" r="2.4" fill="#2B6C9E"/><text x="344.6" y="115.7" text-anchor="middle" font-weight="400" fill="#22303C">4</text><circle cx="323.6" cy="132.4" r="2.4" fill="#2B6C9E"/><text x="333.5" y="142.4" text-anchor="middle" font-weight="400" fill="#22303C">5</text><circle cx="306.4" cy="149.6" r="2.4" fill="#2B6C9E"/><text x="313.1" y="162.8" text-anchor="middle" font-weight="400" fill="#22303C">6</text><circle cx="284.1" cy="158.8" r="2.4" fill="#2B6C9E"/><text x="286.4" y="173.9" text-anchor="middle" font-weight="400" fill="#22303C">7</text><circle cx="259.9" cy="158.8" r="2.4" fill="#2B6C9E"/><text x="257.6" y="173.9" text-anchor="middle" font-weight="400" fill="#22303C">8</text><circle cx="237.6" cy="149.6" r="2.4" fill="#2B6C9E"/><text x="230.9" y="162.8" text-anchor="middle" font-weight="400" fill="#22303C">9</text><circle cx="220.4" cy="132.4" r="4" fill="#D9742B"/><text x="210.5" y="142.4" text-anchor="middle" font-weight="800" fill="#9A4A12">10</text><circle cx="211.2" cy="110.1" r="2.4" fill="#2B6C9E"/><text x="199.4" y="115.7" text-anchor="middle" font-weight="400" fill="#22303C">11</text><circle cx="211.2" cy="85.9" r="2.4" fill="#2B6C9E"/><text x="199.4" y="86.9" text-anchor="middle" font-weight="400" fill="#22303C">12</text><circle cx="220.4" cy="63.6" r="2.4" fill="#2B6C9E"/><text x="210.5" y="60.2" text-anchor="middle" font-weight="400" fill="#22303C">13</text><circle cx="237.6" cy="46.4" r="2.4" fill="#2B6C9E"/><text x="230.9" y="39.8" text-anchor="middle" font-weight="400" fill="#22303C">14</text><circle cx="259.9" cy="37.2" r="2.4" fill="#2B6C9E"/><text x="257.6" y="28.7" text-anchor="middle" font-weight="400" fill="#22303C">15</text><path d="M171 98 h17 m-5.5 -5 l5.5 5 l-5.5 5" fill="none" stroke="#5F6B76" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+</div>
+
+<div class="aviso"><h3>Lo que la alarma no oye</h3><p>Solo vigila la mezcla final. Un dato comprimido que se dañó por el camino pasó sin aviso entre 4 % y 63 % de las veces, según la señal. Tampoco suena si una avería cambia por igual los dos resultados. No lo hemos probado en aparatos reales ni comparado con FLAC.</p></div>
+
+<div class="ingles" lang="en"><h3>In English: a lossless waveform codec with a mirror-symmetry self-test</h3><p>VIDA-Wave stores sound and sensor signals without losing a bit and watches its own last step while undoing it. That step can be undone for every word size exactly when it multiplies by 2c + 1 and adds c. A number and its mirror then always land on opposite sides of the clock, which gives an alarm that needs no known signal. The next pages give the proof, the sealed predictions, the measurements and the limits.</p></div>
+
+<div class="pie"><span>Flores, Miguel Elías · VIDA-Wave v1.0.0 · Texto y datos CC-BY-4.0 · Código Apache-2.0</span><span>Página 1 de 4</span></div>
+</section>
+
+<section class="hoja texto" lang="en">
+<div class="barra"><span>V.I.D.A. OPEN SCIENCE SERIES · VOL. 20 · VIDA-WAVE</span><a href="https://doi.org/10.5281/zenodo.25641513">DOI 10.5281/zenodo.25641513</a></div>
+
+<h2>1. The question</h2>
+<p>A field recorder, a seismic sensor or an audio interface has two jobs: store the signal without losing a bit, and notice when the machine itself is failing. The second job is usually done by comparing with a known signal, and no such signal exists while the device is working. We ask whether a cheap mixing step that can always be undone, placed after compression, can act as an internal check without spending payload bits. The compression side is not new: linear prediction plus Rice codes is the basis of Shorten [<a class="cita" href="#ref-1">1</a>], FLAC [<a class="cita" href="#ref-2">2</a>] and CCSDS 121.0 [<a class="cita" href="#ref-3">3</a>].</p>
+
+<h2>2. When can the mixing be undone?</h2>
+<p>For a word <i>h</i> of <i>k</i> bits, the step is <b>F(h) = ((a·h + c) mod 2<sup>k</sup>) ⊕ (h ≫ 1)</b>: a multiply-and-add, compared digit by digit with half of the same word. Volume 01 of this series introduced it, proved that a = 2c + 1 is enough for F to be a bijection, and left open whether it is also necessary [<a class="cita" href="#ref-4">4</a>].</p>
+<div class="teo"><b>Theorem 1.</b> For natural numbers a and c, F is a bijection for every width k ≥ 1 <b>if and only if</b> a = 2c + 1. In Lean: <code>F_universal_bijective_iff</code></div>
+<div class="teo"><b>Theorem 2.</b> If a = 2c + 1, then F(h̄) = F(h) ⊕ 2<sup>k−1</sup>, where h̄ = 2<sup>k</sup> − 1 − h is the mirror of h. On the clock of page 1: always on opposite sides. In Lean: <code>F_mirror_symmetry</code></div>
+<p><b>Why it must be so.</b></p>
+<ul>
+<li><b>a even.</b> F(0) = F(1) already at k = 1.</li>
+<li><b>a odd but not 2c + 1.</b> Take k = v₂(a − 2c − 1) + 1, where v₂ counts trailing zero bits. At that width F(h̄) = F(h) for every h: each word collides with its mirror.</li>
+<li><b>a = 2c + 1.</b> Bit <i>i</i> of F(h) depends only on bits 0 to <i>i</i> of h and on bit <i>i</i> + 1. Fix the lowest bit at 0 and the others follow one by one, like a zipper; the top bit then says whether to take the mirror.</li>
+</ul>
+<p><b>Another way to see it.</b> On the 2-adic integers, which have infinitely many bits, F is exactly two-to-one for any a and c, so Tyapaev's criterion for delayed automaton maps [<a class="cita" href="#ref-5">5</a>] always holds and cannot tell the good recipes apart. Cutting to k bits adds one equation, the one for the top bit. F is a bijection at that width exactly when this equation keeps one of the two candidates and rejects the other. This remark is elementary and is not formalised. For a single fixed width the condition is not necessary: with a = 2 and c = 0, F is a bijection at k = 16.</p>
+
+<h3 style="margin-top:3mm">What was known and what is added</h3>
+<table class="datos">
+<tr><th style="width:39%">Piece</th><th style="width:34%">Where it comes from</th><th>Here</th></tr>
+<tr><td>F itself; a = 2c + 1 suffices; mirror; inverse</td><td>Volume 01 [<a class="cita" href="#ref-4">4</a>]</td><td>Proved again, with new proofs</td></tr>
+<tr><td>c = 0 gives the reflected binary code</td><td>Gray [<a class="cita" href="#ref-6">6</a>]</td><td>Cited</td></tr>
+<tr class="nuevo"><td>a = 2c + 1 is also necessary</td><td>Open question in Volume 01</td><td>Proved in Lean 4</td></tr>
+<tr class="nuevo"><td>Per-frame canary built on the mirror</td><td>Same idea as alternating logic [<a class="cita" href="#ref-7">7</a>] and 0x55/0xAA register tests [<a class="cita" href="#ref-8">8</a>]</td><td>Built and measured</td></tr>
+<tr><td>Invert and compare to find faults</td><td>Reversible logic [<a class="cita" href="#ref-9">9</a>]; block ciphers [<a class="cita" href="#ref-10">10</a>]</td><td>Applied to F; blind spots measured</td></tr>
+<tr><td>Truncation toward zero stops limit cycles</td><td>Claasen et al. [<a class="cita" href="#ref-11">11</a>, <a class="cita" href="#ref-12">12</a>]; elementary here</td><td>Formal proof only</td></tr>
+</table>
+<p class="nota">We searched third-party literature for F and for the criterion and found no earlier statement. The books by Knuth and Warren on bit tricks and the patent databases were not opened, so we claim no priority.</p>
+
+<h3 style="margin-top:3mm">Machine-checked proofs</h3>
+<table class="datos">
+<tr><th>Lean 4 module [<a class="cita" href="#ref-13">13</a>]</th><th class="d">Lines</th><th class="d">Theorems</th><th class="d">Seconds</th><th class="d">Gaps (sorry)</th><th>Axioms</th></tr>
+<tr><td>Characterisation of F</td><td class="d">960</td><td class="d">63</td><td class="d">1.996</td><td class="d">0</td><td>standard</td></tr>
+<tr><td>Exact lifting and prediction</td><td class="d">727</td><td class="d">68</td><td class="d">0.989</td><td class="d">0</td><td>standard</td></tr>
+<tr><td>ZigZag</td><td class="d">318</td><td class="d">40</td><td class="d">0.652</td><td class="d">0</td><td>standard</td></tr>
+</table>
+<p class="nota"><b>Scope.</b> The theorems speak about models over naturals, integers and bit vectors. No proof links them to the C code. Tests cover that bridge, exhaustively only at k = 16 for c = 1 and c = 36. The Rice coder is not formalised.</p>
+
+<div class="pie"><span>Flores, Miguel Elías · VIDA-Wave v1.0.0</span><span>Page 2 of 4</span></div>
+</section>
+
+<section class="hoja texto" lang="en">
+<div class="barra"><span>V.I.D.A. OPEN SCIENCE SERIES · VOL. 20 · VIDA-WAVE</span><a href="https://doi.org/10.5281/zenodo.25641513">DOI 10.5281/zenodo.25641513</a></div>
+
+<h2>3. How it works</h2>
+<div class="flujo">
+<div><b>Join channels</b>integer lifting</div><i>→</i>
+<div><b>Predict</b>keep the miss</div><i>→</i>
+<div><b>Drop signs</b>ZigZag</div><i>→</i>
+<div><b>Short codes</b>adaptive Rice</div><i>→</i>
+<div class="fin"><b>Mix</b>F, a = 2c + 1</div><i>→</i>
+<div><b>Frame</b>header, canary, data</div>
+</div>
+<p>Decoding runs the same steps backwards. Lifting [<a class="cita" href="#ref-14">14</a>], its integer version [<a class="cita" href="#ref-15">15</a>] and Rice codes [<a class="cita" href="#ref-16">16</a>] are classical. The kernel is freestanding C11, with no libraries, no dynamic memory and no floating point: 5236 instructions, 0 of them FPU or SIMD, and at most 400 bytes of stack per function. An optional hybrid mode, off by default, drops low bits on purpose; the exactness tests do not use it. Two watchers run while decoding:</p>
+<ul>
+<li><b>Canary.</b> 64 test words per frame, in mirrored pairs. The receiver checks how each pair must relate, without knowing the words, then undoes F on them and computes it again.</li>
+<li><b>Syndrome.</b> While undoing F, the decoder computes F again and compares.</li>
+</ul>
+
+<h2>4. Predictions sealed before grading</h2>
+<table class="datos">
+<tr><th style="width:9%"></th><th>Prediction</th><th style="width:16%">Verdict</th><th style="width:16%" class="d">Criteria met</th></tr>
+<tr><td><b>P1</b></td><td>Exact reconstruction, no undefined behaviour or memory errors</td><td>CUMPLE</td><td class="d">5 of 5</td></tr>
+<tr><td><b>P2</b></td><td>All 65536 words checked; wrong recipes collide or lose the mirror</td><td>CUMPLE</td><td class="d">8 of 8</td></tr>
+<tr><td><b>P3</b></td><td>Mixing before the entropy coder destroys compression</td><td>CUMPLE</td><td class="d">4 of 4</td></tr>
+<tr><td><b>P4</b></td><td>Self-test finds single faults with no reference signal</td><td>CUMPLE</td><td class="d">10 of 10</td></tr>
+<tr><td><b>P5</b></td><td>Speed and kernel footprint</td><td>CUMPLE</td><td class="d">13 of 13</td></tr>
+<tr><td><b>P6</b></td><td>The four damped predictors die out; the dither generator does not collapse</td><td>CUMPLE</td><td class="d">9 of 9</td></tr>
+</table>
+<p class="nota">CUMPLE means «held». The text was sealed with SHA-256 and graded literally by a script that reads only the data files. Six out of six calls for caution: most predictions follow from the algebra or had generous thresholds, and the seal does not prove when they were written.</p>
+
+<h2>5. What we measured</h2>
+<div class="dos">
+<div>
+<h3>Order matters</h3>
+<svg viewBox="0 0 350 147" role="img" aria-label="Bits per sample with the mixing step after or before the entropy coder"><line x1="84.0" y1="4" x2="84.0" y2="119" stroke="#E7ECF0"/><text x="84.0" y="130.0" text-anchor="middle" fill="#5F6B76">0</text><line x1="133.6" y1="4" x2="133.6" y2="119" stroke="#E7ECF0"/><text x="133.6" y="130.0" text-anchor="middle" fill="#5F6B76">4</text><line x1="183.2" y1="4" x2="183.2" y2="119" stroke="#E7ECF0"/><text x="183.2" y="130.0" text-anchor="middle" fill="#5F6B76">8</text><line x1="232.8" y1="4" x2="232.8" y2="119" stroke="#E7ECF0"/><text x="232.8" y="130.0" text-anchor="middle" fill="#5F6B76">12</text><line x1="282.4" y1="4" x2="282.4" y2="119" stroke="#E7ECF0"/><text x="282.4" y="130.0" text-anchor="middle" fill="#5F6B76">16</text><line x1="332.0" y1="4" x2="332.0" y2="119" stroke="#E7ECF0"/><text x="332.0" y="130.0" text-anchor="middle" fill="#5F6B76">20</text><line x1="282.4" y1="4" x2="282.4" y2="119" stroke="#5F6B76" stroke-dasharray="4 3"/><text x="76.0" y="19.2" text-anchor="end">1 kHz sine</text><line x1="145.6" y1="16" x2="289.4" y2="16" stroke="#C9D3DB" stroke-width="2"/><circle cx="145.6" cy="16" r="4.4" fill="#2B6C9E"/><rect x="285.4" y="12" width="8" height="8" fill="#D9742B"/><text x="137.6" y="19.2" text-anchor="end" fill="#1F4E73" font-weight="700">5.0</text><text x="297.4" y="19.2" text-anchor="start" fill="#9A4A12" font-weight="700">16.6</text><text x="76.0" y="40.2" text-anchor="end">Sweep</text><line x1="182.0" y1="37" x2="289.5" y2="37" stroke="#C9D3DB" stroke-width="2"/><circle cx="182.0" cy="37" r="4.4" fill="#2B6C9E"/><rect x="285.5" y="33" width="8" height="8" fill="#D9742B"/><text x="174.0" y="40.2" text-anchor="end" fill="#1F4E73" font-weight="700">7.9</text><text x="297.5" y="40.2" text-anchor="start" fill="#9A4A12" font-weight="700">16.6</text><text x="76.0" y="61.2" text-anchor="end">Seismic P/S</text><line x1="172.9" y1="58" x2="289.4" y2="58" stroke="#C9D3DB" stroke-width="2"/><circle cx="172.9" cy="58" r="4.4" fill="#2B6C9E"/><rect x="285.4" y="54" width="8" height="8" fill="#D9742B"/><text x="164.9" y="61.2" text-anchor="end" fill="#1F4E73" font-weight="700">7.2</text><text x="297.4" y="61.2" text-anchor="start" fill="#9A4A12" font-weight="700">16.6</text><text x="76.0" y="82.2" text-anchor="end">Detector</text><line x1="172.0" y1="79" x2="289.2" y2="79" stroke="#C9D3DB" stroke-width="2"/><circle cx="172.0" cy="79" r="4.4" fill="#2B6C9E"/><rect x="285.2" y="75" width="8" height="8" fill="#D9742B"/><text x="164.0" y="82.2" text-anchor="end" fill="#1F4E73" font-weight="700">7.1</text><text x="297.2" y="82.2" text-anchor="start" fill="#9A4A12" font-weight="700">16.5</text><text x="76.0" y="103.2" text-anchor="end">Synthetic audio</text><line x1="160.4" y1="100" x2="289.5" y2="100" stroke="#C9D3DB" stroke-width="2"/><circle cx="160.4" cy="100" r="4.4" fill="#2B6C9E"/><rect x="285.5" y="96" width="8" height="8" fill="#D9742B"/><text x="152.4" y="103.2" text-anchor="end" fill="#1F4E73" font-weight="700">6.2</text><text x="297.5" y="103.2" text-anchor="start" fill="#9A4A12" font-weight="700">16.6</text><text x="208.0" y="143.0" text-anchor="middle" fill="#5F6B76">bits per sample, less is better</text></svg>
+<p class="nota" style="margin-top:1.4mm">Blue: F after the entropy coder, which costs nothing. Orange: the sealed control, F on the raw wave with no predictor. Dashed: plain PCM. With the predictor kept on, F before the entropy coder still sends every signal back to about 16 bits.</p>
+</div>
+<div>
+<h3 style="color:#b3261e">What the alarm misses</h3>
+<svg viewBox="0 0 350 94" role="img" aria-label="Share of damaged payload bits accepted without warning"><text x="76.0" y="14.5" text-anchor="end">1 kHz sine</text><rect x="84" y="4" width="212" height="14" fill="#C7D7E3"/><rect x="276.8" y="4" width="19.2" height="14" fill="#B3261E"/><text x="303.0" y="14.8" text-anchor="start" fill="#B3261E" font-weight="800">9 %</text><text x="76.0" y="37.5" text-anchor="end">Sweep</text><rect x="84" y="27" width="212" height="14" fill="#C7D7E3"/><rect x="288.0" y="27" width="8.0" height="14" fill="#B3261E"/><text x="303.0" y="37.8" text-anchor="start" fill="#B3261E" font-weight="800">4 %</text><text x="76.0" y="60.5" text-anchor="end">Seismic P/S</text><rect x="84" y="50" width="212" height="14" fill="#C7D7E3"/><rect x="232.9" y="50" width="63.1" height="14" fill="#B3261E"/><text x="303.0" y="60.8" text-anchor="start" fill="#B3261E" font-weight="800">30 %</text><text x="76.0" y="83.5" text-anchor="end">Detector</text><rect x="84" y="73" width="212" height="14" fill="#C7D7E3"/><rect x="161.4" y="73" width="134.6" height="14" fill="#B3261E"/><text x="303.0" y="83.8" text-anchor="start" fill="#B3261E" font-weight="800">63 %</text></svg>
+<p class="nota" style="margin-top:1.4mm">Every payload bit of one frame, flipped one at a time. Red: the decoder returned wrong data with no warning. Pale: the frame was rejected, because the codes stopped making sense. The self-test caught none of them, as the theory says.</p>
+</div>
+</div>
+<table class="datos" style="margin-top:2.4mm">
+<tr><th style="width:44%">Test</th><th>Result</th></tr>
+<tr><td>Exact reconstruction: nine signals, 1 to 16 channels, 16, 24 and 32 bits</td><td>576 of 576 configurations; largest error 0</td></tr>
+<tr><td>Canary: flipped bit, line stuck at 0, line stuck at 1</td><td>256 of 256 faults of each kind found, 256 with exact lane and bit</td></tr>
+<tr><td>Syndrome: fault in x, in 16 bit positions</td><td>16 of 16 when the bit flips or sticks at 1; 15 of 16 when it sticks at 0, which changes nothing in the lowest bit</td></tr>
+<tr><td>Permanent flipped bit in the unit that computes a·x + c</td><td>Syndrome 0 of 16. Canary 16 of 16, but 0 of 16 if the same unit also computes F (the header check then rejected every frame)</td></tr>
+<tr><td>Inverse of F, compared with one word at a time</td><td>2.93× with ordinary registers; 18.50× with AVX2</td></tr>
+<tr><td>Whole codec, stereo at 48 kHz</td><td>Slowest signal: 187× real time to encode, 458× to decode (medians)</td></tr>
+</table>
+<p class="nota">Speed was measured on a virtual machine with 2 virtual CPUs and changes from run to run. The header and the canary cost 2.5 bits per sample in stereo.</p>
+
+<div class="pie"><span>Flores, Miguel Elías · VIDA-Wave v1.0.0</span><span>Page 3 of 4</span></div>
+</section>
+
+<section class="hoja texto" lang="en">
+<div class="barra"><span>V.I.D.A. OPEN SCIENCE SERIES · VOL. 20 · VIDA-WAVE</span><a href="https://doi.org/10.5281/zenodo.25641513">DOI 10.5281/zenodo.25641513</a></div>
+
+<h2>6. What we do not claim</h2>
+<div class="aviso" style="margin-top:0">
+<ul style="margin-bottom:0">
+<li><b>It does not detect corrupted data.</b> FLAC stores an MD5 of the audio [<a class="cita" href="#ref-2">2</a>] and can verify while it encodes [<a class="cita" href="#ref-17">17</a>]. VIDA-Wave does neither yet.</li>
+<li><b>The syndrome is blind to a permanent fault in a·x + c.</b> Repeating the operation with shifted [<a class="cita" href="#ref-18">18</a>] or transformed operands [<a class="cita" href="#ref-19">19</a>] was designed for that case.</li>
+<li><b>We do not say it is better than FLAC.</b> We did not make that comparison.</li>
+<li><b>It is not encryption or error correction</b>, and undoing a step saves no physical energy.</li>
+<li><b>It is not tested on real hardware.</b> Signals are synthetic and faults are software models.</li>
+<li><b>It has no external endorsement.</b> Independent human peer review is pending.</li>
+</ul>
+</div>
+
+<div class="dos" style="margin-top:3.6mm">
+<div>
+<h2 style="margin-top:0">7. What is still open</h2>
+<ul>
+<li>A payload checksum, and a syndrome computed by a different arithmetic route.</li>
+<li>A formal link between the C code and the Lean models.</li>
+<li>Real recordings, and a microcontroller with electrical faults.</li>
+<li>A comparison with FLAC, CCSDS 121.0 and Steim.</li>
+<li>The sources that were not opened, before claiming priority.</li>
+</ul>
+</div>
+<div>
+<h2 style="margin-top:0">Try it</h2>
+<p>Clone <a href="https://github.com/nutmiguelelias-blip/hz-adaptive-audio">github.com/nutmiguelelias-blip/hz-adaptive-audio</a> and run:</p>
+<pre>cd hz-adaptive-audio/vida-wave
+make ejemplo
+python3 scripts/build_and_verify.py</pre>
+<p class="nota">Line two shows the codec and its alarm on one screen. Line three rebuilds, tests, measures and grades everything. The full manuscript, in Spanish, adds a worked example, every table, the errors we found in our own work and a glossary.</p>
+</div>
+</div>
+
+<div class="dos" style="margin-top:3.4mm">
+<div>
+<h2 style="margin-top:0">How to cite</h2>
+<p class="nota" style="margin-bottom:0">Flores, M. E. (2026). <i>VIDA-Wave — Lossless Waveform Codec with a Mirror-Symmetry Self-Test: Freestanding C11 Kernel, Lean 4 Proof of the a = 2c + 1 Criterion &amp; Sealed Preregistration</i> (V.I.D.A. Open Science Series, Volume 20; v1.0.0). Zenodo. <a href="https://doi.org/10.5281/zenodo.25641513">https://doi.org/10.5281/zenodo.25641513</a></p>
+</div>
+<div>
+<h2 style="margin-top:0">Use of AI and licences</h2>
+<p class="nota" style="margin-bottom:0">AI models were used under the direction and responsibility of the author. Phases 1 to 3 (preregistration, C kernel, Lean proofs) appear in git as «Antigravity». Phases 4 and 5 (tests, figures, audits, this text) were done by Claude Opus 5.6, from Anthropic. No model is an author. Code: Apache-2.0. Text, data and figures: CC-BY-4.0.</p>
+</div>
+</div>
+
+<h2 style="margin-top:3.6mm">References</h2>
+<div class="refs"><ol><li id="ref-1">Robinson, Tony (1994). SHORTEN: Simple Lossless and Near-Lossless Waveform Compression. <i>Cambridge University Engineering Department</i>. <a href="https://mi.eng.cam.ac.uk/reports/abstracts/robinson_tr156.html">mi.eng.cam.ac.uk/reports/abstracts/robinson_tr156.html</a> <em>†</em></li><li id="ref-2">van Beurden, M. Q. C.; Weaver, A. (2024). Free Lossless Audio Codec (FLAC). <i>RFC 9639, RFC Editor</i>. <a href="https://doi.org/10.17487/RFC9639">doi:10.17487/RFC9639</a></li><li id="ref-3">Consultative Committee for Space Data Systems (CCSDS) (2020). Lossless Data Compression. <i>CCSDS Secretariat, NASA, Washington, DC</i>. <a href="https://ccsds.org/Pubs/121x0b3.pdf">ccsds.org/Pubs/121x0b3.pdf</a></li><li id="ref-4">Flores, Miguel Elías (2026). Program V.I.D.A. Stage 1 — Zero-Ancilla Reversible Affine-XOR Towers, Formal Lean 4 Verification (107+ Theorems), FPGA/Quantum/Landauer Closure &amp; Blind Controls. <i>V.I.D.A. Open Science Series, Volume 01, v1.2.0. Zenodo</i>. <a href="https://doi.org/10.5281/zenodo.25606148">doi:10.5281/zenodo.25606148</a></li><li id="ref-5">Tyapaev, Livat (2017). Automata as p-adic Dynamical Systems. <i>arXiv:1709.02644</i>. <a href="https://doi.org/10.48550/arXiv.1709.02644">doi:10.48550/arXiv.1709.02644</a></li><li id="ref-6">Gray, Frank (1953). Pulse code communication. <i>Patente de EE. UU. 2,632,058, Bell Telephone Laboratories</i>. <a href="https://patents.google.com/patent/US2632058">patents.google.com/patent/US2632058</a></li><li id="ref-7">Reynolds, Dennis A.; Metze, Gernot (1978). Fault Detection Capabilities of Alternating Logic. <i>IEEE Transactions on Computers</i> C-27(12):1093–1098. <a href="https://doi.org/10.1109/TC.1978.1675011">doi:10.1109/TC.1978.1675011</a> <em>†</em></li><li id="ref-8">Microchip Technology Inc. (n.d.). CPU Register Test. <i>PIC16/18 IEC60730 Class B Diagnostic Library v5.0.1, API Documentation</i>. <a href="https://onlinedocs.microchip.com/oxy/GUID-D49FCFE9-D64F-4A4D-9532-13FC58BD2802-en-US-1/GUID-1B86D635-F48A-4CE1-A3F2-03143F3BBA75.html">onlinedocs.microchip.com/oxy/GUID-D49FCFE9-D…</a></li><li id="ref-9">Thapliyal, Himanshu; Ranganathan, Nagarajan (2010). Reversible logic based concurrent error detection methodology for emerging nanocircuits. <i>10th IEEE International Conference on Nanotechnology (IEEE-NANO)</i>:217–222. <a href="https://doi.org/10.1109/NANO.2010.5697743">doi:10.1109/NANO.2010.5697743</a></li><li id="ref-10">Karri, R.; Wu, K.; Mishra, P.; Kim, Y. (2002). Concurrent error detection schemes for fault-based side-channel cryptanalysis of symmetric block ciphers. <i>IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems</i> 21(12):1509–1517. <a href="https://doi.org/10.1109/TCAD.2002.804378">doi:10.1109/TCAD.2002.804378</a> <em>†</em></li><li id="ref-11">Claasen, T. A. C. M.; Mecklenbräuker, W. F. G.; Peek, J. B. H. (1973). Second-order digital filter with only one magnitude-truncation quantiser and having practically no limit cycles. <i>Electronics Letters</i> 9(22):531–532. <a href="https://doi.org/10.1049/el:19730391">doi:10.1049/el:19730391</a> <em>†</em></li><li id="ref-12">Claasen, T. A. C. M.; Mecklenbräuker, W. F. G.; Peek, J. B. H. (1975). Frequency domain criteria for the absence of zero-input limit cycles in nonlinear discrete-time systems, with applications to digital filters. <i>IEEE Transactions on Circuits and Systems</i> 22(3):232–239. <a href="https://doi.org/10.1109/TCS.1975.1084033">doi:10.1109/TCS.1975.1084033</a> <em>†</em></li><li id="ref-13">de Moura, Leonardo; Ullrich, Sebastian (2021). The Lean 4 Theorem Prover and Programming Language. <i>Automated Deduction - CADE 28, Lecture Notes in Computer Science</i>:625–635. <a href="https://doi.org/10.1007/978-3-030-79876-5_37">doi:10.1007/978-3-030-79876-5_37</a> <em>†</em></li><li id="ref-14">Sweldens, Wim (1996). The Lifting Scheme: A Custom-Design Construction of Biorthogonal Wavelets. <i>Applied and Computational Harmonic Analysis</i> 3(2):186–200. <a href="https://doi.org/10.1006/acha.1996.0015">doi:10.1006/acha.1996.0015</a> <em>†</em></li><li id="ref-15">Calderbank, A. R.; Daubechies, Ingrid; Sweldens, Wim; Yeo, Boon-Lock (1998). Wavelet Transforms That Map Integers to Integers. <i>Applied and Computational Harmonic Analysis</i> 5(3):332–369. <a href="https://doi.org/10.1006/acha.1997.0238">doi:10.1006/acha.1997.0238</a> <em>†</em></li><li id="ref-16">Rice, Robert F. (1979). Some practical universal noiseless coding techniques. <i>Jet Propulsion Laboratory, California Institute of Technology</i>. <a href="https://ntrs.nasa.gov/citations/19790014634">ntrs.nasa.gov/citations/19790014634</a> <em>†</em></li><li id="ref-17">Xiph.Org Foundation (n.d.). flac(1): Free Lossless Audio Codec conversion tool. <i>Manual de flac 1.4.3, distribuido por Ubuntu 24.04 LTS</i>. <a href="https://manpages.ubuntu.com/manpages/noble/en/man1/flac.1.html">manpages.ubuntu.com/manpages/noble/en/man1/flac.1.html</a></li><li id="ref-18">Patel, Janak H.; Fung, Leona Y. (1982). Concurrent Error Detection in ALU&#x27;s by Recomputing with Shifted Operands. <i>IEEE Transactions on Computers</i> C-31(7):589–595. <a href="https://doi.org/10.1109/TC.1982.1676055">doi:10.1109/TC.1982.1676055</a> <em>†</em></li><li id="ref-19">Oh, N.; Mitra, S.; McCluskey, E. J. (2002). ED4I: error detection by diverse data and duplicated instructions. <i>IEEE Transactions on Computers</i> 51(2):180–199. <a href="https://doi.org/10.1109/12.980007">doi:10.1109/12.980007</a> <em>†</em></li></ol></div>
+<p class="refs-nota">† Only the abstract or the metadata was read.</p>
+
+<div class="pie"><span>Flores, Miguel Elías · VIDA-Wave v1.0.0 · Every measured figure is linked to a CSV cell and recomputed by scripts/auditar_cifras.py</span><span>Page 4 of 4</span></div>
+</section>
+</body>
+</html>

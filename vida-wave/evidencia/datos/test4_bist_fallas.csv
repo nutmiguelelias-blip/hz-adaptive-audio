@@ -1,0 +1,10 @@
+capa,modo,injected,detected,tasa_deteccion,carril_exacto,bit_exacto,detectado_sindrome,detectado_sindrome_swar,detectado_solo_canario,detectado_combinado,bits_no_anclados_detectados,false_positives,palabras_lote,nota
+control_sano,sin_falla,0,0,NA,NA,NA,NA,NA,NA,NA,NA,0,64,evaluaciones_sanas=65792
+canario_dma_ciego,dma_bit_flip,256,256,1.0000,256,256,NA,NA,NA,NA,NA,NA,NA,1_falla_simple_por_prueba
+canario_dma_ciego,dma_stuck_at_0,256,256,1.0000,256,256,NA,NA,NA,NA,NA,NA,NA,1_falla_simple_por_prueba
+canario_dma_ciego,dma_stuck_at_1,256,256,1.0000,256,256,NA,NA,NA,NA,NA,NA,NA,1_falla_simple_por_prueba
+sindrome_alu_15b,alu_x_bit_flip,16,16,1.0000,NA,16,16,16,16,16,15,NA,65536,localiza_max(0_b-1);b=0_y_b=1_indistinguibles
+sindrome_alu_15b,alu_x_stuck_at_1,16,16,1.0000,NA,16,16,16,16,16,15,NA,65536,localiza_max(0_b-1);b=0_y_b=1_indistinguibles
+sindrome_alu_15b,alu_x_stuck_at_0,16,15,0.9375,NA,15,15,15,15,15,15,NA,65536,localiza_max(0_b-1);bit_0_anclado_es_identidad
+sindrome_alu_15b,alu_fx_bit_flip,16,15,0.9375,NA,15,15,15,16,16,15,NA,65536,bits_observables=0..14;bit_15_via_canario
+ley_diferencial_pre_F,ctz_igual_max_0_b_menos_1,16,16,1.0000,NA,16,NA,NA,NA,NA,NA,NA,65536,verificada_en_todos_los_h

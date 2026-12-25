@@ -1,0 +1,24 @@
+# Build outputs, object files, and compiled test/bench/E2E executables.
+# Convention: all compiled binaries (tests, bench, E2E) are emitted under
+# vida-wave/build/ so build/ covers extensionless executables cleanly
+# without over-ignoring source files in tests/ or bench/.
+build/
+*.su
+*.d
+*.stamp
+
+# Lean 4 Lake build cache
+lean/.lake/
+
+# LaTeX auxiliary build files (keep paper/*.tex, paper/*.bib, paper/*.pdf, paper/*.md!)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.toc
+paper/*.lof
+paper/*.lot
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz

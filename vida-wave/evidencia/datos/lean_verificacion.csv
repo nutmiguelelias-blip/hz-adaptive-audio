@@ -1,0 +1,8 @@
+elemento,lineas,teoremas,segundos,sorry,admit,bv_decide,axiomas,codigo_salida
+CaracterizacionF,960,63,1.996,0,0,0,Classical.choice;Quot.sound;propext,0
+LiftingExacto,727,68,0.989,0,0,0,Classical.choice;Quot.sound;propext,0
+ZigZag,318,40,0.652,0,0,0,Classical.choice;Quot.sound;propext,0
+TOTAL_3_modulos,2005,171,NA,0,0,0,Classical.choice;Quot.sound;propext,0
+lake_build_limpio,NA,NA,3.548,NA,NA,NA,NA,0
+leanchecker,NA,NA,2.096,NA,NA,NA,NA,0
+AxiomAudit,NA,445,2.337,NA,NA,NA,Classical.choice;Quot.sound;propext,0

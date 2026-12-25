@@ -1,0 +1,9 @@
+metrica,valor
+sizeof_ctx_bytes,37504
+alignof_ctx_bytes,64
+sizeof_ctx_mod_64,0
+guarda_simd_fwd_retorno,-6
+guarda_simd_inv_retorno,-6
+VIDA_ERR_SIMD_UNSAFE,-6
+avx2_compilado,1
+salidas_no_identicas,0

@@ -1,0 +1,32 @@
+Prueba de scripts/build_and_verify.py en un procesador emulado sin AVX2, 25 de diciembre de 2026.
+Emulador: qemu-x86_64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20), modelo de procesador SandyBridge.
+Los tiempos de un emulador no sirven para comparar rendimiento, así que esas líneas se omiten.
+ASan no funciona bajo este emulador: por eso P1.4 aparece como FALLA.
+
+== Versión anterior a la corrección (suite de los Tests 1-4 y 6, compilada con AVX2) ==
+qemu: uncaught target signal 4 (Illegal instruction). Código de salida 132.
+
+== Versión corregida ==
+procesador real con AVX2: True | emulado (Sandy Bridge) con AVX2: False
+[2/7] Núcleo freestanding con gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+[3/7] Tests 1-4 y 6 (SIN sanitizadores: no disponibles aquí)
+      suite: salida 0, ubsan=0, asan=0
+      bist_mutante: salida 0, ubsan=0, asan=0
+      unitarias: salida 0, ubsan=0, asan=0
+      ejemplo del README: misma salida
+[4/7] Test 5: rendimiento y huella (-O2, sin sanitizadores)
+    VIDA-Wave v1.0.0 - Test 5 (AVX2=no, sizeof(ctx)=37504, alignof=64)
+    BENCH|salidas_no_identicas=0
+  -> evidencia/datos/auditoria_kernel.csv (2 filas)
+P1 FALLA (4/5) Exactitud bit a bit multidominio y cero UB/ASan
+P2 FALLA (6/8) Exhaustividad en k=16 de F_{2c+1,c} y Control Negativo A
+P3 CUMPLE (4/4) Control Negativo B: la trampa de avalancha 2-ádica
+P4 CUMPLE (10/10) Doble BIST en línea sin señal de referencia
+P5 FALLA (10/13) Ventaja de throughput SWAR/AVX2 y huella acotada de kernel
+P6 CUMPLE (9/9) Ausencia de ciclos límite Q15 y sintetizador 2-ádico sin colapso
+  FALLA P1.4: Binarios UBSan/ASan terminan en 0 sin alertas -> 0 binarios; ubsan=0; asan=0
+  FALLA P2.1: F_{3,1}, k=16: 0 colisiones, espejo e inversa 65536/65536, 0 síndrome, 0 discrepancias -> colisiones=0; espejo=65536; inversa=65536; síndrome=0; discrepancias=0; rutas=escalar+swar
+  FALLA P2.2: F_{73,36}, k=16: 0 colisiones, espejo e inversa 65536/65536, 0 síndrome, 0 discrepancias -> colisiones=0; espejo=65536; inversa=65536; síndrome=0; discrepancias=0; rutas=escalar+swar
+  FALLA P5.4: AVX2/Escalar >= 4.0x -> sin medir: el procesador no tiene AVX2
+  FALLA P5.5: AVX2/SWAR >= 1.5x -> sin medir: el procesador no tiene AVX2
+  FALLA P5.13: AVX2 sin VIDA_FLAG_SIMD_SAVED retorna VIDA_ERR_SIMD_UNSAFE -> -7 y -7

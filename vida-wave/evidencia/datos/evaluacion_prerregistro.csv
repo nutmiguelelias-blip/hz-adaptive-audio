@@ -1,0 +1,7 @@
+prediccion,titulo,veredicto,criterios_cumplidos,criterios_totales,csv_fuente
+P1,Exactitud bit a bit multidominio y cero UB/ASan,CUMPLE,5,5,test1_exactitud.csv
+P2,"Exhaustividad en k=16 de F_{2c+1,c} y Control Negativo A",CUMPLE,8,8,test2_exhaustividad_biyeccion.csv
+P3,Control Negativo B: la trampa de avalancha 2-ádica,CUMPLE,4,4,test3_avalancha_negativo.csv
+P4,Doble BIST en línea sin señal de referencia,CUMPLE,10,10,test4_bist_fallas.csv
+P5,Ventaja de throughput SWAR/AVX2 y huella acotada de kernel,CUMPLE,13,13,test5_benchmark_rendimiento.csv;auditoria_kernel.csv;test5_huella_memoria.csv
+P6,Ausencia de ciclos límite Q15 y sintetizador 2-ádico sin colapso,CUMPLE,9,9,test6_estabilidad_q15_dither.csv

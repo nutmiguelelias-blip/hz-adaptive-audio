@@ -1,0 +1,12 @@
+name = "vida_wave"
+version = "1.0.0"
+defaultTargets = ["VidaWave"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "VidaWave"
+roots = ["VidaWave", "CaracterizacionF", "LiftingExacto", "ZigZag"]
