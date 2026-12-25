@@ -114,11 +114,14 @@ def a_md(src: str) -> str:
     for i, k in enumerate(orden, 1):
         b = bib[k]
         donde = b.get("journal") or b.get("booktitle") or b.get("howpublished") or b.get("institution") or ""
-        vol = "".join([f" {b['volume']}" if "volume" in b else "", f"({b['number']})" if "number" in b else "",
+        vol = "".join([f" {b['volume']}" if "volume" in b else "",
+                       f"({b['number']})" if "number" in b and "volume" in b else "",
                        f", {b['pages'].replace('--', '-')}" if "pages" in b else ""])
+        if "number" in b and "volume" not in b:  # informe numerado, como «RFC 9639»
+            donde = f"{b.get('type', 'N.º')} {b['number']}, {donde}"
         aut = re.sub(r"[{}]", "", b["author"]).replace(" and ", "; ")
         tit = re.sub(r"\\([&_])", r"\1", b["title"])  # en LaTeX van escapados
-        refs.append(f"{i}. {aut} ({b['year']}). {tit}.{' ' + donde if donde else ''}{vol}. "
+        refs.append(f"{i}. {aut} ({b['year']}). {tit}.{f' {donde}{vol}.' if donde else ''} "
                     f"<{b['url']}>. " + re.sub(r"\\url\{[^}]*\}\. ", "", b["note"]))
     return ("<!-- Generado por scripts/construir_manuscrito.py desde paper/manuscrito.fuente.md. No editar a mano. -->\n\n"
             + out.rstrip() + "\n" + "\n".join(refs) + "\n")
@@ -177,8 +180,10 @@ def linea(s: str) -> str:
         if not t:
             continue
         if t[0] == "`":
-            c = esc(t[1:-1])
-            out.append(r"\texttt{" + c.replace("/", r"/\allowbreak{}") + "}")
+            c = esc(t[1:-1]).replace("/", r"/\allowbreak{}")
+            if len(t) > 24:  # solo los nombres largos pueden partirse en un guion bajo
+                c = c.replace(r"\_", r"\_\allowbreak{}")
+            out.append(r"\texttt{" + c + "}")
         elif t[0] == "$":
             out.append(t)
         elif t.startswith("[@"):
@@ -273,7 +278,7 @@ def a_tex(src: str) -> str:
         else:
             out.append(linea(s))
         i += 1
-    out += [r"\bibliographystyle{unsrt}", r"\bibliography{bibliografia}", r"\end{document}", ""]
+    out += [r"\bibliographystyle{unsrt}", r"{\small", r"\bibliography{bibliografia}", "}", r"\end{document}", ""]
     return "\n".join(out)
 
 

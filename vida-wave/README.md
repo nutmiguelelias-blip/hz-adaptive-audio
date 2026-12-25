@@ -1,6 +1,6 @@
 # VIDA-Wave
 
-**Comprime sonido y señales de sensores sin perder un solo bit, y mientras las recupera revisa si la máquina se está equivocando.**
+**Comprime sonido y señales de sensores sin perder un solo bit, y al recuperarlas vigila el último paso por si la máquina falla en él.**
 
 Volumen 20 de la V.I.D.A. Open Science Series. Autor: Miguel Elías Flores (Dirección de IA, Instituto ODM). Versión 1.0.0. DOI: [10.5281/zenodo.25641513](https://doi.org/10.5281/zenodo.25641513). **La revisión por pares humanos independientes está pendiente.**
 
@@ -63,13 +63,16 @@ vida_wave_err_t e = vida_wave_encode_frame_i16(&emisor, onda, 256, trama, 2048, 
 vida_wave_err_t d = vida_wave_decode_frame_i16(&receptor, trama, palabras, salida, 256, &instantes, &informe);
 
 if (d != VIDA_OK) {
-    /* informe.fault_kind dice qué falló; fault_lane y fault_bit, dónde */
+    /* No uses la salida. Con VIDA_ERR_BIST_DMA o VIDA_ERR_BIST_ALU, el informe dice qué falló
+       y, si se sabe, dónde (255 = no se sabe). Con VIDA_ERR_CORRUPT la trama está dañada y el
+       informe no dice dónde. */
 }
 ```
 
 - Compila `src/vida_wave.c` y `src/vida_wave_avx2.c` junto con tu programa y agrega `-Iinclude`.
 - Usa un contexto para comprimir y otro para recuperar, y procesa las tramas en orden.
 - Revisa siempre el valor devuelto. Cualquier valor distinto de `VIDA_OK` significa que no debes usar la salida.
+- Para no perder nada, deja la bandera en `VIDA_FLAG_NONE`. El modo híbrido (`VIDA_FLAG_HYBRID_DITHER`) quita bits a propósito y la alarma no lo avisa.
 - De 1 a 16 canales, muestras de 16, 24 o 32 bits y hasta 256 instantes por trama. Para 24 y 32 bits usa las funciones `_i32`.
 - El programa completo está en [`ejemplos/hola_vida.c`](ejemplos/hola_vida.c), y todas las funciones, en [`include/vida_wave.h`](include/vida_wave.h).
 
@@ -82,7 +85,7 @@ señal -> 1. juntar canales -> 2. adivinar -> 3. quitar signos -> 4. códigos co
                                   canario de 64 palabras por trama ----------------------+
 ```
 
-Recuperar es hacer los cinco pasos al revés. Hay dos vigilantes: el **canario**, que revisa las relaciones de espejo de 64 palabras de prueba, y el **síndrome**, que al deshacer `F` vuelve a calcularla y compara.
+Recuperar es hacer los cinco pasos al revés. Hay dos vigilantes: el **canario**, que revisa las relaciones de espejo de 64 palabras de prueba y además deshace y rehace `F` sobre ellas, y el **síndrome**, que al deshacer `F` vuelve a calcularla y compara.
 
 ## Qué medimos
 
@@ -107,7 +110,7 @@ Todas las señales son sintéticas y todas las fallas, simuladas por software. L
 ## Qué no hace
 
 - **No detecta datos corruptos en la carga útil** ni vigila el predictor o Rice. Si transmites por un canal ruidoso, agrega tu propia suma de verificación.
-- El síndrome no ve una avería permanente en la unidad que calcula `a·h + c`. Solo el canario la descubre.
+- El síndrome no ve una avería permanente en la unidad que calcula `a·h + c`. El canario la descubre si solo afecta a la inversa; si la misma unidad calcula también `F`, un bit invertido se le escapa.
 - No es cifrado ni un código corrector de errores.
 - No se ha comparado con FLAC ni probado en un microcontrolador.
 

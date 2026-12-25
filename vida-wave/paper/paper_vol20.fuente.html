@@ -8,7 +8,7 @@
 * { box-sizing: border-box }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact }
 body { margin: 0; text-rendering: geometricPrecision; background: #dfe5ea; color: #22303c; font: 9.3pt/1.45 Inter, "Segoe UI", Helvetica, Arial, sans-serif }
-.hoja { position: relative; width: 210mm; height: 297mm; margin: 0 auto; padding: 21mm 14mm 13mm; background: #fff; overflow: hidden; break-after: page }
+.hoja { position: relative; width: 210mm; height: 297mm; margin: 0 auto; padding: 19mm 14mm 13mm; background: #fff; overflow: hidden; break-after: page }
 .hoja:last-child { break-after: auto }
 .barra { position: absolute; inset: 0 0 auto 0; height: 13mm; padding: 0 14mm; background: #14213d; border-bottom: 1.1mm solid #0e7c7b; color: #fff; display: flex; align-items: center; justify-content: space-between; font-size: 7.6pt; font-weight: 600; letter-spacing: .02em }
 .barra a, .texto .barra a, .datos th .cita { color: #fff; text-decoration: none }
@@ -32,7 +32,7 @@ p { margin: 0 0 1.8mm }
 .cifra span { display: block; margin-top: .6mm; font-size: 7.9pt; line-height: 1.35 }
 .cifra.limite { background: #fbe9e7; border-top-color: #b3261e }
 .cifra.limite b { color: #b3261e }
-.pasos { display: grid; grid-template-columns: 1fr 1fr; gap: 2.8mm 5mm; margin-top: 1mm }
+.pasos { display: grid; grid-template-columns: .8fr 1.2fr; gap: 2.8mm 5mm; margin-top: 1mm }
 .paso { padding: 2.6mm 3.4mm; border: .3mm solid #d5dde4; border-radius: 1.6mm }
 .paso.ancho { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 98mm; gap: 5mm; align-items: center }
 .paso p:last-child { margin-bottom: 0 }
@@ -55,7 +55,7 @@ ul { margin: 0 0 1.8mm; padding-left: 4.4mm }
 li { margin-bottom: .9mm }
 table.datos { width: 100%; margin: 1.4mm 0 1.4mm; border-collapse: collapse; font-size: 8pt; line-height: 1.35; font-variant-numeric: tabular-nums }
 .datos th { padding: 1.2mm 2mm; background: #14213d; color: #fff; font-weight: 600; text-align: left }
-.datos td { padding: 1.1mm 2mm; border-bottom: .25mm solid #d5dde4; vertical-align: top }
+.datos td { padding: .95mm 2mm; border-bottom: .25mm solid #d5dde4; vertical-align: top }
 .datos .d { text-align: right }
 .datos .nuevo td { background: #e8f3f3; font-weight: 650 }
 .nota { font-size: 7.9pt; line-height: 1.4; color: #48555f }
@@ -79,9 +79,9 @@ table.datos { width: 100%; margin: 1.4mm 0 1.4mm; border-collapse: collapse; fon
 <div class="barra"><span>V.I.D.A. OPEN SCIENCE SERIES · VOL. 20</span><a href="https://doi.org/10.5281/zenodo.25641513">Preprint v1.0.0 · DOI 10.5281/zenodo.25641513</a></div>
 
 <h1>VIDA-Wave</h1>
-<p class="lema">Guardar un sonido sin perder nada y saber si la máquina se equivoca</p>
+<p class="lema">Guardar un sonido sin perder nada, con una alarma en el último paso</p>
 <p class="autor"><b>Miguel Elías Flores</b> · Dirección de IA, Instituto ODM · <a href="https://orcid.org/0009-0006-6405-8422">ORCID 0009-0006-6405-8422</a> · 25 de diciembre de 2026</p>
-<div class="sellos"><span>Demostrado en Lean 4</span><span>Predicciones selladas</span><span>Cada cifra sale de un archivo de datos</span><span class="falta">Revisión por pares humanos: pendiente</span></div>
+<div class="sellos"><span>Teoremas en Lean 4</span><span>Predicciones selladas</span><span>Cada cifra sale de un archivo de datos</span><span class="falta">Revisión por pares humanos: pendiente</span></div>
 
 <div class="cifras">
 <div class="cifra"><b>{{n:test1_exactitud|caso=exactitud;bit_exact=1|bit_exact|d}} de {{n:test1_exactitud|caso=exactitud|bit_exact|d}}</b><span>pruebas de ida y vuelta en las que volvió la misma señal</span></div>
@@ -100,7 +100,7 @@ table.datos { width: 100%; margin: 1.4mm 0 1.4mm; border-collapse: collapse; fon
 </div>
 <div class="paso">
 <h3><span class="num">2</span>Mezclar con una receta que se deshace</h3>
-<p>En un reloj de {{n:ejemplo_4_bits|mapa=F_{3,1}|h|d}} horas, multiplica tu número por 3 y suma 1. Aparte, saca su mitad sin decimales. Escribe los dos con ceros y unos y compáralos cifra por cifra: 1 si son distintas, 0 si son iguales.</p>
+<p>En un reloj de {{n:ejemplo_4_bits|mapa=F_{3,1}|h|d}} horas, multiplica tu número por 3 y suma 1; si pasas de {{max:ejemplo_4_bits|mapa=F_{3,1}|h|d}}, resta {{n:ejemplo_4_bits|mapa=F_{3,1}|h|d}} hasta quedar dentro. Saca aparte su mitad sin decimales. Escribe los dos con cuatro cifras, 0 o 1, que valen 8, 4, 2 y 1, y compáralas: 1 si son distintas, 0 si son iguales. Con el {{ejemplo_4_bits|mapa=F_{3,1};h=5|h}}: {{ejemplo_4_bits|mapa=F_{3,1};h=5|en_el_reloj_binario}} y {{ejemplo_4_bits|mapa=F_{3,1};h=5|mitad_binario}} dan {{ejemplo_4_bits|mapa=F_{3,1};h=5|F_binario}}, un {{ejemplo_4_bits|mapa=F_{3,1};h=5|F}}.</p>
 <table class="tira">
 <tr><th>Entra</th><td>{{ejemplo_4_bits|mapa=F_{3,1};h=0|h}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=1|h}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=2|h}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=3|h}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=4|h}}</td><td class="marca">{{ejemplo_4_bits|mapa=F_{3,1};h=5|h}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=6|h}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=7|h}}</td></tr>
 <tr><th>Sale</th><td>{{ejemplo_4_bits|mapa=F_{3,1};h=0|F}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=1|F}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=2|F}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=3|F}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=4|F}}</td><td class="marca">{{ejemplo_4_bits|mapa=F_{3,1};h=5|F}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=6|F}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=7|F}}</td></tr>
@@ -109,20 +109,20 @@ table.datos { width: 100%; margin: 1.4mm 0 1.4mm; border-collapse: collapse; fon
 <tr><th>Entra</th><td>{{ejemplo_4_bits|mapa=F_{3,1};h=15|h}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=14|h}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=13|h}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=12|h}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=11|h}}</td><td class="marca">{{ejemplo_4_bits|mapa=F_{3,1};h=10|h}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=9|h}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=8|h}}</td></tr>
 <tr><th>Sale</th><td>{{ejemplo_4_bits|mapa=F_{3,1};h=15|F}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=14|F}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=13|F}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=12|F}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=11|F}}</td><td class="marca">{{ejemplo_4_bits|mapa=F_{3,1};h=10|F}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=9|F}}</td><td>{{ejemplo_4_bits|mapa=F_{3,1};h=8|F}}</td></tr>
 </table>
-<p>Ningún resultado se repite. Por eso siempre se puede volver atrás.</p>
+<p>Ningún resultado se repite: se puede volver atrás.</p>
 </div>
 <div class="paso ancho">
 <div>
 <h3><span class="num">3</span>La alarma del espejo</h3>
 <p>El espejo de un número es lo que le falta para llegar a {{max:ejemplo_4_bits|mapa=F_{3,1}|h|d}}. El del {{ejemplo_4_bits|mapa=F_{3,1};h=5|h}} es el {{ejemplo_4_bits|mapa=F_{3,1};h=5|espejo}}.</p>
 <p>Después de la receta, un número y su espejo quedan siempre <b>uno enfrente del otro</b>. Si una máquina hace la cuenta y no quedan enfrentados, la máquina falló. No hace falta saber qué número era.</p>
-<p>Lo que demostramos es qué recetas cumplen esto en relojes de cualquier tamaño: multiplicar por 2c + 1 y sumar c. Ninguna otra.</p>
+<p>Lo que demostramos es cuándo pasa esto en todos los relojes de 2, 4, 8, 16… horas: solo al multiplicar por 2c + 1 y sumar c.</p>
 </div>
 %%figura:relojes%%
 </div>
 </div>
 
-<div class="aviso"><h3>Lo que la alarma no oye</h3><p>Solo vigila la mezcla final. Un dato comprimido que se dañó por el camino pasó sin aviso entre {{min:exploratorio_payload||aceptados_con_error_silencioso/bits_inyectados|pct0}} y {{max:exploratorio_payload||aceptados_con_error_silencioso/bits_inyectados|pct0}} de las veces, según la señal. Tampoco lo hemos probado en aparatos reales ni comparado con FLAC.</p></div>
+<div class="aviso"><h3>Lo que la alarma no oye</h3><p>Solo vigila la mezcla final. Un dato comprimido que se dañó por el camino pasó sin aviso entre {{min:exploratorio_payload||aceptados_con_error_silencioso/bits_inyectados|pct0}} y {{max:exploratorio_payload||aceptados_con_error_silencioso/bits_inyectados|pct0}} de las veces, según la señal. Tampoco suena si una avería cambia por igual los dos resultados. No lo hemos probado en aparatos reales ni comparado con FLAC.</p></div>
 
 <div class="ingles" lang="en"><h3>In English: a lossless waveform codec with a mirror-symmetry self-test</h3><p>VIDA-Wave stores sound and sensor signals without losing a bit and watches its own last step while undoing it. That step can be undone for every word size exactly when it multiplies by 2c + 1 and adds c. A number and its mirror then always land on opposite sides of the clock, which gives an alarm that needs no known signal. The next pages give the proof, the sealed predictions, the measurements and the limits.</p></div>
 
@@ -150,7 +150,7 @@ table.datos { width: 100%; margin: 1.4mm 0 1.4mm; border-collapse: collapse; fon
 <h3 style="margin-top:3mm">What was known and what is added</h3>
 <table class="datos">
 <tr><th style="width:39%">Piece</th><th style="width:34%">Where it comes from</th><th>Here</th></tr>
-<tr><td>F itself; a = 2c + 1 suffices; mirror; inverse</td><td>Volume 01 [@flores2026_vol01]</td><td>Proved again, independently</td></tr>
+<tr><td>F itself; a = 2c + 1 suffices; mirror; inverse</td><td>Volume 01 [@flores2026_vol01]</td><td>Proved again, with new proofs</td></tr>
 <tr><td>c = 0 gives the reflected binary code</td><td>Gray [@gray1953]</td><td>Cited</td></tr>
 <tr class="nuevo"><td>a = 2c + 1 is also necessary</td><td>Open question in Volume 01</td><td>Proved in Lean 4</td></tr>
 <tr class="nuevo"><td>Per-frame canary built on the mirror</td><td>Same idea as alternating logic [@reynolds_metze1978] and 0x55/0xAA register tests [@microchip_classb]</td><td>Built and measured</td></tr>
@@ -183,9 +183,9 @@ table.datos { width: 100%; margin: 1.4mm 0 1.4mm; border-collapse: collapse; fon
 <div class="fin"><b>Mix</b>F, a = 2c + 1</div><i>→</i>
 <div><b>Frame</b>header, canary, data</div>
 </div>
-<p>Decoding runs the same steps backwards. Lifting [@sweldens1996], its integer version [@calderbank1998] and Rice codes [@rice1979] are classical. The kernel is freestanding C11, with no libraries, no dynamic memory and no floating point: {{auditoria_kernel|objeto=vida_wave.o|instrucciones}} instructions, {{auditoria_kernel|objeto=vida_wave.o|fpu_simd_x87_insns}} of them FPU or SIMD, and at most {{auditoria_kernel|objeto=vida_wave.o|max_stack_bytes}} bytes of stack. Two watchers run while decoding:</p>
+<p>Decoding runs the same steps backwards. Lifting [@sweldens1996], its integer version [@calderbank1998] and Rice codes [@rice1979] are classical. The kernel is freestanding C11, with no libraries, no dynamic memory and no floating point: {{auditoria_kernel|objeto=vida_wave.o|instrucciones}} instructions, {{auditoria_kernel|objeto=vida_wave.o|fpu_simd_x87_insns}} of them FPU or SIMD, and at most {{auditoria_kernel|objeto=vida_wave.o|max_stack_bytes}} bytes of stack per function. An optional hybrid mode, off by default, drops low bits on purpose; the exactness tests do not use it. Two watchers run while decoding:</p>
 <ul>
-<li><b>Canary.</b> 64 test words per frame, in mirrored pairs. The receiver knows how each pair must relate, not what the words are.</li>
+<li><b>Canary.</b> 64 test words per frame, in mirrored pairs. The receiver checks how each pair must relate, without knowing the words, then undoes F on them and computes it again.</li>
 <li><b>Syndrome.</b> While undoing F, the decoder computes F again and compares.</li>
 </ul>
 
@@ -197,9 +197,9 @@ table.datos { width: 100%; margin: 1.4mm 0 1.4mm; border-collapse: collapse; fon
 <tr><td><b>P3</b></td><td>Mixing before the entropy coder destroys compression</td><td>{{evaluacion_prerregistro|prediccion=P3|veredicto}}</td><td class="d">{{evaluacion_prerregistro|prediccion=P3|criterios_cumplidos}} of {{evaluacion_prerregistro|prediccion=P3|criterios_totales}}</td></tr>
 <tr><td><b>P4</b></td><td>Self-test finds single faults with no reference signal</td><td>{{evaluacion_prerregistro|prediccion=P4|veredicto}}</td><td class="d">{{evaluacion_prerregistro|prediccion=P4|criterios_cumplidos}} of {{evaluacion_prerregistro|prediccion=P4|criterios_totales}}</td></tr>
 <tr><td><b>P5</b></td><td>Speed and kernel footprint</td><td>{{evaluacion_prerregistro|prediccion=P5|veredicto}}</td><td class="d">{{evaluacion_prerregistro|prediccion=P5|criterios_cumplidos}} of {{evaluacion_prerregistro|prediccion=P5|criterios_totales}}</td></tr>
-<tr><td><b>P6</b></td><td>Stable predictors; dither generator does not collapse</td><td>{{evaluacion_prerregistro|prediccion=P6|veredicto}}</td><td class="d">{{evaluacion_prerregistro|prediccion=P6|criterios_cumplidos}} of {{evaluacion_prerregistro|prediccion=P6|criterios_totales}}</td></tr>
+<tr><td><b>P6</b></td><td>The four damped predictors die out; the dither generator does not collapse</td><td>{{evaluacion_prerregistro|prediccion=P6|veredicto}}</td><td class="d">{{evaluacion_prerregistro|prediccion=P6|criterios_cumplidos}} of {{evaluacion_prerregistro|prediccion=P6|criterios_totales}}</td></tr>
 </table>
-<p class="nota">CUMPLE means «held». The text was sealed with SHA-256, and a script that reads only the data files grades it literally. Six out of six calls for caution, not celebration: most of these predictions follow from the algebra or had generous thresholds, and the seal does not prove when they were written.</p>
+<p class="nota">CUMPLE means «held». The text was sealed with SHA-256 and graded literally by a script that reads only the data files. Six out of six calls for caution: most predictions follow from the algebra or had generous thresholds, and the seal does not prove when they were written.</p>
 
 <h2>5. What we measured</h2>
 <div class="dos">
@@ -219,7 +219,7 @@ table.datos { width: 100%; margin: 1.4mm 0 1.4mm; border-collapse: collapse; fon
 <tr><td>Exact reconstruction: nine signals, 1 to 16 channels, 16, 24 and 32 bits</td><td>{{n:test1_exactitud|caso=exactitud;bit_exact=1|bit_exact|d}} of {{n:test1_exactitud|caso=exactitud|bit_exact|d}} configurations; largest error {{max:test1_exactitud|caso=exactitud|max_abs_error|d}}</td></tr>
 <tr><td>Canary: flipped bit, line stuck at 0, line stuck at 1</td><td>{{min:test4_bist_fallas|capa=canario_dma_ciego|detected|d}} of {{min:test4_bist_fallas|capa=canario_dma_ciego|injected|d}} faults of each kind found, {{min:test4_bist_fallas|capa=canario_dma_ciego|bit_exacto|d}} with exact lane and bit</td></tr>
 <tr><td>Syndrome: fault in x, in 16 bit positions</td><td>{{test4_bist_fallas|modo=alu_x_bit_flip|detected}} of 16 when the bit flips or sticks at 1; {{test4_bist_fallas|modo=alu_x_stuck_at_0|detected}} of 16 when it sticks at 0, which changes nothing in the lowest bit</td></tr>
-<tr><td>Permanent fault in the unit that computes a·x + c, inverse only</td><td>Syndrome {{exploratorio_alu_persistente|modo=bit_flip;alcance=solo_inversa|sindrome_escalar}} of 16. Canary {{exploratorio_alu_persistente|modo=bit_flip;alcance=solo_inversa|canario}} of 16</td></tr>
+<tr><td>Permanent flipped bit in the unit that computes a·x + c</td><td>Syndrome {{exploratorio_alu_persistente|modo=bit_flip;alcance=solo_inversa|sindrome_escalar}} of 16. Canary {{exploratorio_alu_persistente|modo=bit_flip;alcance=solo_inversa|canario}} of 16, but {{exploratorio_alu_persistente|modo=bit_flip;alcance=inversa_y_directa|canario}} of 16 if the same unit also computes F (the header check then rejected every frame)</td></tr>
 <tr><td>Inverse of F, compared with one word at a time</td><td>{{test5_benchmark_rendimiento|carga=vida_f16_inv;backend=gpr_swar|razon_vs_escalar|.2f}}× with ordinary registers; {{test5_benchmark_rendimiento|carga=vida_f16_inv;backend=avx2|razon_vs_escalar|.2f}}× with AVX2</td></tr>
 <tr><td>Whole codec, stereo at 48 kHz</td><td>Slowest signal: {{min:test5_benchmark_rendimiento|carga=codec_encode|rtf|d}}× real time to encode, {{min:test5_benchmark_rendimiento|carga=codec_decode|rtf|d}}× to decode (medians)</td></tr>
 </table>
@@ -236,7 +236,7 @@ table.datos { width: 100%; margin: 1.4mm 0 1.4mm; border-collapse: collapse; fon
 <ul style="margin-bottom:0">
 <li><b>It does not detect corrupted data.</b> FLAC stores an MD5 of the audio [@rfc9639] and can verify while it encodes [@flac_manual]. VIDA-Wave does neither yet.</li>
 <li><b>The syndrome is blind to a permanent fault in a·x + c.</b> Repeating the operation with shifted [@patel_fung1982] or transformed operands [@oh2002] was designed for that case.</li>
-<li><b>It is not better than FLAC.</b> We did not make that comparison.</li>
+<li><b>We do not say it is better than FLAC.</b> We did not make that comparison.</li>
 <li><b>It is not encryption or error correction</b>, and undoing a step saves no physical energy.</li>
 <li><b>It is not tested on real hardware.</b> Signals are synthetic and faults are software models.</li>
 <li><b>It has no external endorsement.</b> Independent human peer review is pending.</li>

@@ -33,7 +33,7 @@
 \colorbox{cajafondo}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\setlength{\parskip}{0pt}#1}}\endgroup\par\addvspace{0.5em}}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
-\title{VIDA-Wave v1.0.0: códec de forma de onda sin pérdida con autodiagnóstico algebraico, núcleo C11 freestanding y verificación en Lean 4}
+\title{VIDA-Wave v1.0.0: códec de forma de onda sin pérdida con autodiagnóstico algebraico, núcleo C11 freestanding y prueba en Lean 4 del criterio a = 2c + 1}
 \author{Miguel Elías Flores\\ \small Dirección de IA, Instituto ODM}
 \date{V.I.D.A. Open Science Series, Volumen 20. Versión 1.0.0, 25 de diciembre de 2026. DOI: 10.5281/zenodo.25641513. Código: Apache-2.0. Texto, datos y figuras: CC-BY-4.0.}
 \begin{document}
@@ -43,12 +43,12 @@
 
 \section*{Resumen}
 
-VIDA-Wave comprime sin pérdida audio PCM y telemetría de sensores (de 1 a 16 canales; 16, 24 y 32 bits) e incluye un autodiagnóstico: al decodificar vigila la inversión de su biyección final y verifica un canario de 64 palabras por trama. Usa un núcleo C11 freestanding, sin libc, sin memoria dinámica y sin coma flotante. La pieza central es la familia $F_{a,c}(h) = ((ah + c) \bmod 2^k) \oplus (h \gg 1)$, presentada en el Volumen 01 de esta serie. Ese volumen probó que $a = 2c + 1$ basta para que sea biyectiva y dejó abierta la condición necesaria. Aquí la probamos: con $a$ y $c$ naturales, $F_{a,c}$ es biyectiva para todo ancho $k \ge 1$ si y solo si $a = 2c + 1$. La prueba está en Lean 4, con cero sorry y solo axiomas estándar. En ese caso $F$ cumple una simetría espejo que permite el diagnóstico sin señal de referencia. Sellamos seis predicciones y las evaluamos sin cambiar umbrales. Las seis resultaron CUMPLE. El códec reconstruyó sin error 576 configuraciones, y poner la biyección antes del codificador entrópico, en vez de después, elevó la tasa por encima de los 16 bits por muestra del PCM. También medimos lo que el diagnóstico \textbf{no} ve. El síndrome aritmético no detectó ninguna falla persistente en la unidad que calcula $ax + c$; solo el canario las descubre. Y, en una trama por señal, un bit alterado en la carga útil pasó inadvertido en entre 4 \% y 63 \% de los casos, según la señal. Todas las señales son sintéticas y todas las fallas, modelos por software. La revisión por pares humanos independientes está pendiente.
+VIDA-Wave comprime sin pérdida audio PCM y telemetría de sensores (de 1 a 16 canales; 16, 24 y 32 bits) e incluye un autodiagnóstico: al decodificar vigila la inversión de su biyección final y verifica un canario de 64 palabras por trama. Usa un núcleo C11 freestanding, sin libc, sin memoria dinámica y sin coma flotante. La pieza central es la familia $F_{a,c}(h) = ((ah + c) \bmod 2^k) \oplus (h \gg 1)$, presentada en el Volumen 01 de esta serie. Ese volumen probó que $a = 2c + 1$ basta para que sea biyectiva y dejó abierta la condición necesaria. Aquí la probamos: con $a$ y $c$ naturales, $F_{a,c}$ es biyectiva para todo ancho $k \ge 1$ si y solo si $a = 2c + 1$. La prueba está en Lean 4, con cero sorry y solo axiomas estándar. En ese caso $F$ cumple una simetría espejo que permite el diagnóstico sin señal de referencia. Sellamos seis predicciones y las evaluamos sin cambiar umbrales. Las seis resultaron CUMPLE. El códec reconstruyó sin error 576 configuraciones, y poner la biyección antes del codificador entrópico, en vez de después, elevó la tasa por encima de los 16 bits por muestra del PCM. También medimos lo que el diagnóstico \textbf{no} ve. El síndrome aritmético no detectó ninguna falla persistente en la unidad que calcula $ax + c$. El canario sí las descubre si la falla está solo en la inversa; si la misma unidad calcula también $F$, un bit invertido se le escapa. Y, en una trama por señal, un bit alterado en la carga útil pasó inadvertido en entre 4 \% y 63 \% de los casos, según la señal. Todas las señales son sintéticas y todas las fallas, modelos por software. La revisión por pares humanos independientes está pendiente.
 
 \section*{Abstract}
 \begin{otherlanguage}{english}
 
-VIDA-Wave losslessly compresses PCM audio and sensor telemetry (1 to 16 channels; 16, 24 and 32 bits) and includes a self-test: while decoding, it watches the inversion of its final bijection and verifies a 64-word canary per frame. It is a freestanding C11 kernel with no libc, no dynamic memory and no floating point. Its core is the family $F_{a,c}(h) = ((ah + c) \bmod 2^k) \oplus (h \gg 1)$, introduced in Volume 01 of this series. That volume proved that $a = 2c + 1$ is enough for bijectivity and left the necessary condition open. Here we prove it: for natural $a$ and $c$, $F_{a,c}$ is bijective for every width $k \ge 1$ if and only if $a = 2c + 1$. The proof is in Lean 4, with zero sorry and standard axioms only. In that case $F$ has a mirror symmetry that allows a self-test without a reference signal. We sealed six predictions and graded them without moving any threshold. All six held. The codec rebuilt 576 configurations without error, and placing the bijection before the entropy coder instead of after it pushed the rate above the 16 bits per sample of plain PCM. We also measured what the self-test does \textbf{not} see. The arithmetic syndrome detected no persistent fault in the unit that computes $ax + c$; only the canary finds them. And, in one frame per signal, a flipped payload bit went unnoticed in 4 \% to 63 \% of cases, depending on the signal. All signals are synthetic and all faults are software models. Independent human peer review is pending.
+VIDA-Wave losslessly compresses PCM audio and sensor telemetry (1 to 16 channels; 16, 24 and 32 bits) and includes a self-test: while decoding, it watches the inversion of its final bijection and verifies a 64-word canary per frame. It is a freestanding C11 kernel with no libc, no dynamic memory and no floating point. Its core is the family $F_{a,c}(h) = ((ah + c) \bmod 2^k) \oplus (h \gg 1)$, introduced in Volume 01 of this series. That volume proved that $a = 2c + 1$ is enough for bijectivity and left the necessary condition open. Here we prove it: for natural $a$ and $c$, $F_{a,c}$ is bijective for every width $k \ge 1$ if and only if $a = 2c + 1$. The proof is in Lean 4, with zero sorry and standard axioms only. In that case $F$ has a mirror symmetry that allows a self-test without a reference signal. We sealed six predictions and graded them without moving any threshold. All six held. The codec rebuilt 576 configurations without error, and placing the bijection before the entropy coder instead of after it pushed the rate above the 16 bits per sample of plain PCM. We also measured what the self-test does \textbf{not} see. The arithmetic syndrome detected no persistent fault in the unit that computes $ax + c$. The canary does find them when the fault is only in the inverse; if the same unit also computes $F$, a flipped bit escapes it. And, in one frame per signal, a flipped payload bit went unnoticed in 4 \% to 63 \% of cases, depending on the signal. All signals are synthetic and all faults are software models. Independent human peer review is pending.
 
 \end{otherlanguage}
 \section{La idea, con papel y lápiz}
@@ -60,7 +60,7 @@ Para esta sección basta saber sumar y multiplicar. Todo lo que dice se puede co
 \begin{table}[H]
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
-\caption{Ocho números de un sonido imaginario. Enteros ocupan 128 bits; con los fallos, 39, sin contar la cabecera. Un bit es un cero o un uno. Datos: \texttt{evidencia/\allowbreak{}datos/\allowbreak{}ejemplo\_prediccion.csv}.}
+\caption{Ocho números de un sonido imaginario. Enteros ocupan 128 bits; con los fallos, 39, sin contar la cabecera. Un bit es un cero o un uno. Un fallo de 0 o más ocupa su valor más 2 bits; uno negativo, su valor sin signo más 1. Datos: \texttt{evidencia/\allowbreak{}datos/\allowbreak{}ejemplo\_\allowbreak{}prediccion.csv}.}
 \begin{tabular}{@{}R{\dimexpr 0.131\linewidth-2\tabcolsep\relax}R{\dimexpr 0.205\linewidth-2\tabcolsep\relax}R{\dimexpr 0.336\linewidth-2\tabcolsep\relax}R{\dimexpr 0.168\linewidth-2\tabcolsep\relax}R{\dimexpr 0.149\linewidth-2\tabcolsep\relax}@{}}
 \toprule
 Número & Adivinanza & Fallo & Espacio que ocuparía (bits) & Espacio que ocupa (bits) \\
@@ -93,7 +93,7 @@ Con el 5 sale así: por 3 más 1 son 16, que en el reloj es 0. La mitad es 2. Al
 \begin{table}[H]
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
-\caption{La receta «por 3, más 1» en todos los números del reloj. Datos: \texttt{evidencia/\allowbreak{}datos/\allowbreak{}ejemplo\_4\_bits.csv}.}
+\caption{La receta «por 3, más 1» en todos los números del reloj. Datos: \texttt{evidencia/\allowbreak{}datos/\allowbreak{}ejemplo\_\allowbreak{}4\_\allowbreak{}bits.csv}.}
 \begin{tabular}{@{}R{\dimexpr 0.193\linewidth-2\tabcolsep\relax}R{\dimexpr 0.138\linewidth-2\tabcolsep\relax}R{\dimexpr 0.193\linewidth-2\tabcolsep\relax}R{\dimexpr 0.193\linewidth-2\tabcolsep\relax}R{\dimexpr 0.275\linewidth-2\tabcolsep\relax}@{}}
 \toprule
 Número & Sale & Su espejo & Sale del espejo & Distancia entre los dos \\
@@ -120,9 +120,9 @@ Hay dos cosas que ver en la tabla. Ningún resultado se repite, así que siempre
 
 \textbf{La alarma.} Ahí está el truco. Si una máquina calcula un número y su espejo, y los resultados no quedan a 8, algo se dañó. No hace falta saber qué número era ni tener la respuesta correcta para comparar.
 
-\textbf{No sirve cualquier receta.} Con «por 5» y un reloj de 8 horas, el 0 y el 7 dan los dos 0, y ya no hay forma de saber cuál era. El Teorema 1 dice qué recetas funcionan en todos los relojes de 2, 4, 8, 16 horas y así sin fin: las que multiplican por el doble de un número más uno y luego suman ese mismo número. Por 3 más 1, por 5 más 2, por 7 más 3, y así. Ninguna otra.
+\textbf{No sirve cualquier receta.} Con «por 5», sin sumar nada, y un reloj de 8 horas, el 7 da 35, que en ese reloj es 3, y su mitad también es 3: al compararlos sale 0. El 0 también da 0, y ya no hay forma de saber cuál era. El Teorema 1 dice qué recetas funcionan en todos los relojes de 2, 4, 8, 16 horas y así sin fin: las que multiplican por el doble de un número más uno y luego suman ese mismo número. Por 1 más 0, por 3 más 1, por 5 más 2, por 7 más 3, y así. Ninguna otra.
 
-\textbf{Lo que la alarma no oye.} Solo vigila la mezcla final. Si un dato llega ya cambiado, la receta lo trata como a cualquier otro número y no avisa. Más adelante medimos con qué frecuencia pasa.
+\textbf{Lo que la alarma no oye.} Solo vigila la mezcla final. Si un dato llega ya cambiado, la receta lo trata como a cualquier otro número y no avisa. Tampoco suena si la avería cambia de la misma manera los dos resultados. Más adelante medimos los dos casos.
 
 \section{Motivación}
 
@@ -132,7 +132,7 @@ La arquitectura de compresión no es nueva. Predicción lineal más códigos Ric
 
 \section{Trabajo previo}
 
-\encorto{\textbf{En pocas palabras.} Casi todas las piezas de este trabajo ya existían, y aquí decimos de quién es cada una. Lo que añadimos es una demostración que faltaba y una forma de usarla como alarma.}
+\encorto{\textbf{En pocas palabras.} Casi todas las piezas de este trabajo ya existían, y aquí decimos de quién es cada una. Lo que añadimos es una demostración que faltaba y una alarma hecha con la simetría espejo.}
 
 El antecedente más directo es del propio autor. El Volumen 01 \cite{flores2026_vol01} definió la familia $F$ y probó en Lean 4 que $a = 2c + 1$ basta para que sea biyectiva, su simetría espejo, una inversa bit a bit y que no es una T-función. También dejó escrita como pregunta abierta la condición necesaria, que este trabajo responde. Allí la inversa ya servía para detectar fallas en una FPGA simulada.
 
@@ -159,13 +159,13 @@ De la mayoría de estas obras solo se leyó el resumen o los metadatos; \texttt{
 
 \section{Fundamentos matemáticos}
 
-\encorto{\textbf{En pocas palabras.} La receta $F$ nunca manda dos números al mismo lugar si, y solo si, multiplica por $2c + 1$ y suma $c$. En ese caso, un número y su espejo caen siempre a la misma distancia. Lo primero permite deshacer la mezcla; lo segundo, descubrir averías.}
+\encorto{\textbf{En pocas palabras.} La receta $F$ nunca manda dos números al mismo lugar, sea cual sea el tamaño de la palabra, si, y solo si, multiplica por $2c + 1$ y suma $c$. En un solo tamaño pueden servir otras. Con esa receta, un número y su espejo caen siempre a la misma distancia. Lo primero permite deshacer la mezcla; lo segundo, descubrir averías.}
 
 \subsection{La familia F y su caracterización}
 
 Sea $A(h) = (ah + c) \bmod 2^k$ y $F_{a,c,k}(h) = A(h) \oplus (h \gg 1)$ para $0 \le h < 2^k$. Escribimos $\bar h = 2^k - 1 - h$ para el complemento.
 
-\textbf{Teorema 1 (caracterización).} Para $a$ y $c$ naturales, $F_{a,c,k}$ es biyectiva para todo $k \ge 1$ si y solo si $a = 2c + 1$. En Lean: \texttt{F\_universal\_bijective\_iff}.
+\textbf{Teorema 1 (caracterización).} Para $a$ y $c$ naturales, $F_{a,c,k}$ es biyectiva para todo $k \ge 1$ si y solo si $a = 2c + 1$. En Lean: \texttt{F\_\allowbreak{}universal\_\allowbreak{}bijective\_\allowbreak{}iff}.
 
 \textbf{Teorema 2 (simetría espejo).} Si $a = 2c + 1$, entonces $F(\bar h) = F(h) \oplus 2^{k-1}$. En Lean: \texttt{F\_mirror\_symmetry}. Con $k = 16$, la diferencia es siempre 0x8000.
 
@@ -181,9 +181,11 @@ La palabra «todo» importa. Para un ancho fijo la condición no es necesaria: $
 
 Cada par de canales se transforma con $s = x_0 - x_1$ y $m = x_1 + (s \gg 1)$, que se invierte exactamente. La diferencia necesita un bit más que la entrada, es decir 17, 25 o 33 bits (\texttt{lift\_bounds}). El predictor usa coeficientes Q15 y trunca hacia cero.
 
-\textbf{Teorema 3 (sin ciclos límite).} Si la suma de los valores absolutos de los coeficientes es menor que $2^{15}$, la respuesta a entrada cero llega a cero en un número finito de pasos desde cualquier estado. En Lean: \texttt{lpc\_zero\_input\_lyapunov}.
+\textbf{Teorema 3 (sin ciclos límite).} Si la suma de los valores absolutos de los coeficientes es menor que $2^{15}$, la respuesta a entrada cero llega a cero en un número finito de pasos desde cualquier estado. En Lean: \texttt{lpc\_\allowbreak{}zero\_\allowbreak{}input\_\allowbreak{}lyapunov}.
 
-El argumento es elemental: truncar hacia cero nunca aumenta el valor absoluto, y una suma de coeficientes menor que uno lo reduce hasta llegar a cero. No lo presentamos como un resultado nuevo; lo que añadimos es su prueba formal. El teorema cubre los predictores P4 y P5. Los predictores P6 y P7 no cumplen la hipótesis: su estabilidad se midió por barrido y \textbf{no está probada}.
+El argumento es elemental: truncar hacia cero nunca aumenta el valor absoluto, y una suma de coeficientes menor que uno lo reduce hasta llegar a cero. No lo presentamos como un resultado nuevo; lo que añadimos es su prueba formal.
+
+El códec elige en cada canal y en cada trama entre ocho predictores, de P0 a P7, que no hay que confundir con las predicciones P1 a P6. El teorema cubre P0, P4 y P5. P1, P2 y P3 son diferencias puras y no se apagan a entrada cero; por eso el prerregistro solo puso a prueba los cuatro amortiguados, de P4 a P7. P6 y P7 no cumplen la hipótesis: su estabilidad se midió por barrido y \textbf{no está probada}. La reconstrucción exacta no depende de nada de esto.
 
 \section{Verificación formal en Lean 4}
 
@@ -207,7 +209,7 @@ Total & 2005 & 171 & 3.548 & 0 & estándar \\
 \end{tabular}
 \end{table}
 
-\texttt{leanchecker}, que vuelve a comprobar las declaraciones compiladas con el núcleo de Lean, terminó sin errores en 2.096 s. La auditoría de axiomas recorre 445 constantes de tipo teorema, más que las escritas a mano porque Lean genera lemas auxiliares. Esta es la salida literal de \texttt{\#print axioms} para los teoremas principales; la lista completa está en \texttt{lean/\allowbreak{}AXIOMAS\_VERIFICADOS.txt}.
+\texttt{leanchecker}, que vuelve a comprobar las declaraciones compiladas con el núcleo de Lean, terminó sin errores en 2.096 s. La auditoría de axiomas recorre 445 constantes de tipo teorema, más que las escritas a mano porque Lean genera lemas auxiliares. Esta es la salida literal de \texttt{\#print axioms} para los teoremas principales; la lista completa está en \texttt{lean/\allowbreak{}AXIOMAS\_\allowbreak{}VERIFICADOS.txt}.
 
 {\small
 \begin{verbatim}
@@ -245,10 +247,10 @@ El núcleo solo incluye cabeceras freestanding. El llamador entrega el contexto 
 \begin{table}[htbp]
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
-\caption{Auditoría binaria con GCC 13.3.0. Datos: \texttt{evidencia/\allowbreak{}datos/\allowbreak{}auditoria\_kernel.csv}.}
-\begin{tabular}{@{}L{\dimexpr 0.267\linewidth-2\tabcolsep\relax}R{\dimexpr 0.220\linewidth-2\tabcolsep\relax}R{\dimexpr 0.204\linewidth-2\tabcolsep\relax}R{\dimexpr 0.189\linewidth-2\tabcolsep\relax}R{\dimexpr 0.110\linewidth-2\tabcolsep\relax}@{}}
+\caption{Auditoría binaria con GCC 13.3.0. Datos: \texttt{evidencia/\allowbreak{}datos/\allowbreak{}auditoria\_\allowbreak{}kernel.csv}.}
+\begin{tabular}{@{}L{\dimexpr 0.263\linewidth-2\tabcolsep\relax}R{\dimexpr 0.217\linewidth-2\tabcolsep\relax}R{\dimexpr 0.201\linewidth-2\tabcolsep\relax}R{\dimexpr 0.186\linewidth-2\tabcolsep\relax}R{\dimexpr 0.124\linewidth-2\tabcolsep\relax}@{}}
 \toprule
-Objeto & Instrucciones & FPU/SIMD/x87 & Símbolos indefinidos & Pila máxima (B) \\
+Objeto & Instrucciones & FPU/SIMD/x87 & Símbolos indefinidos & Pila máxima por función (B) \\
 \midrule
 \texttt{vida\_wave.o} & 5236 & 0 & 0 & 400 \\
 \texttt{vida\_wave\_avx2.o} & 418 & 184 & 0 & 48 \\
@@ -258,10 +260,12 @@ Objeto & Instrucciones & FPU/SIMD/x87 & Símbolos indefinidos & Pila máxima (B)
 
 El contexto ocupa 37504 bytes con alineación de 64.
 
+Hay además un modo híbrido opcional, apagado por omisión. Con la bandera \texttt{VIDA\_\allowbreak{}FLAG\_\allowbreak{}HYBRID\_\allowbreak{}DITHER} y \texttt{dither\_bits} mayor que 0, quita bits bajos y los disimula con un ruido suave, el dither, que produce un generador al que llamamos sintetizador. Ese modo \textbf{sí pierde datos}, el diagnóstico no lo avisa y las pruebas de exactitud no lo usan.
+
 \subsection{Doble BIST}
 
 \begin{enumerate}
-\item \textbf{Canario espejo.} Cada uno de los 16 carriles lleva cuatro palabras: dos pares espejo, complementarios entre sí. El receptor comprueba las relaciones 0x8000 y 0xFFFF sin conocer ninguna semilla.
+\item \textbf{Canario espejo.} Cada uno de los 16 carriles lleva cuatro palabras: dos pares espejo, complementarios entre sí. El receptor comprueba las relaciones 0x8000 y 0xFFFF sin conocer ninguna semilla. Después invierte las 64 palabras, exige que las entradas de cada par sean complementarias y vuelve a aplicar $F$ para comparar. Las relaciones descubren palabras dañadas; esta segunda parte, averías en la cuenta.
 \item \textbf{Síndrome de ALU.} Al invertir cada palabra, la cremallera vuelve a evaluar $F$ y compara con la palabra recibida, como en el método «inverse and compare». En una máquina sana, los 15 bits bajos siempre coinciden.
 \end{enumerate}
 
@@ -273,7 +277,7 @@ El BIST cubre la inversión de $F$ y las palabras del canario. El lifting, el pr
 
 \encorto{\textbf{En pocas palabras.} Antes de medir escribimos qué resultados nos darían la razón y cuáles nos la quitarían, y cerramos ese texto con un sello digital. Si alguien le cambia una letra, el sello deja de coincidir.}
 
-Las predicciones P1 a P6 se sellaron con SHA-256 en \texttt{PREDICCIONES-SELLADAS.md}. El script \texttt{evaluar\_prerregistro.py} comprueba el sello, lee solo los CSV y emite CUMPLE o FALLA. Una predicción es CUMPLE solo si cumple todos sus criterios.
+Las predicciones P1 a P6 se sellaron con SHA-256 en \texttt{PREDICCIONES-SELLADAS.md}. El script \texttt{evaluar\_\allowbreak{}prerregistro.py} comprueba el sello, lee solo los CSV y emite CUMPLE o FALLA. Una predicción es CUMPLE solo si cumple todos sus criterios.
 
 Los Tests 1 a 4 y 6 se ejecutaron con AddressSanitizer y UndefinedBehaviorSanitizer. El Test 5 se midió aparte, sin sanitizadores, con 64 pasadas de calentamiento y la mediana de 201 repeticiones (51 en el códec completo). El equipo es una máquina virtual con 2 vCPU, procesador Intel(R) Xeon(R) Processor @ 2.30GHz y Ubuntu 24.04.5 LTS.
 
@@ -288,7 +292,7 @@ Todas las señales son deterministas y sintéticas: seno, barrido, impulso, sile
 \begin{table}[htbp]
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
-\caption{Evaluación literal. Detalle por criterio en \texttt{evidencia/\allowbreak{}datos/\allowbreak{}evaluacion\_prerregistro\_detalle.csv}.}
+\caption{Evaluación literal. Detalle por criterio en \texttt{evidencia/\allowbreak{}datos/\allowbreak{}evaluacion\_\allowbreak{}prerregistro\_\allowbreak{}detalle.csv}.}
 \begin{tabular}{@{}L{\dimexpr 0.168\linewidth-2\tabcolsep\relax}L{\dimexpr 0.518\linewidth-2\tabcolsep\relax}L{\dimexpr 0.152\linewidth-2\tabcolsep\relax}L{\dimexpr 0.152\linewidth-2\tabcolsep\relax}@{}}
 \toprule
 Predicción & Título & Veredicto & Criterios \\
@@ -340,7 +344,7 @@ Aplicar $F$ después de Rice no cambia el tamaño. El control negativo B, tal co
 \begin{table}[htbp]
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
-\caption{Tasa de la carga útil. La cabecera y el canario suman 2.5 bps en estéreo y 5 bps en mono. Datos: \texttt{evidencia/\allowbreak{}datos/\allowbreak{}test3\_avalancha\_negativo.csv}.}
+\caption{Tasa de la carga útil. La cabecera y el canario suman 2.5 bps en estéreo y 5 bps en mono. Datos: \texttt{evidencia/\allowbreak{}datos/\allowbreak{}test3\_\allowbreak{}avalancha\_\allowbreak{}negativo.csv}.}
 \begin{tabular}{@{}L{\dimexpr 0.242\linewidth-2\tabcolsep\relax}R{\dimexpr 0.198\linewidth-2\tabcolsep\relax}R{\dimexpr 0.132\linewidth-2\tabcolsep\relax}R{\dimexpr 0.176\linewidth-2\tabcolsep\relax}R{\dimexpr 0.242\linewidth-2\tabcolsep\relax}@{}}
 \toprule
 Señal (estéreo) & Orden correcto (bps) & Sin $F$ (bps) & Control B: $F$ sobre la onda (bps) & Diferencia (bps) \\
@@ -364,7 +368,7 @@ Para separar los dos efectos añadimos un diseño exploratorio de dos por dos, c
 \begin{table}[htbp]
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
-\caption{Diseño exploratorio, sin lifting y con $c = 36$. No estaba en el prerregistro. Datos: \texttt{evidencia/\allowbreak{}datos/\allowbreak{}exploratorio\_factorial\_F.csv}.}
+\caption{Diseño exploratorio, sin lifting y con $c = 36$. No estaba en el prerregistro. Datos: \texttt{evidencia/\allowbreak{}datos/\allowbreak{}exploratorio\_\allowbreak{}factorial\_\allowbreak{}F.csv}.}
 \begin{tabular}{@{}L{\dimexpr 0.252\linewidth-2\tabcolsep\relax}R{\dimexpr 0.185\linewidth-2\tabcolsep\relax}R{\dimexpr 0.185\linewidth-2\tabcolsep\relax}R{\dimexpr 0.185\linewidth-2\tabcolsep\relax}R{\dimexpr 0.185\linewidth-2\tabcolsep\relax}@{}}
 \toprule
 Señal (estéreo) & Sin predictor, sin $F$ (bps) & Sin predictor, con $F$ (bps) & Con predictor, sin $F$ (bps) & Con predictor, con $F$ (bps) \\
@@ -387,7 +391,7 @@ El costo fijo de cabecera y canario no es despreciable: en el seno estéreo llev
 \begin{table}[htbp]
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
-\caption{Medianas por palabra. Las razones usan ciclos de rdtscp. Los nanosegundos incluyen el costo del reloj del sistema, decenas de ns por lote, que infla sobre todo la directa con AVX2; por eso su razón no coincide con la de los ns. Datos: \texttt{evidencia/\allowbreak{}datos/\allowbreak{}test5\_benchmark\_rendimiento.csv}.}
+\caption{Medianas por palabra. Las razones usan ciclos de rdtscp. Los nanosegundos incluyen el costo del reloj del sistema, decenas de ns por lote, que infla sobre todo la directa con AVX2; por eso su razón no coincide con la de los ns. Datos: \texttt{evidencia/\allowbreak{}datos/\allowbreak{}test5\_\allowbreak{}benchmark\_\allowbreak{}rendimiento.csv}.}
 \begin{tabular}{@{}L{\dimexpr 0.183\linewidth-2\tabcolsep\relax}R{\dimexpr 0.147\linewidth-2\tabcolsep\relax}R{\dimexpr 0.092\linewidth-2\tabcolsep\relax}R{\dimexpr 0.092\linewidth-2\tabcolsep\relax}R{\dimexpr 0.238\linewidth-2\tabcolsep\relax}R{\dimexpr 0.238\linewidth-2\tabcolsep\relax}@{}}
 \toprule
 Operación sobre 4096 palabras & Escalar (ns) & SWAR (ns) & AVX2 (ns) & SWAR/escalar & AVX2/escalar \\
@@ -471,7 +475,7 @@ No hubo falsos positivos en 65792 evaluaciones sanas. Una falla en el bit $b$ de
 \begin{table}[htbp]
 \centering\footnotesize
 \setlength{\tabcolsep}{3pt}
-\caption{Respuesta a entrada cero, con un tope de 20000 pasos. El control C1 usa un conjunto de estados menor, fijado en el prerregistro. Datos: \texttt{evidencia/\allowbreak{}datos/\allowbreak{}test6\_estabilidad\_q15\_dither.csv}.}
+\caption{Respuesta a entrada cero, con un tope de 20000 pasos. El control C1 usa un conjunto de estados menor, fijado en el prerregistro. Datos: \texttt{evidencia/\allowbreak{}datos/\allowbreak{}test6\_\allowbreak{}estabilidad\_\allowbreak{}q15\_\allowbreak{}dither.csv}.}
 \begin{tabular}{@{}L{\dimexpr 0.230\linewidth-2\tabcolsep\relax}R{\dimexpr 0.230\linewidth-2\tabcolsep\relax}R{\dimexpr 0.161\linewidth-2\tabcolsep\relax}R{\dimexpr 0.184\linewidth-2\tabcolsep\relax}R{\dimexpr 0.184\linewidth-2\tabcolsep\relax}@{}}
 \toprule
 Predictor & Estados iniciales & Acaban en ciclo, hacia cero & Estados del control C1 & Acaban en ciclo, al más cercano \\
@@ -494,7 +498,7 @@ El modelo reducido del generador, con $k = 16$, recorre un ciclo único de 65536
 
 \subsection{Portabilidad}
 
-El núcleo compiló sin advertencias y la batería y el benchmark terminaron sin fallos con GCC y Clang en Linux, y con MinGW-w64 GCC para Windows ejecutado bajo Wine. No se probó en un Windows real ni con sanitizadores en esa plataforma. En un procesador emulado sin AVX2, la batería terminó sin fallos por las rutas escalar y SWAR (\texttt{evidencia/\allowbreak{}informes/\allowbreak{}PRUEBA-SIN-AVX2.txt}). Datos: \texttt{evidencia/\allowbreak{}datos/\allowbreak{}compatibilidad\_compiladores.csv}.
+El núcleo compiló sin advertencias y la batería y el benchmark terminaron sin fallos con GCC y Clang en Linux, y con MinGW-w64 GCC para Windows ejecutado bajo Wine. No se probó en un Windows real ni con sanitizadores en esa plataforma. En un procesador emulado sin AVX2, la batería terminó sin fallos por las rutas escalar y SWAR (\texttt{evidencia/\allowbreak{}informes/\allowbreak{}PRUEBA-SIN-AVX2.txt}). Datos: \texttt{evidencia/\allowbreak{}datos/\allowbreak{}compatibilidad\_\allowbreak{}compiladores.csv}.
 
 \section{Errores encontrados y corregidos durante el desarrollo}
 
@@ -511,6 +515,7 @@ Esta lista cubre las Fases 4 y 5. El repositorio no conserva un registro de los 
 \item \textbf{El borrador decía que no conocíamos una caracterización previa de $F$.} Era falso. La definición, la mitad suficiente, la simetría y la inversa están en el Volumen 01 del mismo autor, y la auditoría bibliográfica no había revisado sus propios depósitos. Tampoco decía que con $c = 0$ sale el código de Gray, ni que el síndrome sigue un método conocido. Se corrigió antes de publicar.
 \item \textbf{El borrador daba más peso del debido al Teorema 3 y al canario.} Una búsqueda amplia de antecedentes mostró que el primero es un hecho elemental de los filtros con truncamiento y que el segundo tiene parientes conocidos. Se rebajaron las afirmaciones y se citaron la lógica alternante, RESO y ED4I.
 \item \textbf{El script de reproducción se cerraba en procesadores sin AVX2.} Suponía que existían esas instrucciones solo porque el compilador sabía generarlas. Lo señaló una revisión automática del repositorio y lo confirmamos con un procesador emulado. Ahora el script pregunta al procesador antes de usarlas y, si faltan, lo dice en los veredictos. Dos pruebas de extremo a extremo hacían la misma suposición y también se corrigieron.
+\item \textbf{El resumen decía que solo el canario descubre las averías persistentes.} No siempre: si la misma unidad averiada calcula también $F$, un bit invertido se le escapa, como ya mostraban los datos. Lo encontró una revisión independiente hecha por otro modelo de IA, que además señaló que faltaba declarar el modo con pérdida, los predictores que no se amortiguan y que la pila medida es por función.
 \end{enumerate}
 
 Tres límites \textbf{no se corrigieron} porque exigen cambiar el diseño: la carga útil no tiene suma de verificación, una cabecera dañada impide localizar la falla y el síndrome es ciego a averías persistentes en $ax + c$.
@@ -532,7 +537,7 @@ Tres límites \textbf{no se corrigieron} porque exigen cambiar el diseño: la ca
 \item \textbf{No vigila todo el códec.} Solo la inversión de $F$ y el canario.
 \item \textbf{No sustituye un código corrector de errores (ECC).} No corrige nada y no detecta la corrupción de la carga útil en un canal ruidoso.
 \item \textbf{No ahorra energía física.} La reversibilidad lógica no reduce el límite de Landauer en CMOS actual, que disipa muy por encima de él.
-\item \textbf{No comprime mejor que FLAC ni que otro códec.} No hicimos esa comparación.
+\item \textbf{No decimos que comprima mejor que FLAC ni que otro códec.} No hicimos esa comparación.
 \item \textbf{No hay validación en silicio.} Las fallas son modelos por software y las señales, sintéticas.
 \item \textbf{No hay aval externo.} La revisión por pares humanos independientes está pendiente.
 \end{itemize}
@@ -545,7 +550,7 @@ Tres límites \textbf{no se corrigieron} porque exigen cambiar el diseño: la ca
 \item Un corpus observacional masivo: audio real, sismogramas y detectores.
 \item Una suma de verificación de la carga útil, como la que ya lleva HZ2; una cabecera que no bloquee el diagnóstico y un síndrome calculado por una vía aritmética distinta, como hacen RESO y ED4I.
 \item Una prueba formal que conecte el código C con los modelos de Lean, y la formalización de Rice.
-\item Estabilidad probada para P6 y P7.
+\item Estabilidad probada para los predictores P6 y P7.
 \item Comparación con FLAC, CCSDS 121.0 y Steim, y con los códecs FLOW, HZ2 y HZA2 del autor, sobre los mismos datos.
 \item Revisión de las fuentes que no se abrieron: los libros de Knuth y de Warren sobre trucos con bits y las patentes, antes de reclamar prioridad sobre el Teorema 1.
 \end{enumerate}
@@ -584,12 +589,14 @@ Lean & Programa que revisa demostraciones matemáticas paso por paso. \\
 
 \section{Transparencia sobre el uso de IA}
 
-Se usaron modelos de inteligencia artificial bajo la dirección y responsabilidad del autor. Las Fases 1 a 3 (prerregistro, núcleo C y pruebas en Lean) figuran en git con el nombre «Antigravity». Las Fases 4 y 5 (batería, figuras, auditorías y este texto) las hizo Claude Opus 5.6, de Anthropic. Ningún modelo es autor. El autor debe revisar el texto completo antes de depositarlo.
+Se usaron modelos de inteligencia artificial bajo la dirección y responsabilidad del autor. Las Fases 1 a 3 (prerregistro, núcleo C y pruebas en Lean) figuran en git con el nombre «Antigravity». Las Fases 4 y 5 (batería, figuras, auditorías y este texto) las hizo Claude Opus 5.6, de Anthropic. Ningún modelo es autor.
 
 \section{Disponibilidad}
 
 El depósito de Zenodo reúne este manuscrito, un paper de cuatro páginas con lo esencial y el paquete completo, que se reproduce en tres comandos (\texttt{REPRODUCIR.md}). Este manuscrito se genera desde \texttt{paper/\allowbreak{}manuscrito.fuente.md}, donde cada cifra medida es un enlace a una celda de un CSV. \texttt{auditar\_cifras.py} recalcula todos los enlaces, exige que el texto publicado coincida carácter por carácter y rechaza los números escritos a mano que no estén declarados con su motivo. Comprueba coherencia, no autenticidad: no detectaría datos crudos falsificados ni errores escritos con palabras.
 
 \bibliographystyle{unsrt}
+{\small
 \bibliography{bibliografia}
+}
 \end{document}

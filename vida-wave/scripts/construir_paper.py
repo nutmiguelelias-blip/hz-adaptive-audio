@@ -134,8 +134,11 @@ def referencias(citadas: list[str], bib: dict[str, dict[str, str]]) -> str:
         b = bib[k]
         aut = re.sub(r"[{}]", "", b["author"]).replace(" and ", "; ").replace("(usuario de GitHub)", "(GitHub user)")
         donde = b.get("journal") or b.get("booktitle") or b.get("howpublished") or b.get("institution") or ""
-        vol = "".join([f" {b['volume']}" if "volume" in b else "", f"({b['number']})" if "number" in b else "",
+        vol = "".join([f" {b['volume']}" if "volume" in b else "",
+                       f"({b['number']})" if "number" in b and "volume" in b else "",
                        f":{b['pages'].replace('--', '–')}" if "pages" in b else ""])
+        if "number" in b and "volume" not in b:  # informe numerado, como «RFC 9639»
+            donde = f"{b.get('type', 'No.')} {b['number']}, {donde}"
         tit = re.sub(r"\\([&_])", r"\1", b["title"])  # en el .bib van escapados para LaTeX
         cab = html.escape(f"{aut} ({b['year'].replace('s. f.', 'n.d.')}). {tit}. ")
         cab += f"<i>{html.escape(donde)}</i>{html.escape(vol)}. " if donde else ""
