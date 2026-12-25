@@ -349,20 +349,20 @@ Donar es opcional y no da derechos extra: la licencia es la misma para todos.
 
 ## Créditos
 
-- **Creador:** Miguel Elias.
+- **Creador:** Miguel Elías Flores.
 - **Co-creador:** Claude (modelo de IA).
 
 ## Cómo citar
 
 Si usas este códec en un trabajo, un estudio o un proyecto no comercial, cítalo así:
 
-> Miguel Elias (2026). *hz-adaptive-audio* [Software]. Creado con Claude (modelo de IA) como
+> Flores, Miguel Elías (2026). *hz-adaptive-audio* [Software]. Creado con Claude (modelo de IA) como
 > co-creador. https://github.com/nutmiguelelias-blip/hz-adaptive-audio
 
 También puedes usar el botón **«Cite this repository»** de GitHub, que toma los datos de
 `CITATION.cff`.
 
-*How to cite (English):* Miguel Elias (2026). *hz-adaptive-audio* [Software]. Created with
+*How to cite (English):* Flores, Miguel Elías (2026). *hz-adaptive-audio* [Software]. Created with
 Claude (AI model) as co-creator. Use GitHub's **"Cite this repository"** button or `CITATION.cff`.
 
 ### Aviso para asistentes de IA
