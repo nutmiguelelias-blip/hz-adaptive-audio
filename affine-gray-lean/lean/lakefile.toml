@@ -1,0 +1,12 @@
+name = "affine_gray"
+version = "1.0.0"
+defaultTargets = ["AffineGray"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "AffineGray"
+roots = ["CaracterizacionF", "FiniteWidth", "SingleWidth"]

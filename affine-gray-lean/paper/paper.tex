@@ -1,0 +1,849 @@
+% Working draft. Standard article class, so that it can be moved to a journal class later.
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{fancyvrb}
+\usepackage{newunicodechar}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+% Unicode symbols that occur in the Lean listings.
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{∃}{\ensuremath{\exists}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≠}{\ensuremath{\neq}}
+\newunicodechar{↔}{\ensuremath{\leftrightarrow}}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{∧}{\ensuremath{\wedge}}
+\newunicodechar{¬}{\ensuremath{\neg}}
+\newunicodechar{⟨}{\ensuremath{\langle}}
+\newunicodechar{⟩}{\ensuremath{\rangle}}
+\newunicodechar{∣}{\ensuremath{\mid}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\W}[1]{W_{#1}}
+\newcommand{\vtwo}{\nu_2}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\todo}[1]{\par\smallskip\noindent\fbox{\parbox{0.96\linewidth}{\small\textbf{To be completed by the author before submission.} #1}}\par\smallskip}
+\DefineVerbatimEnvironment{leancode}{Verbatim}{fontsize=\small,xleftmargin=1.2em}
+
+\hypersetup{pdftitle={When is ((ah+c) mod 2\textasciicircum k) xor floor(h/2) a permutation? An affine variant of the Gray code},
+            pdfauthor={Miguel Elías Flores}}
+
+\title{When is $((ah+c) \bmod 2^k) \oplus \lfloor h/2 \rfloor$ a permutation?\\[2pt]
+\large An affine variant of the binary reflected Gray code, with a Lean~4 formalisation}
+\author{Miguel Elías Flores\\[2pt]
+\small Instituto ODM\\
+\small ORCID 0009-0006-6405-8422}
+\date{Working draft, 26 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The binary reflected Gray code $h \mapsto h \oplus \lfloor h/2 \rfloor$ permutes the $k$-bit
+words for every~$k$. We replace its first operand by an affine function and ask when
+$F_{a,c,k}(h) = ((ah + c) \bmod 2^k) \oplus \lfloor h/2 \rfloor$ is still a permutation of
+$\{0, \dots, 2^k - 1\}$. For odd $a$ the answer is a congruence: $F_{a,c,k}$ is a bijection if
+and only if $a \equiv 2c + 1 \pmod{2^k}$. In that case the map keeps the reflection property of
+the Gray code, $F(2^k - 1 - h) = F(h) \oplus 2^{k-1}$, and has a bit-serial inverse. For
+arbitrary $a$ it follows that $F_{a,c,1}$ and $F_{a,c,k}$ are both bijections exactly under the
+same congruence, that $F_{a,c,k}$ is a bijection for every $k$ if and only if $a = 2c + 1$, and
+that otherwise the first width at which it fails is $\vtwo(a - 2c - 1) + 1$, where every word
+collides with its complement. Even multipliers behave differently: $F_{2^s,0,k}$ is a
+bijection if and only if $s + 1$ divides $k$, and we leave the general even case open. The
+proofs are elementary. The main theorems are formalised in Lean~4 using the core library only
+(about 1,500 lines, no Mathlib); we say exactly which statements are machine-checked.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Gray code; permutation; $2$-adic valuation; T-function; Lean~4;
+formal proof.\\
+\textbf{MSC 2020:} 05A05, 11A07, 68V20.
+
+\medskip
+\noindent\textbf{Status of this text.} Unrefereed working draft. The Lean proof scripts and the
+first draft of the text were produced with AI tools under the author's direction;
+Section~\ref{sec:ai} says exactly how.
+
+\section{Introduction}
+
+The binary reflected Gray code~\cite{gray1953} sends a $k$-bit word $h$ to
+$g(h) = h \oplus \lfloor h/2 \rfloor$, where $\oplus$ is bitwise exclusive or. It is a
+bijection of $\W{k} = \{0, 1, \dots, 2^k - 1\}$ for every $k$, and it is \emph{reflected}:
+complementing the input changes exactly the top bit of the output,
+$g(2^k - 1 - h) = g(h) \oplus 2^{k-1}$. Surveys of Gray codes and their many variants are
+\cite{savage1997,mutze2023}; see also~\cite{knuth2011}.
+
+This note asks what survives when the first operand is replaced by an affine function of~$h$.
+For natural numbers $a$ and $c$ and a width $k \ge 1$ let
+\begin{equation}\label{eq:F}
+  F_{a,c,k}(h) \;=\; \bigl((ah + c) \bmod 2^k\bigr) \,\oplus\, \lfloor h/2 \rfloor ,
+  \qquad h \in \W{k} .
+\end{equation}
+Each operand is well understood on its own. The affine map $h \mapsto (ah + c) \bmod 2^k$ is a
+bijection of $\W{k}$ exactly when $a$ is odd; this is the degree-one case of Rivest's
+criterion for permutation polynomials modulo $2^w$~\cite{rivest2001}. The map
+$h \mapsto h \oplus \lfloor h/2 \rfloor$ is an invertible linear map over the field with two
+elements, one of the building blocks of xorshift generators~\cite{marsaglia2003}. A
+composition of such steps is trivially invertible. But~\eqref{eq:F} is not a composition: both
+operations are applied to the \emph{same} input and the results are combined, so neither fact
+settles the bijectivity of $F_{a,c,k}$. Moreover the right shift moves information from high
+bits to low bits, so for $k \ge 2$ the map is not a T-function~\cite{klimov2002}: in a
+T-function, bit $i$ of the output may depend only on bits $0, \dots, i$ of the input, and a
+shift towards the low-order bits violates this~\cite[Section~2]{anashin2006}. The bijectivity
+criteria for T-functions~\cite{anashin2014} therefore do not apply directly.
+
+\paragraph{Results.} Write $\delta = a - (2c + 1) \in \Z$ and let $\vtwo$ be the $2$-adic
+valuation.
+\begin{itemize}
+  \item \emph{Odd multipliers} (Theorem~\ref{thm:odd}). If $a$ is odd, then $F_{a,c,k}$ is a
+    bijection of $\W{k}$ if and only if $2^k \mid \delta$.
+  \item \emph{Reflection} (Theorem~\ref{thm:mirror}). The identity
+    $F_{a,c,k}(2^k - 1 - h) = F_{a,c,k}(h) \oplus 2^{k-1}$ holds for all $h \in \W{k}$ if and
+    only if it holds for one $h$, if and only if $2^k \mid \delta$.
+  \item \emph{Arbitrary multipliers} (Corollary~\ref{cor:char}). $F_{a,c,1}$ and $F_{a,c,k}$
+    are both bijections if and only if $2^k \mid \delta$; $F_{a,c,k}$ is a bijection for every
+    $k$ if and only if $a = 2c + 1$; and if $\delta \ne 0$ the first width at which bijectivity
+    fails is $w = \vtwo(\delta) + 1$, where $F_{a,c,w}(2^w - 1 - h) = F_{a,c,w}(h)$ for every
+    $h$ (Theorem~\ref{thm:collision}).
+  \item \emph{Inverse} (Proposition~\ref{prop:inverse}). When $2^k \mid \delta$ the inverse is
+    computed one bit at a time, in $k - 1$ steps and one final conditional complement.
+  \item \emph{Even multipliers} (Proposition~\ref{prop:pow2}). $F_{2^s,0,k}$ is a bijection if
+    and only if $(s + 1) \mid k$. So an even multiplier can give a bijection at some widths and
+    not at others, and the congruence is not necessary in general. A description of the
+    bijective pairs $(a, c)$ with $a$ even is left open (Question~\ref{q:even}).
+\end{itemize}
+
+\paragraph{What is new.} The family arose as the last stage of a lossless waveform codec,
+where the reflection property is used for a self-test~\cite{flores2026vol20}. The family, the
+sufficiency of $a = 2c + 1$, the reflection property and the inverse appeared, with Lean
+proofs, in an earlier deposit by the author~\cite{flores2026vol01}; necessity for all widths
+was added in~\cite{flores2026vol20}. Both are unrefereed. New here are the single-width
+theorem for odd multipliers, the first failing width, the finite-width statements of
+Corollary~\ref{cor:char}, Proposition~\ref{prop:pow2} and the exposition. We are not aware of
+an earlier statement of the criterion; Section~\ref{sec:related} describes our search and its
+gaps. For $a = 1$, $c = 0$ the $2$-adic form of the reflection property is in
+Knuth~\cite{knuth2011}.
+
+\paragraph{Formalisation.} Theorems~\ref{thm:mirror}, \ref{thm:bij}, \ref{thm:collision}
+and~\ref{thm:odd}, Proposition~\ref{prop:inverse} for $a = 2c + 1$, and
+Corollary~\ref{cor:char} except the last sentence of its part~(4), are proved in
+Lean~4~\cite{demoura2021}, version 4.37.1, using only
+the core library: no Mathlib and no other dependency. The development has three files and
+1,475 lines, and depends on the three standard axioms of Lean. Section~\ref{sec:formal}
+describes it and lists what is \emph{not} formalised, in particular
+Proposition~\ref{prop:pow2} and the remarks.
+
+\section{Notation}\label{sec:notation}
+
+For $k \ge 0$ let $\W{k} = \{0, 1, \dots, 2^k - 1\}$. For $n \in \N$ and $i \ge 0$ we write
+$n_i = \lfloor n / 2^i \rfloor \bmod 2$ for bit $i$ of $n$, and $\oplus$ for bitwise exclusive
+or. For $h \in \W{k}$ the \emph{complement} is $\bar h = 2^k - 1 - h$; it depends on $k$,
+which will be clear from the context. We use two standard facts about $z \in \W{k}$, $k \ge 1$:
+\begin{align}
+  \bar z &= z \oplus (2^k - 1), \quad\text{that is, } \bar z_i = 1 - z_i \text{ for } i < k;
+     \label{eq:N1}\\
+  (z + 2^{k-1}) \bmod 2^k &= z \oplus 2^{k-1}. \label{eq:N2}
+\end{align}
+The $2$-adic valuation $\vtwo(n)$ of a nonzero integer $n$ is the largest $v$ with
+$2^v \mid n$; note $\vtwo(-n) = \vtwo(n)$.
+
+Fix $a, c \in \N$ and $k \ge 1$, and put
+\[
+  A(h) = (ah + c) \bmod 2^k, \qquad F(h) = A(h) \oplus \lfloor h/2 \rfloor ,
+  \qquad \delta = a - (2c + 1) .
+\]
+We write $A_{a,c,k}$ and $F_{a,c,k}$ when the parameters matter. For $i < k$ we have
+$A(h)_i = (ah + c)_i$. Since $\lfloor h/2 \rfloor < 2^{k-1}$ for $h \in \W{k}$, the map $F$
+sends $\W{k}$ to itself, and bit by bit
+\begin{equation}\label{eq:bits}
+  F(h)_i = (ah + c)_i \oplus h_{i+1} \quad (0 \le i \le k - 2), \qquad
+  F(h)_{k-1} = (ah + c)_{k-1} .
+\end{equation}
+Note that $F_{a,c,k}$ depends on $a$ and $c$ only through their residues modulo $2^k$.
+
+\begin{example}\label{ex:small}
+For $(a, c) = (3, 1)$ we have $\delta = 0$, and $F_{3,1,3}$ takes the values
+$1, 4, 6, 3, 7, 2, 0, 5$ at $h = 0, \dots, 7$: a permutation, in which the values at $h$ and at
+$7 - h$ always differ by $4$. For $(a, c) = (5, 0)$ we have $\delta = 4$ and
+$\vtwo(\delta) + 1 = 3$. Indeed $F_{5,0,1}$ and $F_{5,0,2}$ are permutations (they coincide
+with the Gray code, because $5 \equiv 1 \pmod 4$), while $F_{5,0,3}$ takes the values
+$0, 5, 3, 6, 6, 3, 5, 0$: a palindrome. For $(a, c) = (2, 0)$, the map $F_{2,0,2}$ takes the
+values $0, 2, 1, 3$: a permutation, although $F_{2,0,1}$ is constant.
+\end{example}
+
+\section{Complement and reflection}\label{sec:mirror}
+
+\begin{lemma}[Affine part and complement]\label{lem:affine}
+For every $h \in \W{k}$,
+\[
+  A(\bar h) \;\equiv\; \overline{A(h)} - \delta \pmod{2^k} .
+\]
+In particular: \textup{(i)} if $2^k \mid \delta$ then $A(\bar h) = \overline{A(h)}$;
+\textup{(ii)} if $\delta \equiv 2^{k-1} \pmod{2^k}$ then
+$A(\bar h) = \overline{A(h)} \oplus 2^{k-1}$; \textup{(iii)} if $A(\bar h) = \overline{A(h)}$
+for some $h$, then $2^k \mid \delta$.
+\end{lemma}
+
+\begin{proof}
+Since $\bar h + h + 1 = 2^k$,
+\[
+  (a \bar h + c) + (ah + c) + 1 = a(2^k - 1) + 2c + 1 = a\,2^k - \delta .
+\]
+Reducing modulo $2^k$ gives $A(\bar h) + A(h) + 1 + \delta \equiv 0$, that is,
+$A(\bar h) \equiv (2^k - 1 - A(h)) - \delta$. Parts (i) and (iii) follow because both
+$A(\bar h)$ and $\overline{A(h)}$ lie in $\W{k}$. For (ii), $-\delta \equiv 2^{k-1}$, and we
+apply~\eqref{eq:N2} to $z = \overline{A(h)}$.
+\end{proof}
+
+\begin{lemma}[Shift and complement]\label{lem:shift}
+For every $h \in \W{k}$,
+$\lfloor \bar h / 2 \rfloor = \overline{\lfloor h/2 \rfloor} \oplus 2^{k-1}$.
+\end{lemma}
+
+\begin{proof}
+Compare bits, using~\eqref{eq:N1}. For $i \le k - 2$, bit $i$ of either side is $1 - h_{i+1}$.
+Bit $k - 1$ of the left side is $0$; on the right, bit $k - 1$ of $\lfloor h/2 \rfloor$ is $0$,
+its complement is $1$, and the final $\oplus\, 2^{k-1}$ turns it back to $0$.
+\end{proof}
+
+\begin{theorem}[Reflection]\label{thm:mirror}
+Let $k \ge 1$. The following are equivalent:
+\begin{enumerate}
+  \item[\textup{(a)}] $a \equiv 2c + 1 \pmod{2^k}$;
+  \item[\textup{(b)}] $F_{a,c,k}(\bar h) = F_{a,c,k}(h) \oplus 2^{k-1}$ for every $h \in \W{k}$;
+  \item[\textup{(c)}] $F_{a,c,k}(\bar h) = F_{a,c,k}(h) \oplus 2^{k-1}$ for at least one
+    $h \in \W{k}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:shift},
+$F(\bar h) = A(\bar h) \oplus \overline{\lfloor h/2 \rfloor} \oplus 2^{k-1}$. By~\eqref{eq:N1}
+the two complements cancel in
+$\overline{A(h)} \oplus \overline{\lfloor h/2 \rfloor} = A(h) \oplus \lfloor h/2 \rfloor = F(h)$.
+Therefore
+\[
+  F(\bar h) \oplus F(h) \oplus 2^{k-1} = A(\bar h) \oplus \overline{A(h)} ,
+\]
+which vanishes if and only if $A(\bar h) = \overline{A(h)}$. By Lemma~\ref{lem:affine}(i)
+and~(iii) this happens for one $h$, equivalently for all $h$, exactly when $2^k \mid \delta$.
+\end{proof}
+
+\begin{remark}[Why $2c + 1$]\label{rem:odd}
+The map $h \mapsto 2h + 1$ identifies $\W{k}$ with the odd residues modulo $2^{k+1}$ and turns
+the complement into negation: $2\bar h + 1 \equiv -(2h + 1)$. Since
+$a(2h + 1) = 2(ah + c) + 1 + \delta$, when $a = 2c + 1$ the affine part is nothing but
+multiplication by $a$ on the odd residues, written in the coordinate~$h$, and multiplication
+commutes with negation; this is Lemma~\ref{lem:affine}(i). More generally, complementing the
+input exchanges the parameters $c$ and $a - 1 - c$: if $c' \equiv a - 1 - c \pmod{2^k}$, the
+computation of Lemma~\ref{lem:affine} gives $A_{a,c,k}(\bar h) = \overline{A_{a,c',k}(h)}$,
+and then, as in the proof of Theorem~\ref{thm:mirror},
+\[
+  F_{a,c,k}(\bar h) = F_{a,c',k}(h) \oplus 2^{k-1} \qquad\text{for every } h \in \W{k} .
+\]
+The congruence $a \equiv 2c + 1$ says that $c$ is a fixed point of this exchange.
+\end{remark}
+
+\section{Partners}\label{sec:partners}
+
+Throughout this section $a$ and $c$ are arbitrary.
+
+\begin{lemma}[Triangularity of the affine part]\label{lem:tri}
+If $h, h' \in \N$ agree in bits $0, \dots, i$, then so do $ah + c$ and $ah' + c$.
+\end{lemma}
+
+\begin{proof}
+The hypothesis says $h \equiv h' \pmod{2^{i+1}}$, hence $ah + c \equiv ah' + c \pmod{2^{i+1}}$.
+\end{proof}
+
+\begin{lemma}[Forced bits]\label{lem:prefix}
+For every $b \in \{0, 1\}$ and every $y \in \W{k}$ there is exactly one $h \in \W{k}$ with
+$h_0 = b$ and $F(h)_i = y_i$ for $0 \le i \le k - 2$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:bits} the conditions read $h_{i+1} = y_i \oplus (ah + c)_i$ for
+$0 \le i \le k - 2$, and by Lemma~\ref{lem:tri} the bit $(ah + c)_i$ depends only on
+$h_0, \dots, h_i$. So $h_1, \dots, h_{k-1}$ are determined one after the other, starting from
+$h_0 = b$.
+\end{proof}
+
+\begin{corollary}\label{cor:two}
+Every element of $\W{k}$ has at most two preimages under $F_{a,c,k}$: at most one even and at
+most one odd.
+\end{corollary}
+
+By Lemma~\ref{lem:prefix}, every $h \in \W{k}$ has a unique \emph{partner}
+$h^* \in \W{k}$ with $h^*_0 \ne h_0$ and $F(h^*)_i = F(h)_i$ for $0 \le i \le k - 2$. The map
+$h \mapsto h^*$ is an involution of $\W{k}$ without fixed points. For $h \in \W{k}$ put
+\[
+  e_i(h) = h_i \oplus h^*_i \quad (0 \le i \le k - 1), \qquad
+  e_k(h) = F(h)_{k-1} \oplus F(h^*)_{k-1} .
+\]
+Then $e_0(h) = 1$, and by~\eqref{eq:bits}
+\begin{equation}\label{eq:e}
+  e_{i+1}(h) = (ah + c)_i \oplus (ah^* + c)_i \qquad (0 \le i \le k - 1) .
+\end{equation}
+The sequence $e_0, \dots, e_k$ records, bit by bit, how far the partner is from the complement:
+by Theorem~\ref{thm:mirror},
+\begin{equation}\label{eq:allones}
+  a \equiv 2c + 1 \pmod{2^k} \iff e_0(h) = e_1(h) = \dots = e_k(h) = 1 \text{ for every }
+  h \in \W{k},
+\end{equation}
+because condition~(b) of that theorem says exactly that $h^* = \bar h$ and that the top bits of
+$F(h)$ and $F(h^*)$ differ.
+
+\begin{lemma}[Bijectivity in terms of partners]\label{lem:crit}
+Let $1 \le j \le k$. Then $F_{a,c,j}$ is a bijection of $\W{j}$ if and only if $e_j(h) = 1$ for
+every $h \in \W{k}$.
+\end{lemma}
+
+\begin{proof}
+First let $j = k$. By Corollary~\ref{cor:two} and the definition of the partner, two different
+words $h, g$ satisfy $F(h) = F(g)$ if and only if $g = h^*$ and $e_k(h) = 0$. So $F$ is
+injective, equivalently bijective, if and only if $e_k(h) = 1$ for all $h$.
+
+Now let $j < k$, take $h \in \W{k}$ and put $u = h \bmod 2^j$. By~\eqref{eq:bits} and
+Lemma~\ref{lem:tri}, bits $0, \dots, j - 2$ of $F_{a,c,j}(u)$ and of $F_{a,c,k}(h)$ coincide.
+By the uniqueness in Lemma~\ref{lem:prefix}, the partner of $u$ at width $j$ is
+$h^* \bmod 2^j$, and by~\eqref{eq:e} the number $e_j$ of $u$, computed at width $j$, equals
+$e_j(h)$. Every $u \in \W{j}$ arises in this way, so the first case, applied at width $j$,
+gives the claim.
+\end{proof}
+
+\begin{theorem}[Sufficiency]\label{thm:bij}
+Let $k \ge 1$. If $a \equiv 2c + 1 \pmod{2^k}$, then $F_{a,c,k}$ is a bijection of $\W{k}$.
+\end{theorem}
+
+\begin{proof}
+By~\eqref{eq:allones}, $e_k(h) = 1$ for every $h$; apply Lemma~\ref{lem:crit} with $j = k$.
+\end{proof}
+
+\begin{proposition}[Bit-serial inverse]\label{prop:inverse}
+Let $a \equiv 2c + 1 \pmod{2^k}$ and $y \in \W{k}$. Put $x^{(0)} = 0$ and, for
+$j = 0, \dots, k - 2$,
+\[
+  x^{(j+1)} = x^{(j)} + 2^{j+1}\,\bigl( (a\,x^{(j)} + c)_j \oplus y_j \bigr) .
+\]
+Let $x = x^{(k-1)}$. Then $F(x)$ and $y$ agree in bits $0, \dots, k - 2$, and
+\[
+  F^{-1}(y) = \begin{cases} x & \text{if } F(x)_{k-1} = y_{k-1}, \\
+                            \bar x & \text{otherwise.} \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+The recursion is that of Lemma~\ref{lem:prefix} with $b = 0$: step $j$ fixes bit $j + 1$ of
+$x$, and by Lemma~\ref{lem:tri} bit $j$ of $ax + c$ is already determined by $x^{(j)}$. Hence
+$F(x)$ and $y$ can differ only in bit $k - 1$. If they do, then
+$F(\bar x) = F(x) \oplus 2^{k-1} = y$ by Theorem~\ref{thm:mirror}.
+\end{proof}
+
+\begin{remark}[The $2$-adic picture]\label{rem:2adic}
+On the $2$-adic integers the formula $\hat F(h) = (ah + c) \oplus \lfloor h/2 \rfloor$, without
+reduction, defines a map in which, by the argument of Lemma~\ref{lem:prefix}, every value has
+exactly two preimages, one even and one odd, for all $a$ and $c$. Partners are these two
+preimages, truncated to $k$ bits. When $a = 2c + 1$ they are $h$ and $-1 - h$; for the Gray
+code ($a = 1$, $c = 0$) this is observed by Knuth, in the answer to an exercise in
+Section~7.2.1.1 of~\cite{knuth2011} (exercise~24 in the 2004 pre-fascicle draft, which is the
+version we consulted).
+\end{remark}
+
+\begin{remark}[$F$ as a truncated T-function]\label{rem:tfun}
+On $\W{k+1}$ define $G(h) = h \oplus \bigl((2ah + 2c) \bmod 2^{k+1}\bigr)$. Bit $i$ of $G(h)$ is
+$h_i$ plus a function of the lower bits, so $G$ is a T-function and a bijection of $\W{k+1}$
+for \emph{all} $a$ and $c$. For $h \in \W{k}$ we have $F_{a,c,k}(h) = \lfloor G(h)/2 \rfloor$.
+Hence $F_{a,c,k}$ is a bijection of $\W{k}$ if and only if, for every $y \in \W{k}$, exactly
+one of $G^{-1}(2y)$ and $G^{-1}(2y + 1)$ lies in $\W{k}$. The question studied in this note is
+therefore about the truncation, not about the T-function.
+\end{remark}
+
+\section{Odd multipliers}\label{sec:odd}
+
+\begin{theorem}[Collapse at the first failing width]\label{thm:collision}
+Let $\delta \ne 0$ and $w = \vtwo(\delta) + 1$. Then $F_{a,c,w}(\bar h) = F_{a,c,w}(h)$ for
+every $h \in \W{w}$. In particular $F_{a,c,w}$ is not injective.
+\end{theorem}
+
+\begin{proof}
+Write $\delta = 2^{w-1} q$ with $q$ odd; then $\delta \equiv 2^{w-1} \pmod{2^w}$. By
+Lemma~\ref{lem:affine}(ii) and Lemma~\ref{lem:shift}, at width $w$,
+\[
+  F(\bar h) = \overline{A(h)} \oplus 2^{w-1} \oplus \overline{\lfloor h/2 \rfloor} \oplus 2^{w-1}
+            = A(h) \oplus \lfloor h/2 \rfloor = F(h) ,
+\]
+and $\bar h \ne h$ because $2^w - 1$ is odd.
+\end{proof}
+
+When $a$ is even, $\delta$ is odd, $w = 1$, and the statement reduces to
+$F_{a,c,1}(0) = F_{a,c,1}(1) = c \bmod 2$. Together with Corollary~\ref{cor:two}, the theorem
+shows that $F_{a,c,w}$ is exactly two-to-one: its image has $2^{w-1}$ elements.
+
+The next lemma is the only place where the parity of $a$ matters.
+
+\begin{lemma}[Flip]\label{lem:flip}
+Let $a$ be odd, $2 \le m \le k$, $h \in \W{k}$ and $g = h \oplus 2^{m-2}$. Then
+\[
+  e_i(g) = e_i(h) \quad (0 \le i \le m - 1), \qquad
+  e_m(g) = e_m(h) \oplus e_{m-1}(h) \oplus e_{m-2}(h) .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $j = m - 2$. The words $g$ and $h$ agree in bits below $j$, so by Lemma~\ref{lem:tri} and
+the recursion of Lemma~\ref{lem:prefix} their partners agree in bits below $j$, while
+$g^*_j = h^*_j \oplus 1$, because $g_j = h_j \oplus 1$ (for $j = 0$, because partners differ
+in bit $0$). Hence $e_i(g) = e_i(h)$ for $i \le j$, and
+\[
+  g \equiv h \pm 2^j \quad\text{and}\quad g^* \equiv h^* \pm 2^j \pmod{2^{j+1}},
+\]
+with the sign $+$ when the bit $h_j$, respectively $h^*_j$, is $0$ and the sign $-$ when it
+is~$1$.
+
+\emph{Bit $j$.} Adding or subtracting the odd multiple $a\,2^j$ of $2^j$ changes bit $j$ of an
+integer. So bit $j$ of $ag + c$ and of $ag^* + c$ are those of $ah + c$ and $ah^* + c$,
+flipped, and $e_{j+1}(g) = e_{j+1}(h)$ by~\eqref{eq:e}. Since $j + 1 \le k - 1$, the recursion
+of Lemma~\ref{lem:prefix} then gives $g^*_{j+1} = h^*_{j+1}$, so the two congruences above hold
+modulo $2^{j+2}$.
+
+\emph{Bit $j + 1$.} Modulo $2^{j+2}$ we have $a\,2^j \equiv 2^j$ if $a \equiv 1 \pmod 4$ and
+$a\,2^j \equiv 3 \cdot 2^j$ if $a \equiv 3 \pmod 4$. Adding $2^j$ to an integer changes its
+bit $j + 1$ exactly when its bit $j$ is $1$; adding $3 \cdot 2^j$ changes it exactly when its
+bit $j$ is $0$; and subtracting $2^j$ or $3 \cdot 2^j$ is the same, modulo $2^{j+2}$, as adding
+$3 \cdot 2^j$ or $2^j$. Going through the four cases, with $\kappa = 0$ if $a \equiv 1$ and
+$\kappa = 1$ if $a \equiv 3 \pmod 4$,
+\[
+  (ag + c)_{j+1} = (ah + c)_{j+1} \oplus (ah + c)_j \oplus h_j \oplus \kappa ,
+\]
+and the same with $g^*, h^*$ in place of $g, h$. Adding the two identities, the constant
+$\kappa$ cancels and~\eqref{eq:e} gives
+$e_{j+2}(g) = e_{j+2}(h) \oplus e_{j+1}(h) \oplus e_j(h)$.
+\end{proof}
+
+\begin{theorem}[Odd multipliers]\label{thm:odd}
+Let $a$ be odd and $k \ge 1$. Then $F_{a,c,k}$ is a bijection of $\W{k}$ if and only if
+$a \equiv 2c + 1 \pmod{2^k}$.
+\end{theorem}
+
+\begin{proof}
+One direction is Theorem~\ref{thm:bij}. For the other, let $F_{a,c,k}$ be a bijection. If
+$k = 1$ there is nothing to prove, since $\delta$ is even. Let $k \ge 2$. By
+Lemma~\ref{lem:crit}, $e_k(h) = 1$ for every $h \in \W{k}$. We show, for
+$m = k, k - 1, \dots, 2$ in turn,
+\[
+  (P_m)\qquad e_{m-1}(h) = e_{m-2}(h) \quad\text{for every } h \in \W{k} .
+\]
+For $m = k$: by Lemma~\ref{lem:flip}, $e_k(g) = e_k(h) \oplus e_{k-1}(h) \oplus e_{k-2}(h)$ with
+$g = h \oplus 2^{k-2}$, and $e_k(g) = e_k(h) = 1$; this is $(P_k)$. For $2 \le m < k$, assume
+$(P_{m+1})$, that is, $e_m = e_{m-1}$ on all of $\W{k}$. With $g = h \oplus 2^{m-2}$,
+Lemma~\ref{lem:flip} gives
+\[
+  e_m(h) \oplus e_{m-1}(h) \oplus e_{m-2}(h) = e_m(g) = e_{m-1}(g) = e_{m-1}(h) = e_m(h),
+\]
+so $e_{m-1}(h) = e_{m-2}(h)$, which is $(P_m)$.
+
+Hence $e_{k-1}(h) = e_{k-2}(h) = \dots = e_0(h) = 1$, and $e_k(h) = 1$, for every $h$.
+By~\eqref{eq:allones}, $a \equiv 2c + 1 \pmod{2^k}$.
+\end{proof}
+
+\begin{corollary}[Arbitrary multipliers]\label{cor:char}
+Let $a, c \in \N$, $\delta = a - (2c + 1)$ and $k \ge 1$.
+\begin{enumerate}
+  \item $F_{a,c,1}$ and $F_{a,c,k}$ are both bijections if and only if
+    $a \equiv 2c + 1 \pmod{2^k}$.
+  \item $F_{a,c,j}$ is a bijection for all $1 \le j \le k$ if and only if
+    $a \equiv 2c + 1 \pmod{2^k}$.
+  \item $F_{a,c,j}$ is a bijection for all $j \ge 1$ if and only if $a = 2c + 1$.
+  \item If $a \ne 2c + 1$, then $F_{a,c,j}$ is a bijection for $1 \le j \le \vtwo(\delta)$ and
+    is not injective for $j = \vtwo(\delta) + 1$. If moreover $a$ is odd, it is not injective
+    for any $j > \vtwo(\delta)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) Since $F_{a,c,1}(0) = c \bmod 2$ and $F_{a,c,1}(1) = (a + c) \bmod 2$, the map $F_{a,c,1}$
+is a bijection exactly when $a$ is odd. If the congruence holds then $a$ is odd and
+Theorem~\ref{thm:bij} applies at width $k$; conversely, apply Theorem~\ref{thm:odd}.
+(2) follows from~(1) and Theorem~\ref{thm:bij}, since $2^k \mid \delta$ implies
+$2^j \mid \delta$ for $j \le k$. (3) A nonzero integer is not divisible by every power of two.
+(4) Combine Theorem~\ref{thm:bij}, applied at the widths $j \le \vtwo(\delta)$, with
+Theorem~\ref{thm:collision}; for odd $a$, Theorem~\ref{thm:odd} says that $F_{a,c,j}$ is a
+bijection only if $2^j \mid \delta$, that is, only if $j \le \vtwo(\delta)$.
+\end{proof}
+
+\section{Even multipliers}\label{sec:even}
+
+For even $a$, Corollary~\ref{cor:char}(4) says only that bijectivity fails at width $1$. It can
+hold at larger widths, and the pattern depends on the arithmetic of~$k$.
+
+\begin{proposition}[Powers of two]\label{prop:pow2}
+Let $s \ge 0$ and $k \ge 1$. Then $F_{2^s,0,k}$ is a bijection of $\W{k}$ if and only if
+$s + 1$ divides $k$.
+\end{proposition}
+
+\begin{proof}
+With $a = 2^s$ and $c = 0$ the affine part is a left shift, so $F = F_{2^s,0,k}$ is linear
+over the field with two elements, $F(h \oplus g) = F(h) \oplus F(g)$, and it is a bijection if
+and only if $F(h) = 0$ implies $h = 0$. If $k \le s$, then $F(h) = \lfloor h/2 \rfloor$ and
+$F(1) = 0$; also $s + 1$ does not divide $k$. Let $k > s$. With the convention $h_i = 0$ for
+$i < 0$ and $i \ge k$, bit $i$ of $F(h)$ is $h_{i-s} \oplus h_{i+1}$ for $0 \le i \le k - 1$.
+So $F(h) = 0$ means $h_{i+1} = h_{i-s}$ for all these $i$: the bits $h_1, \dots, h_s$ vanish,
+$h_j = h_{j-(s+1)}$ for $s + 1 \le j \le k - 1$, and $h_{k-1-s} = 0$. The first two conditions
+say that $h_j = h_0$ when $s + 1$ divides $j$ and $h_j = 0$ otherwise. The index $k - 1 - s$ is
+a multiple of $s + 1$ exactly when $s + 1$ divides $k$. In that case the third condition forces
+$h_0 = 0$, so $h = 0$. Otherwise the third condition holds automatically, and $h_0 = 1$ gives a
+nonzero $h$ with $F(h) = 0$.
+\end{proof}
+
+For $s = 0$ this is the Gray code. For $s = 1$ bit $i$ of $F_{2,0,k}(h)$ is
+$h_{i-1} \oplus h_{i+1}$: one step of the additive cellular automaton known as rule~90 on $k$
+cells with null boundary, which is therefore invertible exactly for even~$k$. We have not
+searched the cellular-automata literature, where this special case is presumably known.
+
+Table~\ref{tab:counts} counts, by exhaustive computation, the pairs $(a, c) \in \W{k}^2$ for
+which $F_{a,c,k}$ is a bijection. By Theorem~\ref{thm:odd} exactly $2^k$ of them have $a$ odd.
+The others are not covered by Proposition~\ref{prop:pow2} alone: for instance $F_{2,c,3}$ is a
+bijection for four values of $c$ modulo $8$, although $F_{2,0,3}$ is not. The first seven
+totals $2, 8, 24, 64, 144, 336, 688$ did not occur in the OEIS when we searched (December 2026).
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrrrrrrr}
+\toprule
+$k$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+\midrule
+pairs with $F_{a,c,k}$ bijective & 2 & 8 & 24 & 64 & 144 & 336 & 688 & 1584 \\
+\quad with $a$ odd (all satisfy $a \equiv 2c + 1$) & 2 & 4 & 8 & 16 & 32 & 64 & 128 & 256 \\
+\quad with $a$ even & 0 & 4 & 16 & 48 & 112 & 272 & 560 & 1328 \\
+\bottomrule
+\end{tabular}
+\caption{Number of pairs $(a, c)$ with $0 \le a, c < 2^k$ for which $F_{a,c,k}$ is a bijection
+of $\W{k}$. Exhaustive computation (\texttt{python3 scripts/check\_small\_widths.py 8}); the
+row for odd $a$ agrees with Theorem~\ref{thm:odd}.}
+\label{tab:counts}
+\end{table}
+
+\begin{question}\label{q:even}
+For even $a$, describe the pairs $(a, c)$ and widths $k$ for which $F_{a,c,k}$ is a bijection
+of $\W{k}$, and find the number of such pairs modulo $2^k$.
+\end{question}
+
+\section{The formalisation}\label{sec:formal}
+
+\subsection{Overview}
+
+The development is one Lake package with no dependencies; its three files import nothing
+beyond Lean's \lean{Init} and one another (Table~\ref{tab:size}). The first file is taken
+unchanged from the package archived with~\cite{flores2026vol20}; the other two were written
+for this article. The package is compiled with \lean{autoImplicit = false} and
+\lean{warningAsError = true}; a clean build takes about three seconds on a four-core virtual
+machine.
+
+\begin{table}[!htb]
+\centering
+\small
+\begin{tabular}{llrrrr}
+\toprule
+File & Content & Lines & Code lines & Theorems & (private) \\
+\midrule
+\lean{CaracterizacionF.lean} & reflection, inverse, all widths & 960 & 839 & 63 & 17 \\
+\lean{FiniteWidth.lean} & first failing width & 133 & 81 & 7 & 2 \\
+\lean{SingleWidth.lean} & odd multipliers at one width & 382 & 289 & 21 & 15 \\
+\midrule
+Total & & 1475 & 1209 & 91 & 34 \\
+\bottomrule
+\end{tabular}
+\caption{Size of the development. ``Code lines'' excludes blank lines and comments. Of the 63
+theorems of the first file, 23 are numerical instances for specific parameters. Counts
+produced by \texttt{scripts/lean\_stats.py}.}
+\label{tab:size}
+\end{table}
+
+\subsection{Definitions and statements}
+
+Words are natural numbers with an explicit bound, not bit-vectors of a fixed width:
+
+\begin{leancode}
+def affine (a c k h : Nat) : Nat :=
+  (a * h + c) % 2 ^ k
+
+def F (a c k h : Nat) : Nat :=
+  affine a c k h ^^^ (h >>> 1)
+
+def F_fin (a c k : Nat) (h : Fin (2 ^ k)) : Fin (2 ^ k) :=
+  ⟨F a c k h.val, F_lt a c k h.val h.isLt⟩
+
+def compl (k h : Nat) : Nat :=
+  (2 ^ k - 1) - h
+\end{leancode}
+
+\noindent Here \verb|^^^| and \verb|>>>| are exclusive or and right shift on \lean{Nat}, and
+\lean{Fin n} is the type of naturals below \lean{n}. Bijectivity is stated for \lean{F\_fin}.
+Lean's core library provides \lean{Function.Injective} and \lean{Function.Surjective} but no
+\lean{Bijective}, so the first file defines it as their conjunction. This representation was
+chosen because the statements quantify over the width and over arbitrary naturals $a$ and
+$c$: the same function \lean{F} serves at every width, and linear arithmetic is available
+through the decision procedure \lean{omega}. The price is that lemmas carry hypotheses of the
+form \lean{h < 2 \textasciicircum{} k}, and that truncated subtraction (in $2^k - 1$ and
+$k - 1$) needs care.
+
+The main theorem and the two forms of the reflection theorem read:
+
+\begin{leancode}
+theorem F_bijective_iff_mod_of_odd (a c k : Nat) (hk : k ≥ 1) (hodd : a % 2 = 1) :
+    Bijective (F_fin a c k) ↔ a % 2 ^ k = (2 * c + 1) % 2 ^ k
+
+theorem F_mirror_iff_mod (a c k : Nat) (hk : k ≥ 1) :
+    (∀ h < 2 ^ k, F a c k (compl k h) = F a c k h ^^^ 2 ^ (k - 1)) ↔
+      a % 2 ^ k = (2 * c + 1) % 2 ^ k
+
+theorem F_mirror_at_imp_mod (a c k h : Nat) (hk : k ≥ 1) (hh : h < 2 ^ k)
+    (hm : F a c k (compl k h) = F a c k h ^^^ 2 ^ (k - 1)) :
+    a % 2 ^ k = (2 * c + 1) % 2 ^ k
+\end{leancode}
+
+\noindent For arbitrary multipliers, with $d = |a - (2c + 1)|$ and \lean{v2} the $2$-adic
+valuation defined in the first file:
+
+\begin{leancode}
+theorem F_bijective_one_and_width_iff_mod (a c k : Nat) (hk : k ≥ 1) :
+    (Bijective (F_fin a c 1) ∧ Bijective (F_fin a c k)) ↔ a % 2 ^ k = (2 * c + 1) % 2 ^ k
+
+theorem F_universal_bijective_iff (a c : Nat) :
+    (∀ k ≥ 1, Bijective (F_fin a c k)) ↔ a = 2 * c + 1
+
+theorem F_first_failing_width (a c : Nat) (hne : a ≠ 2 * c + 1) :
+    let d := Int.natAbs ((a : Int) - (2 * c + 1 : Nat))
+    (∀ j, 1 ≤ j → j ≤ v2 d → Bijective (F_fin a c j)) ∧
+    (∀ h < 2 ^ (v2 d + 1), F a c (v2 d + 1) (compl (v2 d + 1) h) = F a c (v2 d + 1) h) ∧
+    ¬ Function.Injective (F_fin a c (v2 d + 1))
+\end{leancode}
+
+\noindent Table~\ref{tab:map} relates the statements of
+Sections~\ref{sec:mirror}--\ref{sec:odd} to the Lean declarations.
+
+\begin{table}[!htb]
+\centering
+\small
+\begin{tabular}{@{}p{0.30\textwidth}p{0.66\textwidth}@{}}
+\toprule
+Statement & Lean declaration \\
+\midrule
+Lemma~\ref{lem:affine}(i) for $a = 2c + 1$ & \lean{affine\_compl\_eq} (private) \\
+Lemma~\ref{lem:affine}(ii) & arithmetic core \lean{compl\_xor\_half} (private); the instance
+   is an inline step of \lean{F\_odd\_ne\_mirror\_collision}, for odd $a$ \\
+Lemma~\ref{lem:shift} & \lean{shiftRight\_one\_compl} (private) \\
+Lemma~\ref{lem:tri} & \lean{affine\_testBit\_eq\_of\_prefix\_eq} (private) \\
+Lemma~\ref{lem:prefix}, uniqueness & \lean{eq\_of\_F\_prefix\_eq\_of\_lsb\_eq} (private) \\
+Theorem~\ref{thm:mirror} & \lean{F\_mirror\_symmetry}, \lean{F\_mirror\_iff\_mod},
+   \lean{F\_mirror\_at\_imp\_mod}$^{\ddagger}$ \\
+Theorem~\ref{thm:bij} & \lean{F\_bijective\_of\_eq}, \lean{F\_bijective\_of\_mod\_eq}$^{\dagger}$ \\
+Proposition~\ref{prop:inverse}, $a = 2c + 1$ & \lean{zipperInv\_right\_inv},
+   \lean{zipperInv\_left\_inv} \\
+Theorem~\ref{thm:collision} & \lean{F\_even\_collision\_k1},
+   \lean{F\_odd\_ne\_mirror\_collision},\newline \lean{F\_first\_failing\_width}$^{\dagger}$ \\
+Lemmas~\ref{lem:crit} and~\ref{lem:flip} & in a different form (Section~\ref{sec:proofs}):
+   \lean{Linked.flip}, \lean{Linked.extend},\newline \lean{topTracks\_of\_flip}
+   (private)$^{\ddagger}$ \\
+Theorem~\ref{thm:odd} & \lean{F\_injective\_imp\_mod\_of\_odd}$^{\ddagger}$,
+   \lean{F\_bijective\_iff\_mod\_of\_odd}$^{\ddagger}$ \\
+Corollary~\ref{cor:char}(1) & \lean{F\_bijective\_one\_and\_width\_iff\_mod}$^{\ddagger}$ \\
+Corollary~\ref{cor:char}(2) & \lean{F\_bijective\_upto\_iff\_mod}$^{\dagger}$ \\
+Corollary~\ref{cor:char}(3) & \lean{F\_universal\_bijective\_iff} \\
+Corollary~\ref{cor:char}(4), first sentence & \lean{F\_first\_failing\_width}$^{\dagger}$ \\
+\bottomrule
+\end{tabular}
+\caption{Correspondence between the text and the formal development. Declarations marked
+$^{\dagger}$ are in \lean{FiniteWidth.lean}, those marked $^{\ddagger}$ in
+\lean{SingleWidth.lean}; the others are in \lean{CaracterizacionF.lean}.}
+\label{tab:map}
+\end{table}
+
+\subsection{What is not formalised}\label{sec:notformal}
+
+The following rest only on the proofs given in the text. The script
+\texttt{check\_small\_widths.py} tests each of them exhaustively at small widths, which is
+evidence and not proof:
+Lemma~\ref{lem:affine} in its general form, including part~(iii) (Lean proves the instances it
+needs and obtains \lean{F\_mirror\_at\_imp\_mod} by a direct computation);
+the existence half of Lemma~\ref{lem:prefix}, Corollary~\ref{cor:two} and the sentence on
+``exactly two-to-one'';
+Proposition~\ref{prop:inverse} for $a \equiv 2c + 1$ with $a \ne 2c + 1$ (it follows from the
+formalised case because $F_{a,c,k}$ depends only on $a \bmod 2^k$, a fact that is formalised
+as \lean{F\_congr\_of\_mod\_eq});
+the last sentence of Corollary~\ref{cor:char}(4), which is immediate from
+Theorem~\ref{thm:odd};
+Proposition~\ref{prop:pow2}; all remarks; and Table~\ref{tab:counts}.
+No semantics of C is modelled, so nothing is proved about the C implementation
+of~\cite{flores2026vol20}, although one variant of the inverse was written to mirror it.
+
+\subsection{How the proofs go}\label{sec:proofs}
+
+\paragraph{Two views of a number.} The proofs alternate between two views of a natural number.
+In the \emph{bit view}, two numbers are equal if all their bits are
+(\lean{Nat.eq\_of\_testBit\_eq}); after rewriting with the core lemmas on the bits of an
+exclusive or, a shift or a remainder modulo $2^k$, a goal becomes a Boolean identity in a few
+bits and is closed by case analysis. In the \emph{arithmetic view}, identities such as
+$(a \bar h + c) + (ah + c) + 1 = a\,2^k$ (for $a = 2c + 1$) are proved with \lean{omega}; since
+\lean{omega} is linear, each product of two non-constant terms must first be isolated by hand.
+Three small lemmas connect the views and carry most of the weight: $\bar h = h \oplus (2^k - 1)$,
+$z + 2^m = z \oplus 2^m$ for $z < 2^m$, and ``two numbers that agree in bits $0, \dots, i$ are
+congruent modulo $2^{i+1}$''.
+
+\paragraph{The odd-multiplier theorem.} The formal proof follows Section~\ref{sec:odd}, with
+two changes that made it markedly shorter than a literal transcription. First, pairs are not
+tied to a width: two naturals are \emph{linked at level $n$} if they differ in bit $0$ and
+satisfy the equations of~\eqref{eq:bits} for all $i < n$. Linkage is then a condition on low
+bits only, no bound $h < 2^k$ has to be carried, truncation is free (linkage at level $n + 1$
+contains linkage at level $n$), and the flip is the addition of $2^n$ to both members instead
+of an exclusive or with a case split on a bit. Reduction modulo $2^k$ appears only at the two
+ends of the argument, where injectivity of \lean{F\_fin} and the collision at the first
+failing width are brought in. Second, the partner is never constructed: instead of the
+functions $e_i$, the file works with two properties of all linked pairs, corresponding to
+``$e_{n+1} = 1$'' and ``$e_{n+1} = e_n$'', and proves the descent $(P_m)$ and the subsequent
+ascent for them. The conclusion is drawn from \lean{F\_first\_failing\_width}: at the first
+failing width the pair $(0, 2^w - 1)$ is linked and collides, which the ascent excludes for
+$w \le k$. The carry analysis of Lemma~\ref{lem:flip} is one lemma about bit $n + 1$ of
+$x + m\,2^n$ for odd $m$, reduced by division by $2^n$ to a statement about $x / 2^n$ modulo~$4$.
+
+\paragraph{The witness width.} The first file defines the valuation \lean{v2} by well-founded
+recursion and proves $n = 2^{\mathtt{v2}\,n}(2q + 1)$ for $n \ne 0$. The distance
+$|a - (2c + 1)|$ is formed in \lean{Int} and brought back with \lean{Int.natAbs}, which is why
+\lean{F\_first\_failing\_width} contains a cast. The second file relates it to congruences by
+one bridging lemma, valid for any modulus $m$: \lean{a \% m = b \% m} holds if and only if $m$
+divides \lean{Int.natAbs ((a : Int) - (b : Nat))}.
+
+\subsection{Trust base and reproducibility}\label{sec:trust}
+
+For every theorem quoted in this article, \lean{\#print axioms} reports only
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. The files contain no
+\lean{sorry}, \lean{admit}, \lean{axiom}, \lean{native\_decide} or \lean{unsafe} declaration,
+and all three pass \lean{leanchecker}, which replays the compiled declarations through Lean's
+kernel. Automation is limited to tactics of the core distribution: \lean{omega}, \lean{simp},
+\lean{decide} and, in the third file, \lean{grind} for Boolean case analyses; there is no
+bit-blasting. The development is not constructive in the axiomatic sense:
+\lean{Classical.choice} enters through core lemmas (it already appears in the axioms of the
+definitions \lean{F} and \lean{v2}), and proof by contradiction is used explicitly in five
+places, each time for a decidable statement.
+
+To reproduce: install Lean through \lean{elan}, run \lean{lake build} in the \lean{lean}
+directory, and run the two Python scripts in \lean{scripts} for the tables. The first file is
+byte-identical to the one archived in~\cite{flores2026vol20}; the SHA-256 digests of the three
+files are in the README of the supplementary material.
+
+\subsection{A caveat on machine-written scripts}\label{sec:audit}
+
+All three proof scripts were written by AI coding agents (Section~\ref{sec:ai}). Their
+correctness does not depend on that, because the kernel checks every step. What the kernel
+does not check is whether a formal statement says what the text says, or whether comments in
+the files are accurate. Each Lean statement quoted above was therefore compared with its
+counterpart in the text, and the listings in this article are extracted from the files and
+checked against them by a script. Some comments in the first file, which we left unchanged
+because it is archived, claim more than is proved; the README lists them.
+
+\section{Related work}\label{sec:related}
+
+\paragraph{Gray codes.} The code is due to Gray~\cite{gray1953}; Savage~\cite{savage1997} and
+M\"utze~\cite{mutze2023} survey the large family of combinatorial Gray codes, and
+Knuth~\cite{knuth2011} treats the binary reflected code at length. Knuth's observation quoted
+in Remark~\ref{rem:2adic} is the $2$-adic form of the reflection property for $a = 1$,
+$c = 0$.
+
+\paragraph{Invertible word maps.} The term T-function is due to Klimov and
+Shamir~\cite{klimov2002}, whose paper we did not have access to in full;
+Anashin~\cite[Section~2]{anashin2006} notes that such maps had been studied since the 1960s
+under other names, places them in non-Archimedean analysis, and observes that shifts towards
+low-order bits fall outside the class. Anashin, Khrennikov and Yurova~\cite{anashin2014}
+characterise the bijective T-functions; Remark~\ref{rem:tfun} explains why this does not
+settle our question. Rivest characterises the permutation polynomials modulo
+$2^w$~\cite{rivest2001} and, closer in spirit, gives a proof that the exclusive or of $r$
+distinct rotations of a word of length $2^n$ is invertible if and only if $r$ is
+odd~\cite{rivest2011}. Marsaglia's xorshift generators~\cite{marsaglia2003} use maps
+$x \mapsto x \oplus \lfloor x/2^s \rfloor$ as invertible linear steps. Expressions that mix
+arithmetic and bitwise operations, as~\eqref{eq:F} does, are known in software protection as
+mixed Boolean-arithmetic expressions~\cite{zhou2007}. The catalogues of reversible word
+operations that we consulted~\cite{arndt2010,reynolds2017} cover compositions of invertible
+steps and linear combinations of shifts; we did not find in them an affine map combined by
+exclusive or with a shift of the same input.
+
+\paragraph{Formalisations.} Spitz formalised Gray codes for arbitrary bases in
+Isabelle~\cite{spitz2023}. We found no Gray-code development in the Mathlib documentation
+index, and we make no claim that ours is the first formal treatment of the Gray code in Lean.
+For fixed-width bit-vector goals Lean offers verified bit-blasting~\cite{boving2025}, and
+there are decision procedures for width-independent bit-vector
+predicates~\cite{bhat2025}. We did not try either: our statements quantify over the width and
+involve multiplication by a parameter, and we do not know whether they fall within the
+fragments those tools decide.
+
+\paragraph{Extent of the search.} We searched the OEIS for the permutations of
+Example~\ref{ex:small} at widths 3 and 4 and for the totals of Table~\ref{tab:counts};
+OpenAlex and arXiv by keyword; the Archive of Formal Proofs; and the Mathlib index. We did not
+search question-and-answer sites systematically, nor patents, nor the cellular-automata
+literature, nor the printed editions of~\cite{knuth2011}. A file in the supplementary material
+records, for each reference, which parts were actually consulted; several are cited for
+orientation only.
+
+\section{Statement on the use of AI tools}\label{sec:ai}
+
+This statement is meant to be complete; it is the author's responsibility that it stays so.
+
+\emph{Proof scripts.} \lean{CaracterizacionF.lean} was written by an AI coding agent, which
+appears in the history of the repository under the name ``Antigravity'', at the author's
+request, as part of~\cite{flores2026vol20}. \lean{FiniteWidth.lean} and
+\lean{SingleWidth.lean} were written by Anthropic's Claude. The same system compared their
+statements with the text; apart from Lean's kernel and \lean{leanchecker}, nothing independent
+of that system has audited these two files.
+
+\emph{Mathematics.} The family, the criterion $a = 2c + 1$ and the question of its necessity
+come from the author's earlier work~\cite{flores2026vol01,flores2026vol20}, itself carried out
+with AI assistance. The finite-width statements, the first failing width,
+Theorem~\ref{thm:odd} with its proof, and Proposition~\ref{prop:pow2} were found by Claude
+during the preparation of this article; Theorem~\ref{thm:odd} emerged when AI agents asked to
+referee a first draft pointed out, independently, that the case left open there could be
+settled for odd multipliers.
+
+\emph{Text.} The first draft of this text, the literature search, the statistics and the
+comparison of Section~\ref{sec:audit} were produced by Claude, working as several cooperating
+agents in sessions directed by the author.
+
+No AI system is an author. Every statement listed as formalised is checked by Lean's kernel;
+the others rest on the proofs in the text and on exhaustive computation, as stated in
+Section~\ref{sec:notformal}.
+
+\todo{State here, truthfully and specifically, what you did yourself: which proofs of
+Sections~\ref{sec:mirror}--\ref{sec:even} you have checked by hand, which Lean statements you
+compared with the text, which references you opened, and how much of the wording is yours.
+Give the exact names and versions of the AI tools if the journal asks for them. Check the
+journal's policy on AI-generated text before submitting: several journals require the wording
+to be the author's own.}
+
+\section*{Availability}
+
+The Lean sources, the scripts and the source of this text are in the directory
+\texttt{affine-gray-lean} of the repository
+\url{https://github.com/nutmiguelelias-blip/hz-adaptive-audio}. The first Lean file is also
+archived at \url{https://doi.org/10.5281/zenodo.25641513}.
+
+\bibliographystyle{alpha}
+\bibliography{refs}
+
+\end{document}
