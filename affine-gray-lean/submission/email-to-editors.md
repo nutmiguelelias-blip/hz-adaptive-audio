@@ -1,5 +1,8 @@
 # Pre-submission inquiry (to copy into an e-mail)
 
+**To:** the Principal Contact of the journal (the Managing Editor), whose address is on the
+page <https://adam-journal.eu/index.php/ADAM/about/contact>.
+
 **Subject:** Pre-submission inquiry: short note with declared AI assistance
 
 Dear Editors,
@@ -20,9 +23,8 @@ criterion a = 2c + 1 and the working method (every claim is re-checked by a part
 produce it: black-box tests, blind and negative controls) are mine, from my earlier work, and
 I directed the sessions. The proof of the single-width theorem, the Lean proof scripts and
 the first draft of the text were produced by AI systems (Anthropic's Claude and a coding
-agent) working under my direction. [Add only when it is true: "I have read and checked the
-proofs myself."] The manuscript contains a detailed statement on this, and no AI system is
-listed as an author.
+agent) working under my direction. The manuscript contains a detailed statement on this, and
+no AI system is listed as an author. This message was also drafted with AI assistance.
 
 Would the journal consider such a submission? If you have a policy on AI-assisted manuscripts
 that I should follow, I would be grateful for a pointer to it.

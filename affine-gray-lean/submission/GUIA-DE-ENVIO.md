@@ -76,9 +76,11 @@ además es fácil de detectar.
 ## Pasos
 
 1. Haz los puntos 1 a 4 de arriba (el 5 y el 6 ya están hechos).
-2. Envía la consulta de `email-to-editors.md` a ADAM (dirección de contacto en
-   adam-journal.eu). Es corta y pregunta solo una cosa: si considerarían un manuscrito con
-   este uso de IA declarado.
+2. Envía la consulta de `email-to-editors.md` a ADAM. Va dirigida al «Principal Contact» de
+   la revista (la editora gerente); su dirección está en
+   https://adam-journal.eu/index.php/ADAM/about/contact. Es corta y pregunta solo una cosa:
+   si considerarían un manuscrito con este uso de IA declarado. El texto ya no tiene nada
+   entre corchetes: se puede enviar tal cual.
 3. Si responden que sí: regístrate en su sistema (OJS), sube el PDF y pega la carta de
    `cover-letter.md`. Si responden que no: misma consulta a Discrete Mathematics Letters.
 4. El preprint ya está en Zenodo (punto 6 de arriba); díselo al editor, que es lo habitual.
