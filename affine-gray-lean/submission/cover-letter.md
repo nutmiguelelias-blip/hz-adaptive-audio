@@ -23,7 +23,9 @@ https://doi.org/10.5281/zenodo.25644905.
 reflection property, the inverse, and necessity for all widths) appeared in two unrefereed
 deposits by the author on Zenodo (DOIs 10.5281/zenodo.25606148 and 10.5281/zenodo.25641513,
 the latter in Spanish). The single-width theorem, the first failing width and the results on
-even multipliers are new. The manuscript is not under consideration elsewhere.
+even multipliers are new. This manuscript itself is posted as an unrefereed preprint,
+together with its sources, at https://doi.org/10.5281/zenodo.25644905. It is not under
+consideration elsewhere.
 
 **Use of AI tools.** AI systems were used extensively, as described in Section 9 of the
 manuscript: they produced the Lean proof scripts, the proof of the single-width theorem and

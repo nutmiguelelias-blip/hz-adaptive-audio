@@ -12,7 +12,8 @@ an affine variant of the binary reflected Gray code. The main result: for odd a,
 permutation if and only if a ≡ 2c + 1 (mod 2^k). The note also gives the reflection property,
 a bit-serial inverse, the first width at which bijectivity fails, and the case a = 2^s, c = 0
 (bijective iff s + 1 divides k); the general even case is left open. The main theorems are
-formalised in Lean 4 (about 1,500 lines, core library only), and the sources are public.
+formalised in Lean 4 (about 1,500 lines, core library only). The note and its sources are
+posted as an unrefereed preprint at https://doi.org/10.5281/zenodo.25644905.
 
 I want to be open about how the work was produced. The research question, the family, the
 criterion a = 2c + 1 and the working method (every claim is re-checked by a party that did not

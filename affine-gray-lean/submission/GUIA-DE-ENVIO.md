@@ -36,16 +36,16 @@ solo ancho**, más el primer ancho donde falla y el caso `a = 2^s`.
    el correo ya está en el artículo y en las cartas.
 4. **Declaraciones habituales**: financiación (si no hay, «This research received no specific
    funding»), conflicto de intereses (ninguno), y que el texto no está enviado a otra revista.
-5. **Decidir la licencia de esta carpeta** y resolver una contradicción que un árbitro puede
-   encontrar: la raíz del repositorio dice «MIT + NO CLAUDE» y el README acredita a Claude como
-   «co-creador», mientras que el artículo dice que ninguna IA es autora y que Claude redactó
-   partes. Lo más limpio es archivar esta carpeta aparte, con su propia licencia y DOI.
-6. **Publicar el borrador de Zenodo** antes de enviar el artículo. El borrador ya existe
-   (https://zenodo.org/uploads/25644905), es de tipo «preprint», tiene el PDF y el zip de esta
-   carpeta y el DOI reservado `10.5281/zenodo.25644905`, que ya está escrito en la sección
-   «Availability». Ese DOI no funciona hasta que se publique. Después de publicar, los
-   archivos ya no se pueden cambiar sin crear una versión nueva; si antes cambias algo del
-   artículo, hay que volver a subir el PDF y el zip.
+5. **Licencia**: decidida (26 dic 2026). Esta carpeta lleva las del Volumen 20: CC BY 4.0 para
+   el texto y Apache-2.0 para el código, y está archivada aparte con su propio DOI. Queda una
+   contradicción en la raíz del repositorio que un árbitro puede encontrar: allí dice «MIT +
+   NO CLAUDE» y el README acredita a Claude como «co-creador», mientras que el artículo dice
+   que ninguna IA es autora y que Claude redactó partes. Conviene aclararlo en la raíz.
+6. **Preprint publicado** (26 dic 2026): https://doi.org/10.5281/zenodo.25644905, versión
+   0.1.0, con el PDF y el zip de esta carpeta (sin `submission/`). Es el DOI que cita la
+   sección «Availability». Los archivos publicados ya no se cambian: si el artículo cambia,
+   se sube una versión nueva en Zenodo (mismo registro, botón «New version»), que recibe su
+   propio DOI; el DOI `10.5281/zenodo.25644904` apunta siempre a la última.
 7. (Opcional) Mirar en una biblioteca el volumen 4A impreso de Knuth, sección 7.2.1.1: la cita
    se comprobó en el borrador público de 2004 y el número del ejercicio puede haber cambiado.
 
@@ -75,14 +75,15 @@ además es fácil de detectar.
 
 ## Pasos
 
-1. Haz los puntos 1 a 6 de arriba.
+1. Haz los puntos 1 a 4 de arriba (el 5 y el 6 ya están hechos).
 2. Envía la consulta de `email-to-editors.md` a ADAM (dirección de contacto en
    adam-journal.eu). Es corta y pregunta solo una cosa: si considerarían un manuscrito con
    este uso de IA declarado.
 3. Si responden que sí: regístrate en su sistema (OJS), sube el PDF y pega la carta de
    `cover-letter.md`. Si responden que no: misma consulta a Discrete Mathematics Letters.
-4. Mientras tanto puedes dejar el PDF como preprint en Zenodo (ya tienes la serie allí). En
-   arXiv haría falta que alguien te avale (endorsement) y suelen rechazar trabajos muy cortos.
+4. El preprint ya está en Zenodo (punto 6 de arriba); díselo al editor, que es lo habitual.
+   En arXiv haría falta que alguien te avale (endorsement) y suelen rechazar trabajos muy
+   cortos.
 5. Si un árbitro pide cambios, se pueden preparar aquí mismo.
 
 ## Alternativa si quieres optar a Integers o AFM
