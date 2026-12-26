@@ -39,6 +39,8 @@ With `a = 1`, `c = 0` this is the binary reflected Gray code.
 | `lean/SingleWidth.lean` | New: the single-width theorem for odd multipliers; the reflection identity at one input |
 | `scripts/check_small_widths.py` | Exhaustive checks at small widths and the table of counts (evidence, not proof) |
 | `scripts/lean_stats.py` | Line and declaration counts quoted in the article |
+| `scripts/check_listings.py` | Checks that the Lean listings printed in the article occur verbatim in `lean/` |
+| `submission/` | Submission guide (in Spanish), draft inquiry to editors, draft cover letter |
 | `REFERENCES-AUDIT.md` | Which part of each reference was actually read |
 
 SHA-256:
@@ -70,6 +72,7 @@ Tables (Python 3, standard library only):
 
     python3 scripts/check_small_widths.py 8      # about 5 s; ends with ALL CHECKS PASSED
     python3 scripts/lean_stats.py lean/*.lean
+    python3 scripts/check_listings.py            # listings of the article vs. the Lean files
 
 Article (TeX Live with `latexmk`):
 
@@ -89,12 +92,16 @@ Checked by Lean's kernel (main declarations):
 | Reflection identity for all `h` iff the congruence; one `h` suffices | `F_mirror_iff_mod`, `F_mirror_at_imp_mod` |
 | Bit-serial inverse, for `a = 2c + 1` | `zipperInv_right_inv`, `zipperInv_left_inv` |
 
-**Not** formalised (proved in the text and tested by `check_small_widths.py`): the general
-form of the lemma on the affine part and the complement; "at most two preimages" and "exactly
-two-to-one"; the inverse for `a ≡ 2c + 1` with `a ≠ 2c + 1`; "odd `a` fails at every width
-after the first failing one" (immediate from the single-width theorem); the proposition on
-`a = 2^s`; the remarks; the table of counts. The C code of `../vida-wave/` is not verified by
-this development.
+**Not** formalised (proved in the text and tested at small widths by
+`check_small_widths.py`, except the 2-adic remark, which is not a finite statement): the
+general form of the lemma on the affine part and the complement; "at most two preimages" and
+"exactly two-to-one"; the calculus of partners as stated in the text (the partner map and its
+involution property, "all `e_i = 1` iff the congruence", the "if" part of the bijectivity
+criterion, and the flip lemma; Lean proves the single-width theorem through a reformulation
+with linked pairs); that `F` depends on `c` only modulo `2^k`; the inverse for `a ≡ 2c + 1`
+with `a ≠ 2c + 1`; "odd `a` fails at every width after the first failing one" (immediate from
+the single-width theorem); the proposition on `a = 2^s`; the remarks; the table of counts. The
+C code of `../vida-wave/` is not verified by this development.
 
 Tactics used are those of the core distribution (`omega`, `simp`, `decide`, and `grind` in
 `SingleWidth.lean`). No `sorry`, `admit`, `axiom`, `native_decide` or `bv_decide`. Proof by
@@ -122,8 +129,8 @@ them with these corrections:
 
 `CaracterizacionF.lean` was written by an AI coding agent (it appears in the git history as
 "Antigravity") at the author's request. `FiniteWidth.lean` and `SingleWidth.lean`, the
-single-width theorem for odd multipliers with its proof, the proposition on `a = 2^s`, the
-comparison of the Lean statements with the text, the statistics, the literature search and the
+single-width theorem for odd multipliers with its proof, the other results that the article
+lists as new, the comparison of the Lean statements with the text, the statistics, the literature search and the
 first draft of the article were produced with Anthropic's Claude in sessions directed by the
 author. Apart from Lean's kernel and `leanchecker`, nothing independent of that system has
 audited the two new Lean files. No AI system is an author; the author is responsible for the

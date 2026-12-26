@@ -23,7 +23,8 @@ pointers to a topic or for a term, never for a specific statement.
 | `savage1997` | **Bibliographic data only.** Cited as a survey of Gray codes | OpenAlex record (exact match of title, journal, year, DOI) |
 | `mutze2023` | **Bibliographic data only.** Cited as a survey of Gray codes | OpenAlex record (exact match) |
 | `zhou2007` | **Bibliographic data only.** Cited for the term "mixed Boolean-arithmetic" | OpenAlex record (exact match) |
-| `flores2026vol01`, `flores2026vol20` | The author's own deposits | Zenodo records |
+| `tyapaev2017` | **Abstract only** (it announces a criterion of measure preservation for n-unit delay mappings). What the article says about its relation to `F` is attributed to the discussion in `flores2026vol20`, which was not re-examined | OpenAlex record (exact match) |
+| `flores2026vol01`, `flores2026vol20` | The author's own deposits. The relevant passages of the Volume 20 manuscript (`../vida-wave/paper/`) were re-read to separate what was already there from what is new | Zenodo records |
 
 ## Where we looked for an earlier statement of the criterion
 

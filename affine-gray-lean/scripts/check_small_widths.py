@@ -144,6 +144,11 @@ def main(kmax):
                 # truncated T-function: G is a bijection of W_{k+1} and F = floor(G/2) on W_k
                 G = [h ^ ((2 * a * h + 2 * c) & (2 * n - 1)) for h in range(2 * n)]
                 ok &= len(set(G)) == 2 * n and all(G[h] >> 1 == img[h] for h in range(n))
+                # ... and F is bijective iff exactly one of G^-1(2y), G^-1(2y+1) lies in W_k for every y
+                Ginv = {v: h for h, v in enumerate(G)}
+                ok &= all((Ginv[2 * y] < n) != (Ginv[2 * y + 1] < n) for y in range(n)) == (len(set(img)) == n)
+                # F depends on a and c only through their residues modulo 2^k
+                ok &= img == images(a + n, c, k) == images(a, c + n, k)
                 # bit-serial inverse on the whole congruence class
                 if is_cong:
                     for y in range(n):
