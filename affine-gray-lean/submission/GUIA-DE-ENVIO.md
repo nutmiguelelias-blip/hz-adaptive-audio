@@ -5,7 +5,7 @@ cada revista; lo que no se pudo leer está marcado.
 
 ## Qué hay para enviar
 
-- `../paper/paper.pdf`: el artículo (11 páginas, en inglés).
+- `../paper/paper.pdf`: el artículo (12 páginas, en inglés).
 - `../lean/`, `../scripts/`: material suplementario (pruebas en Lean 4 y comprobaciones).
 - `email-to-editors.md`: consulta previa al editor, lista para copiar.
 - `cover-letter.md`: carta de presentación para el envío formal.
@@ -21,14 +21,17 @@ solo ancho**, más el primer ancho donde falla y el caso `a = 2^s`.
 
 1. **Leer y poder defender cada demostración.** Sobre todo el Lema 15 (Flip) y el Teorema 16.
    Un árbitro puede escribirte con preguntas y tienes que poder contestarlas tú.
-2. **Completar la declaración de uso de IA** (Sección 9 del artículo, el recuadro). Hay que
-   decir la verdad y con detalle: qué revisaste tú a mano, qué referencias abriste, cuánto del
-   texto es tuyo. Si la revista pide nombre y versión exacta de las herramientas, eso lo pones
-   tú. La declaración actual dice, porque es lo que ocurrió, que el teorema principal nuevo, su
-   demostración, los archivos Lean nuevos y el primer borrador del texto los produjo Claude
-   bajo tu dirección.
-3. **Confirmar la afiliación**: nombre exacto de «Instituto ODM», ciudad y país. Añadir tu
-   correo de contacto (no está en ningún archivo del repositorio).
+2. **Cerrar la declaración de uso de IA** (Sección 9 del artículo, página 10). Ya dice lo que
+   es tuyo: el programa de investigación, la familia, el criterio, la pregunta y el método
+   (caja negra, controles ciegos y negativos), y que tú dirigiste las sesiones. También dice,
+   porque es lo que ocurrió, que el teorema principal nuevo, su demostración, los archivos
+   Lean nuevos y el primer borrador del texto los produjo Claude bajo tu dirección. Quedan
+   tres cosas por confirmar en el recuadro: (i) que terminaste de revisar las demostraciones;
+   (ii) qué archivos Lean y qué scripts ejecutaste en tu propio equipo; (iii) qué partes del
+   texto cambiaste tú. Si la revista pide nombre y versión exacta de las herramientas de IA,
+   eso lo pones tú.
+3. **Afiliación y correo**: confirmados (26 dic 2026); el correo ya está en el artículo y en
+   las cartas. Falta la ciudad y el país del Instituto ODM para las cartas.
 4. **Declaraciones habituales**: financiación (si no hay, «This research received no specific
    funding»), conflicto de intereses (ninguno), y que el texto no está enviado a otra revista.
 5. **Decidir la licencia de esta carpeta** y resolver una contradicción que un árbitro puede

@@ -27,8 +27,10 @@ even multipliers are new. The manuscript is not under consideration elsewhere.
 
 **Use of AI tools.** AI systems were used extensively, as described in Section 9 of the
 manuscript: they produced the Lean proof scripts, the proof of the single-width theorem and
-the first draft of the text, under my direction. [What you checked yourself, in your own
-words.] No AI system is an author, and I take responsibility for the content.
+the first draft of the text, under my direction. The research question, the family, the
+criterion and the working method (black-box tests, blind and negative controls) are mine.
+[Add only when it is true: "I have read and checked the proofs myself."] No AI system is an
+author, and I take responsibility for the content.
 
 **Funding and competing interests.** [This research received no specific funding.] I declare
 no competing interests.
@@ -37,4 +39,4 @@ Yours sincerely,
 Miguel Elías Flores
 Instituto ODM, [city, country]
 ORCID 0009-0006-6405-8422
-[e-mail address]
+nut.miguelelias@gmail.com
