@@ -50,9 +50,7 @@ SHA-256:
     f7111abedd8ffb279f92a01c7badaccb7acd4af74a0795c4a984cbc735e5985c  lean/SingleWidth.lean
 
 The first file is also archived at <https://doi.org/10.5281/zenodo.25641513>. A snapshot of
-this whole folder has the reserved DOI `10.5281/zenodo.25644905`; the deposit is still a draft,
-so that DOI resolves only once the author publishes it, which must happen before the article is
-submitted.
+this whole folder, version 0.1.0, is archived at <https://doi.org/10.5281/zenodo.25644905>.
 
 ## Reproducing
 
@@ -142,10 +140,9 @@ author is still reading the proofs.
 
 ## Licence
 
-Proposed, to be confirmed by the author before the snapshot is published: the same terms as
-`../vida-wave/`, that is, code (Lean, Python) under Apache-2.0 (`LICENSE-CODE`) and text under
-CC BY 4.0 (`LICENSE-DOCS`). Copies of both licence texts are in this folder so that an archive
-of it is self-contained.
+Code (Lean, Python) is under Apache-2.0 (`LICENSE-CODE`); text is under CC BY 4.0
+(`LICENSE-DOCS`). These are the terms of the author's Volume 20 deposit; copies of both licence
+texts are in this folder so that an archive of it is self-contained.
 
 ## Author
 
