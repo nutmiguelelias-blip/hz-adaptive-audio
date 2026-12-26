@@ -40,7 +40,7 @@ With `a = 1`, `c = 0` this is the binary reflected Gray code.
 | `scripts/check_small_widths.py` | Exhaustive checks at small widths and the table of counts (evidence, not proof) |
 | `scripts/lean_stats.py` | Line and declaration counts quoted in the article |
 | `scripts/check_listings.py` | Checks that the Lean listings printed in the article occur verbatim in `lean/` |
-| `submission/` | Submission guide (in Spanish), draft inquiry to editors, draft cover letter |
+| `submission/` | Submission guide (in Spanish), draft inquiry to editors, draft cover letter. In the repository only; not part of the archived snapshot |
 | `REFERENCES-AUDIT.md` | Which part of each reference was actually read |
 
 SHA-256:
