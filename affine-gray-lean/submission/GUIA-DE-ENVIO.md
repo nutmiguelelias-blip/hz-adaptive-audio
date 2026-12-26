@@ -21,15 +21,17 @@ solo ancho**, más el primer ancho donde falla y el caso `a = 2^s`.
 
 1. **Leer y poder defender cada demostración.** Sobre todo el Lema 15 (Flip) y el Teorema 16.
    Un árbitro puede escribirte con preguntas y tienes que poder contestarlas tú.
-2. **Cerrar la declaración de uso de IA** (Sección 9 del artículo, página 10). Ya dice lo que
-   es tuyo: el programa de investigación, la familia, el criterio, la pregunta y el método
-   (caja negra, controles ciegos y negativos), y que tú dirigiste las sesiones. También dice,
-   porque es lo que ocurrió, que el teorema principal nuevo, su demostración, los archivos
-   Lean nuevos y el primer borrador del texto los produjo Claude bajo tu dirección. Quedan
-   tres cosas por confirmar en el recuadro: (i) que terminaste de revisar las demostraciones;
-   (ii) qué archivos Lean y qué scripts ejecutaste en tu propio equipo; (iii) qué partes del
-   texto cambiaste tú. Si la revista pide nombre y versión exacta de las herramientas de IA,
-   eso lo pones tú.
+2. **Declaración de uso de IA** (Sección 9 del artículo, página 10). Ya no tiene recuadro
+   pendiente. Dice lo que es tuyo: el programa de investigación, la familia, el criterio, la
+   pregunta y el método (caja negra, controles ciegos y negativos), y que tú dirigiste las
+   sesiones. También dice, porque es lo que ocurrió, que el teorema principal nuevo, su
+   demostración, los archivos Lean nuevos y el primer borrador del texto los produjo Claude
+   bajo tu dirección, y que las compilaciones y los scripts se ejecutaron en esas sesiones.
+   No afirma nada sobre lo que ejecutaste o cambiaste tú en tu equipo (lo omitimos a petición
+   tuya, 26 dic 2026). Queda una sola frase por actualizar: la última, que dice que a la fecha
+   del borrador sigues leyendo las demostraciones. Cámbiala cuando termines. Si la revista
+   pide nombre y versión exacta de las herramientas de IA, eso lo pones tú, y revisa su
+   política: varias exigen que la redacción sea del autor.
 3. **Afiliación y correo**: confirmados (26 dic 2026). Instituto ODM, Aguascalientes, México;
    el correo ya está en el artículo y en las cartas.
 4. **Declaraciones habituales**: financiación (si no hay, «This research received no specific
@@ -41,9 +43,9 @@ solo ancho**, más el primer ancho donde falla y el caso `a = 2^s`.
 6. **Publicar el borrador de Zenodo** antes de enviar el artículo. El borrador ya existe
    (https://zenodo.org/uploads/25644905), es de tipo «preprint», tiene el PDF y el zip de esta
    carpeta y el DOI reservado `10.5281/zenodo.25644905`, que ya está escrito en la sección
-   «Availability». Ese DOI no funciona hasta que se publique. Antes de publicar hay que
-   cerrar el recuadro de la Sección 9 y volver a subir el PDF y el zip definitivos, porque
-   después de publicar los archivos ya no se pueden cambiar sin crear una versión nueva.
+   «Availability». Ese DOI no funciona hasta que se publique. Después de publicar, los
+   archivos ya no se pueden cambiar sin crear una versión nueva; si antes cambias algo del
+   artículo, hay que volver a subir el PDF y el zip.
 7. (Opcional) Mirar en una biblioteca el volumen 4A impreso de Knuth, sección 7.2.1.1: la cita
    se comprobó en el borrador público de 2004 y el número del ejercicio puede haber cambiado.
 

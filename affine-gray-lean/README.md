@@ -136,8 +136,9 @@ lists as new, the comparison of the Lean statements with the text, the statistic
 first draft of the article were produced with Anthropic's Claude in sessions directed by the
 author. Apart from Lean's kernel and `leanchecker`, nothing independent of that system has
 audited the two new Lean files. No AI system is an author; the author is responsible for the
-content. The article carries a fuller statement, with a part that the author must complete
-before submission.
+content. The builds and scripts described above were run in those sessions. The article
+carries a fuller statement (Section 9), which also says that, at the date of the draft, the
+author is still reading the proofs.
 
 ## Licence
 
