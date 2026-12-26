@@ -17,7 +17,7 @@ of even a is stated as an open question. The proofs are elementary and self-cont
 **Formal verification.** The main theorems are formalised in Lean 4 using the core library
 only. The article states exactly which statements are machine-checked and which are not. The
 sources and a script that re-checks every statement exhaustively at small widths are at
-[DOI of the archived snapshot].
+https://doi.org/10.5281/zenodo.25644905.
 
 **Prior versions.** Parts of the material (the family, sufficiency of a = 2c + 1, the
 reflection property, the inverse, and necessity for all widths) appeared in two unrefereed
@@ -37,6 +37,6 @@ no competing interests.
 
 Yours sincerely,
 Miguel Elías Flores
-Instituto ODM, [city, country]
+Instituto ODM, Aguascalientes, Mexico
 ORCID 0009-0006-6405-8422
 nut.miguelelias@gmail.com

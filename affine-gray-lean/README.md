@@ -49,8 +49,10 @@ SHA-256:
     3df7362910d904d9deb414aefe89f3e5d82edfcab2edf09261487119c48dd0aa  lean/FiniteWidth.lean
     f7111abedd8ffb279f92a01c7badaccb7acd4af74a0795c4a984cbc735e5985c  lean/SingleWidth.lean
 
-The first file is also archived at <https://doi.org/10.5281/zenodo.25641513>. The other two
-are not archived yet; a snapshot with its own DOI is needed before the article is submitted.
+The first file is also archived at <https://doi.org/10.5281/zenodo.25641513>. A snapshot of
+this whole folder has the reserved DOI `10.5281/zenodo.25644905`; the deposit is still a draft,
+so that DOI resolves only once the author publishes it, which must happen before the article is
+submitted.
 
 ## Reproducing
 
@@ -139,10 +141,12 @@ before submission.
 
 ## Licence
 
-Proposed, to be confirmed by the author before the snapshot is archived: the same terms as
-`../vida-wave/`, that is, code (Lean, Python) under Apache-2.0 (`../vida-wave/LICENSE-CODE`)
-and text under CC BY 4.0 (`../vida-wave/LICENSE-DOCS`).
+Proposed, to be confirmed by the author before the snapshot is published: the same terms as
+`../vida-wave/`, that is, code (Lean, Python) under Apache-2.0 (`LICENSE-CODE`) and text under
+CC BY 4.0 (`LICENSE-DOCS`). Copies of both licence texts are in this folder so that an archive
+of it is self-contained.
 
 ## Author
 
-Miguel Elías Flores — ORCID [0009-0006-6405-8422](https://orcid.org/0009-0006-6405-8422)
+Miguel Elías Flores, Instituto ODM, Aguascalientes, Mexico — ORCID
+[0009-0006-6405-8422](https://orcid.org/0009-0006-6405-8422)

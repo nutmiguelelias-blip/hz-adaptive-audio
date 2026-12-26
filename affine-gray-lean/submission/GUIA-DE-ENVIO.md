@@ -30,16 +30,20 @@ solo ancho**, más el primer ancho donde falla y el caso `a = 2^s`.
    (ii) qué archivos Lean y qué scripts ejecutaste en tu propio equipo; (iii) qué partes del
    texto cambiaste tú. Si la revista pide nombre y versión exacta de las herramientas de IA,
    eso lo pones tú.
-3. **Afiliación y correo**: confirmados (26 dic 2026); el correo ya está en el artículo y en
-   las cartas. Falta la ciudad y el país del Instituto ODM para las cartas.
+3. **Afiliación y correo**: confirmados (26 dic 2026). Instituto ODM, Aguascalientes, México;
+   el correo ya está en el artículo y en las cartas.
 4. **Declaraciones habituales**: financiación (si no hay, «This research received no specific
    funding»), conflicto de intereses (ninguno), y que el texto no está enviado a otra revista.
 5. **Decidir la licencia de esta carpeta** y resolver una contradicción que un árbitro puede
    encontrar: la raíz del repositorio dice «MIT + NO CLAUDE» y el README acredita a Claude como
    «co-creador», mientras que el artículo dice que ninguna IA es autora y que Claude redactó
    partes. Lo más limpio es archivar esta carpeta aparte, con su propia licencia y DOI.
-6. **Archivar una copia con DOI** (Zenodo) de `affine-gray-lean/` y poner ese DOI en la
-   sección «Availability». Las revistas piden que el código esté en un repositorio estable.
+6. **Publicar el borrador de Zenodo** antes de enviar el artículo. El borrador ya existe
+   (https://zenodo.org/uploads/25644905), es de tipo «preprint», tiene el PDF y el zip de esta
+   carpeta y el DOI reservado `10.5281/zenodo.25644905`, que ya está escrito en la sección
+   «Availability». Ese DOI no funciona hasta que se publique. Antes de publicar hay que
+   cerrar el recuadro de la Sección 9 y volver a subir el PDF y el zip definitivos, porque
+   después de publicar los archivos ya no se pueden cambiar sin crear una versión nueva.
 7. (Opcional) Mirar en una biblioteca el volumen 4A impreso de Knuth, sección 7.2.1.1: la cita
    se comprobó en el borrador público de 2004 y el número del ejercicio puede haber cambiado.
 

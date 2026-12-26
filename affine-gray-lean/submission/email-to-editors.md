@@ -4,7 +4,7 @@
 
 Dear Editors,
 
-I am an independent researcher (affiliation: Instituto ODM, [city, country]) and I would like
+I am an independent researcher (affiliation: Instituto ODM, Aguascalientes, Mexico) and I would like
 to ask whether the journal would consider a short note before I submit it.
 
 The note (12 pages) studies the map F(h) = ((ah + c) mod 2^k) XOR floor(h/2) on k-bit words,
