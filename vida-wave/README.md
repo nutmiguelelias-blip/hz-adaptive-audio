@@ -2,7 +2,7 @@
 
 **Comprime sonido y señales de sensores sin perder un solo bit, y al recuperarlas vigila el último paso por si la máquina falla en él.**
 
-Volumen 20 de la V.I.D.A. Open Science Series. Autor: Miguel Elías Flores (Dirección de IA, Instituto ODM). Versión 1.0.0. DOI: [10.5281/zenodo.25641513](https://doi.org/10.5281/zenodo.25641513). **La revisión por pares humanos independientes está pendiente.**
+Volumen 20 de la V.I.D.A. Open Science Series. Autor: Miguel Elías Flores (Investigador independiente). Versión 1.0.0. DOI: [10.5281/zenodo.25641513](https://doi.org/10.5281/zenodo.25641513). **La revisión por pares humanos independientes está pendiente.**
 
 > **In English.** VIDA-Wave is a lossless waveform codec with a built-in self-test: a freestanding C11 kernel, a Lean 4 proof of when its final mixing step can be undone, a sealed preregistration and every raw measurement. It does not detect corrupted payload data and has not been compared with FLAC. The [4-page paper](paper/VOL-20-VIDA-WAVE.pdf) opens with a summary in English.
 
