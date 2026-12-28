@@ -32,8 +32,8 @@ solo ancho**, más el primer ancho donde falla y el caso `a = 2^s`.
    del borrador sigues leyendo las demostraciones. Cámbiala cuando termines. Si la revista
    pide nombre y versión exacta de las herramientas de IA, eso lo pones tú, y revisa su
    política: varias exigen que la redacción sea del autor.
-3. **Afiliación y correo**: confirmados (26 dic 2026). Instituto ODM, Aguascalientes, México;
-   el correo ya está en el artículo y en las cartas.
+3. **Firma y correo**. Firma como investigador independiente en Aguascalientes, México.
+   El correo ya está en el artículo y en las cartas.
 4. **Declaraciones habituales**: financiación (si no hay, «This research received no specific
    funding»), conflicto de intereses (ninguno), y que el texto no está enviado a otra revista.
 5. **Licencia**: decidida (26 dic 2026). Esta carpeta lleva las del Volumen 20: CC BY 4.0 para

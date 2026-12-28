@@ -39,6 +39,6 @@ no competing interests.
 
 Yours sincerely,
 Miguel Elías Flores
-Instituto ODM, Aguascalientes, Mexico
+Independent researcher, Aguascalientes, Mexico
 ORCID 0009-0006-6405-8422
 nut.miguelelias@gmail.com

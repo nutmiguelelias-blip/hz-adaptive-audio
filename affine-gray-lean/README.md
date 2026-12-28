@@ -146,5 +146,5 @@ texts are in this folder so that an archive of it is self-contained.
 
 ## Author
 
-Miguel Elías Flores, Instituto ODM, Aguascalientes, Mexico — ORCID
+Miguel Elías Flores, Aguascalientes, Mexico — ORCID
 [0009-0006-6405-8422](https://orcid.org/0009-0006-6405-8422)
