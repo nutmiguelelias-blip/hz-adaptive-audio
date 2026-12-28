@@ -689,7 +689,7 @@ def main() -> int:
         for nm, blk in (("LICENSE-CODE", notice_c), ("LICENSE-DOCS", notice_d)):
             assert "Miguel Elías Flores" in blk, f"{nm} notice block missing sole author"
             assert "et al." not in blk.lower(), f"{nm} notice block implies third-party coauthors"
-        return "dual license attribution blocks solely credit Miguel Elías Flores / Instituto ODM"
+        return "dual license attribution blocks solely credit Miguel Elías Flores"
 
     runner.check("T2_F03_01", "F03", "licenses_audit", "Apache-2.0 complete Sections 1..9", t2_f03_01)
     runner.check("T2_F03_02", "F03", "licenses_audit", "CC-BY-4.0 complete Sections 1..8", t2_f03_02)
@@ -1055,7 +1055,7 @@ def main() -> int:
         assert r.rc == 0, f"pdftotext failed: {r.stderr}"
         txt = r.stdout
         for pat in (
-            r"Resumen", r"Abstract", r"Miguel", r"Instituto ODM",
+            r"Resumen", r"Abstract", r"Miguel", r"Investigador independiente",
             r"propext|axioms", r"\bP1\b", r"\bP6\b",
             r"Errores encontrados", r"NO afirmamos", r"sigue abierto",
         ):
@@ -1168,7 +1168,7 @@ def main() -> int:
         c0 = creators[0]
         nm = str(c0.get("name", ""))
         assert ("Miguel" in nm and "Flores" in nm), f"unexpected creator name: {nm!r}"
-        assert "Instituto ODM" in str(c0.get("affiliation", "")), f"missing Instituto ODM in creator: {c0}"
+        assert c0.get("affiliation") == "Independent researcher", f"missing independent status in creator: {c0}"
         kw = obj.get("keywords")
         assert isinstance(kw, list) and len(set(kw)) >= 5, "keywords must have >= 5 distinct entries"
         raw = json.dumps(obj, ensure_ascii=False)
@@ -1187,7 +1187,7 @@ def main() -> int:
         assert isinstance(a0, dict)
         full_a = f"{a0.get('given-names', '')} {a0.get('family-names', '')}"
         assert "Miguel" in full_a and "Flores" in full_a, f"unexpected CFF author: {a0}"
-        assert "Instituto ODM" in str(a0.get("affiliation", "")), f"missing Instituto ODM in CFF author: {a0}"
+        assert a0.get("affiliation") == "Independent researcher", f"missing independent status in CFF author: {a0}"
         assert "Apache-2.0" in txt and "CC-BY-4.0" in txt, "CITATION.cff missing dual licenses"
         return "CITATION.cff strict CFF 1.2.0 schema & sole-author verified"
 

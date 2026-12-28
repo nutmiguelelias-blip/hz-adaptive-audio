@@ -7,7 +7,7 @@ date-released: "2026-12-25"
 authors:
   - given-names: "Miguel Elías"
     family-names: "Flores"
-    affiliation: "Instituto ODM"
+    affiliation: "Independent researcher"
     orcid: "https://orcid.org/0009-0006-6405-8422"
 license:
   - Apache-2.0
