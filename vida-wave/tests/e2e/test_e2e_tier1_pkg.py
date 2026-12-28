@@ -220,9 +220,10 @@ def main() -> int:
         ld = C.require_utf8_lf(vw_dir / "LICENSE-DOCS", min_bytes=15000)
         for name, txt in (("LICENSE-CODE", lc), ("LICENSE-DOCS", ld)):
             assert "Miguel Elías Flores" in txt, f"{name} missing sole author attribution"
-            assert "Instituto ODM" in txt, f"{name} missing Instituto ODM affiliation"
+            notice = "Copyright 2026" if name == "LICENSE-CODE" else "Autor:"
+            assert f"{notice} Miguel Elías Flores" in txt, f"{name} missing personal attribution"
             assert "vida-wave/" in txt, f"{name} missing standalone vida-wave/ scope"
-        return "both licenses credit Miguel Elías Flores / Instituto ODM within vida-wave/"
+        return "both licenses credit Miguel Elías Flores within vida-wave/"
 
     runner.check("T1_F03_01", "F03", "dual_licenses", "LICENSE-CODE full file exists", f03_01)
     runner.check("T1_F03_02", "F03", "dual_licenses", "LICENSE-CODE Apache-2.0 canonical text", f03_02)
@@ -271,7 +272,7 @@ def main() -> int:
 
     def f04_05() -> str:
         txt = C.require_utf8_lf(prereg_md, min_bytes=5000)
-        assert "Miguel Elías Flores" in txt and "Instituto ODM" in txt, "missing author/affiliation"
+        assert "Miguel Elías Flores" in txt, "missing preregistration author"
         assert re.search(r"pre-implementaci[oó]n", txt, re.IGNORECASE), "missing pre-implementation attestation"
         assert re.search(r"NO-afirmaciones|NO afirmamos", txt, re.IGNORECASE), "missing NO-claims block"
         return "Rule 0.3 author, pre-implementation attestation & NO-claims verified"
@@ -604,7 +605,7 @@ def main() -> int:
             assert "Miguel Elías Flores" in txt or "Miguel El\\'{\\i}as Flores" in txt or "Miguel El\\'ias Flores" in txt, (
                 f"{p.name} missing sole author Miguel Elías Flores"
             )
-            assert "Instituto ODM" in txt, f"{p.name} missing Instituto ODM"
+            assert "Investigador independiente" in txt, f"{p.name} missing Investigador independiente"
             assert re.search(r"inteligencia artificial|\bIA\b|modelos de IA", txt, re.IGNORECASE), (
                 f"{p.name} missing AI transparency disclosure"
             )

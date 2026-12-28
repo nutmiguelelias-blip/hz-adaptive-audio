@@ -1,6 +1,6 @@
 # VIDA-Wave v1.0.0: códec de forma de onda sin pérdida con autodiagnóstico algebraico, núcleo C11 freestanding y prueba en Lean 4 del criterio a = 2c + 1
 
-**Miguel Elías Flores** (Dirección de IA, Instituto ODM)
+**Miguel Elías Flores** (Investigador independiente)
 
 V.I.D.A. Open Science Series, Volumen 20. Versión 1.0.0, 25 de diciembre de 2026. DOI: 10.5281/zenodo.25641513. Código: Apache-2.0. Texto, datos y figuras: CC-BY-4.0.
 

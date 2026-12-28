@@ -17,7 +17,7 @@ def _has_sole_author(text: str) -> bool:
         "Miguel Elías Flores" in text
         or "Miguel El\\'{\\i}as Flores" in text
         or "Miguel El\\'ias Flores" in text
-    ) and "Instituto ODM" in text
+    ) and "Investigador independiente" in text
 
 
 def _section_body_len(text: str, heading_pattern: str) -> int:
@@ -91,11 +91,11 @@ def main() -> int:
         c0 = creators[0]
         nm = str(c0.get("name", ""))
         assert "Miguel" in nm and "Flores" in nm, f"creator name mismatch: {nm!r}"
-        assert "Instituto ODM" in str(c0.get("affiliation", "")), f"creator missing Instituto ODM: {c0}"
+        assert c0.get("affiliation") == "Independent researcher", f"creator missing independent status: {c0}"
         raw = json.dumps(obj, ensure_ascii=False).lower()
         assert "apache-2.0" in raw, ".zenodo.json missing Apache-2.0"
         assert "cc-by-4.0" in raw, ".zenodo.json missing CC-BY-4.0 documentation/dataset license"
-        return "sole creator Miguel Elías Flores (Instituto ODM) + Apache-2.0 & CC-BY-4.0"
+        return "sole creator Miguel Elías Flores (independent researcher) + Apache-2.0 & CC-BY-4.0"
 
     def t4_zen_03() -> str:
         txt = C.require_utf8_lf(vw_dir / "CITATION.cff", min_bytes=50)
@@ -109,7 +109,7 @@ def main() -> int:
         assert isinstance(a0, dict)
         full_a = f"{a0.get('given-names', '')} {a0.get('family-names', '')}"
         assert "Miguel" in full_a and "Flores" in full_a, f"unexpected author: {a0}"
-        assert "Instituto ODM" in str(a0.get("affiliation", "")), f"missing Instituto ODM in CFF author"
+        assert a0.get("affiliation") == "Independent researcher", f"missing independent status in CFF author"
         assert "Apache-2.0" in txt and "CC-BY-4.0" in txt, "CITATION.cff missing Apache-2.0 & CC-BY-4.0"
         return "CITATION.cff 1.2.0 sole author & dual license verified"
 
@@ -255,7 +255,7 @@ def main() -> int:
             assert blen >= 120, f"{p.name} missing dedicated 'Qué sigue abierto' section"
             for label, pat in open_items:
                 assert re.search(pat, txt, re.IGNORECASE), f"{p.name} missing open item '{label}'"
-            assert _has_sole_author(txt), f"{p.name} missing Miguel Elías Flores / Instituto ODM"
+            assert _has_sole_author(txt), f"{p.name} missing Miguel Elías Flores / Investigador independiente"
             assert re.search(r"inteligencia artificial|modelos de IA|\bIA\b", txt, re.IGNORECASE), (
                 f"{p.name} missing AI transparency disclosure"
             )
